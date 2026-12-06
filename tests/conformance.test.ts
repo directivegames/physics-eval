@@ -13,7 +13,7 @@ import {
   type PhysicsEngine,
   type PhysicsWorld,
 } from '../src/core/types.ts';
-import { ENGINES, loadEngine } from '../src/engines/registry.ts';
+import { ENGINES, loadEngine, resolveEngineKeys } from '../src/engines/registry.ts';
 import { buildScene } from '../src/fixtures/index.ts';
 
 const groundBox: BodyDesc = { type: 'static', shape: { type: 'box', halfExtents: [20, 0.5, 20] }, position: [0, -0.5, 0] };
@@ -34,7 +34,10 @@ function steps(world: PhysicsWorld, n: number): void {
   for (let i = 0; i < n; i++) world.step();
 }
 
-for (const entry of ENGINES) {
+// ENGINE=havok,box3d pnpm test runs only those engines (same syntax as --engine).
+const selected = new Set(resolveEngineKeys(process.env['ENGINE'] ?? 'all'));
+
+for (const entry of ENGINES.filter((e) => selected.has(e.key))) {
   QUnit.module(`conformance: ${entry.key}`, (hooks) => {
     let engine: PhysicsEngine;
     hooks.before(async () => {

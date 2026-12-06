@@ -22,7 +22,13 @@ type JoltBody = Jolt.Body;
 const LAYER_STATIC = 0;
 const LAYER_MOVING = 1;
 
-export function createJoltEngine(J: JoltModule, version: string): PhysicsEngine {
+export type JoltVariant = 'wasm' | 'wasm-mt';
+
+/** Worker threads for the multithreaded build: fixed, so results compare across machines with enough cores. */
+export const JOLT_MT_WORKERS = 4;
+
+export function createJoltEngine(J: JoltModule, version: string, variant: JoltVariant = 'wasm'): PhysicsEngine {
+  const workers = variant === 'wasm-mt' ? JOLT_MT_WORKERS : 0;
   const capabilities: Capabilities = {
     shapes: ['box', 'sphere', 'capsule', 'cylinder', 'convex', 'trimesh'],
     snapshot: true,
@@ -30,9 +36,11 @@ export function createJoltEngine(J: JoltModule, version: string): PhysicsEngine 
     kinematic: true,
     // The npm build is not compiled with JPH_CROSS_PLATFORM_DETERMINISTIC.
     crossPlatformDeterministic: false,
-    threads: 1,
+    threads: workers + 1,
     settingsNotes: [
-      'wasm-compat build (single-threaded, WASM embedded in the JS).',
+      variant === 'wasm-mt'
+        ? `wasm-compat-multithread build: WASM threads, ${workers} worker threads plus the caller (JoltSettings.mMaxWorkerThreads). Needs SharedArrayBuffer (cross-origin isolation in a browser).`
+        : 'wasm-compat build (single-threaded, WASM embedded in the JS).',
       'At most 10240 contact constraints: the JS build has a temp allocator that is fixed at 10 MB. Bigger scenes drop contacts.',
       'solverIterations -> PhysicsSettings.mNumVelocitySteps; mNumPositionSteps stays at its default (2).',
       'substeps -> JoltInterface.Step(dt, substeps) collision steps.',
@@ -44,12 +52,12 @@ export function createJoltEngine(J: JoltModule, version: string): PhysicsEngine 
     ],
   };
   return {
-    key: 'jolt/wasm',
+    key: `jolt/${variant}`,
     name: 'Jolt',
-    variant: 'wasm',
+    variant,
     version,
     capabilities,
-    createWorld: (desc) => new JoltPhysicsWorld(J, desc),
+    createWorld: (desc) => new JoltPhysicsWorld(J, desc, workers),
   };
 }
 
@@ -75,6 +83,7 @@ class JoltPhysicsWorld implements PhysicsWorld {
   constructor(
     private readonly J: JoltModule,
     private readonly desc: WorldDesc,
+    workers = 0,
   ) {
     const objectFilter = new J.ObjectLayerPairFilterTable(2);
     objectFilter.EnableCollision(LAYER_STATIC, LAYER_MOVING);
@@ -92,6 +101,7 @@ class JoltPhysicsWorld implements PhysicsWorld {
     settings.mMaxBodyPairs = 65536;
     // The JS build has a fixed 10 MB temp allocator; the contact buffer must fit in it.
     settings.mMaxContactConstraints = 10240;
+    if (workers > 0) settings.mMaxWorkerThreads = workers;
     settings.mObjectLayerPairFilter = objectFilter;
     settings.mBroadPhaseLayerInterface = bpInterface;
     settings.mObjectVsBroadPhaseLayerFilter = new J.ObjectVsBroadPhaseLayerFilterTable(bpInterface, 2, objectFilter, 2);

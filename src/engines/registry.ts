@@ -46,6 +46,18 @@ export const ENGINES: readonly EngineEntry[] = [
       return createJoltEngine(await initJolt(), pkg);
     },
   },
+  {
+    key: 'jolt/wasm-mt',
+    label: 'Jolt (multithreaded)',
+    load: async () => {
+      const [{ default: initJolt }, { createJoltEngine }, pkg] = await Promise.all([
+        import('jolt-physics/wasm-compat-multithread'),
+        import('./jolt/jolt.ts'),
+        packageVersion(import('jolt-physics/package.json')),
+      ]);
+      return createJoltEngine(await initJolt(), pkg, 'wasm-mt');
+    },
+  },
   ...(['pgs', 'tgs', 'tgs-det'] as const).map(
     (variant): EngineEntry => ({
       key: `physx/${variant}`,
@@ -70,6 +82,25 @@ export const ENGINES: readonly EngineEntry[] = [
         packageVersion(import('ammojs-typed/package.json')),
       ]);
       return createAmmoEngine(await loadAmmo(), pkg);
+    },
+  },
+  {
+    key: 'havok/wasm',
+    label: 'Havok',
+    load: async () => {
+      const [{ loadHavok, havokVersion }, { createHavokEngine }] = await Promise.all([
+        import('./havok/load.ts'),
+        import('./havok/havok.ts'),
+      ]);
+      return createHavokEngine(await loadHavok(), await havokVersion());
+    },
+  },
+  {
+    key: 'box3d/wasm',
+    label: 'Box3D',
+    load: async () => {
+      const [{ loadBox3D }, { createBox3DEngine }] = await Promise.all([import('./box3d/load.ts'), import('./box3d/box3d.ts')]);
+      return createBox3DEngine(await loadBox3D());
     },
   },
 ];

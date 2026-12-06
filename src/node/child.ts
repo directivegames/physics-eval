@@ -13,7 +13,9 @@ async function main(): Promise<void> {
   if (task.kind === 'bench') result = await runBenchmark(task.options as BenchOptions);
   else if (task.kind === 'determinism') result = await runDeterminism(task.options as DeterminismOptions);
   else throw new Error(`Unknown task ${JSON.stringify(task)}`);
-  process.stdout.write(`${RESULT_PREFIX}${JSON.stringify(result)}\n`);
+  // Exit once the line is flushed: thread pools (Jolt and Box3D multithreaded builds) keep the
+  // process alive otherwise.
+  process.stdout.write(`${RESULT_PREFIX}${JSON.stringify(result)}\n`, () => process.exit(0));
 }
 
 main().catch((err: unknown) => {

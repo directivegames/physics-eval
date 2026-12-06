@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>physics-eval viewer</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #15171c; font: 12px/1.4 system-ui, sans-serif; color: #dde; }
+      #app { position: fixed; inset: 0; }
+      #hud { position: fixed; left: 8px; top: 8px; padding: 6px 8px; background: #000a; border-radius: 4px; white-space: pre; font-family: ui-monospace, monospace; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud"></div>
+    <script type="module" src="/src/viz/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "physics-eval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare performance and determinism of WASM physics engines (Rapier, Jolt, PhysX, Ammo) through one interface.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "bench": "tsx src/bench/cli.ts",
+    "determinism": "tsx src/determinism/cli.ts",
+    "test": "node --import tsx ./node_modules/qunit/bin/qunit.js \"tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@dimforge/rapier3d-deterministic-compat": "^0.21.0",
+    "@dimforge/rapier3d-simd-compat": "^0.21.0",
+    "lil-gui": "^0.21.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/qunit": "^2.19.14",
+    "@types/three": "^0.187.0",
+    "qunit": "^3.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

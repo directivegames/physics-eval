@@ -47,6 +47,9 @@ export interface BodyDesc {
 /**
  * How two materials combine. Engines default to different rules (Rapier: average, Jolt: geometric
  * mean, Bullet: multiply), so the world states one and each adapter maps it as closely as it can.
+ * Jolt cannot change its rule from JS, and Bullet can only multiply; both reach the geometric mean.
+ * Average, min, max and geometric mean agree whenever the two values are equal, so `average` is the
+ * default that every engine matches for same-material contacts.
  */
 export type CombineRule = 'multiply' | 'average' | 'min' | 'max';
 
@@ -69,7 +72,7 @@ export const DEFAULT_WORLD: WorldDesc = {
   solverIterations: 4,
   substeps: 1,
   allowSleep: false,
-  frictionCombine: 'multiply',
+  frictionCombine: 'average',
   restitutionCombine: 'max',
 };
 

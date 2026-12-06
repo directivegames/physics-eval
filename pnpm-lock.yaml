@@ -17,9 +17,18 @@ importers:
       '@dimforge/rapier3d-simd-compat':
         specifier: ^0.21.0
         version: 0.21.0
+      ammojs-typed:
+        specifier: ^1.1.0
+        version: 1.1.0
+      jolt-physics:
+        specifier: ^1.1.2
+        version: 1.1.2
       lil-gui:
         specifier: ^0.21.0
         version: 0.21.0
+      physx-js-webidl:
+        specifier: ^2.9.1
+        version: 2.9.1
       three:
         specifier: ^0.187.0
         version: 0.187.0
@@ -461,6 +470,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  ammojs-typed@1.1.0:
+    resolution: {integrity: sha512-QagJZZ5vbsxQI5cr9X/o+v9Pu8av26VY3xfQL+M3KTeC4v/43MHaYvsIqbfA+4NA4mJdpbBNDOJQ+Z5MMNCzgg==}
+
   commander@12.1.0:
     resolution: {integrity: sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA==}
     engines: {node: '>=18'}
@@ -496,6 +508,9 @@ packages:
 
   globrex@0.1.2:
     resolution: {integrity: sha512-uHJgbwAMwNFf5mLst7IWLNg14x1CkeqglJb/K3doi4dw6q2IvAAmM/Y81kevy83wP+Sst+nutFTYOGg3d1lsxg==}
+
+  jolt-physics@1.1.2:
+    resolution: {integrity: sha512-rkwIYyagu1O7Kl4LbeUcfoYDKAHXcBl6KuJEXjGLcPWTrWO81sCB5IOMnMkiIjpgr+HnVqcAySAKnYlVW5mKXg==}
 
   lightningcss-android-arm64@1.33.0:
     resolution: {integrity: sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==}
@@ -591,6 +606,9 @@ packages:
   node-watch@0.7.4:
     resolution: {integrity: sha512-RinNxoz4W1cep1b928fuFhvAQ5ag/+1UlMDV7rbyGthBIgsiEouS4kvRayvvboxii4m8eolKOIBo3OjDqbc+uQ==}
     engines: {node: '>=6'}
+
+  physx-js-webidl@2.9.1:
+    resolution: {integrity: sha512-SOHkly/FwsNebGAIF0x97dT0Q6tvDCgoYF7vNQUmNTh/qn/3hWYcnsVrIyMY6MrSV3BJNTNFeQCy/qTaFNGfyA==}
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
@@ -906,6 +924,8 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
+  ammojs-typed@1.1.0: {}
+
   commander@12.1.0: {}
 
   detect-libc@2.1.2: {}
@@ -951,6 +971,8 @@ snapshots:
   globalyzer@0.1.0: {}
 
   globrex@0.1.2: {}
+
+  jolt-physics@1.1.2: {}
 
   lightningcss-android-arm64@1.33.0:
     optional: true
@@ -1011,6 +1033,8 @@ snapshots:
     optional: true
 
   node-watch@0.7.4: {}
+
+  physx-js-webidl@2.9.1: {}
 
   picocolors@1.1.1: {}
 

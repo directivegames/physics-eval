@@ -16,7 +16,10 @@
     "@dimforge/rapier3d-compat": "^0.21.0",
     "@dimforge/rapier3d-deterministic-compat": "^0.21.0",
     "@dimforge/rapier3d-simd-compat": "^0.21.0",
+    "ammojs-typed": "^1.1.0",
+    "jolt-physics": "^1.1.2",
     "lil-gui": "^0.21.0",
+    "physx-js-webidl": "^2.9.1",
     "three": "^0.187.0"
   },
   "devDependencies": {

@@ -34,7 +34,56 @@ export const ENGINES: readonly EngineEntry[] = [
     label: 'Rapier (deterministic)',
     load: () => rapier(() => import('@dimforge/rapier3d-deterministic-compat'), 'deterministic'),
   },
+  {
+    key: 'jolt/wasm',
+    label: 'Jolt',
+    load: async () => {
+      const [{ default: initJolt }, { createJoltEngine }, pkg] = await Promise.all([
+        import('jolt-physics/wasm-compat'),
+        import('./jolt/jolt.ts'),
+        packageVersion(import('jolt-physics/package.json')),
+      ]);
+      return createJoltEngine(await initJolt(), pkg);
+    },
+  },
+  ...(['pgs', 'tgs', 'tgs-det'] as const).map(
+    (variant): EngineEntry => ({
+      key: `physx/${variant}`,
+      label: { pgs: 'PhysX (PGS)', tgs: 'PhysX (TGS)', 'tgs-det': 'PhysX (TGS, enhanced determinism)' }[variant],
+      load: async () => {
+        const [{ loadPhysX }, { createPhysXEngine }, pkg] = await Promise.all([
+          import('./physx/load.ts'),
+          import('./physx/physx.ts'),
+          packageVersion(import('physx-js-webidl/package.json')),
+        ]);
+        return createPhysXEngine(await physx(loadPhysX), variant, pkg);
+      },
+    }),
+  ),
+  {
+    key: 'ammo/wasm',
+    label: 'Ammo (Bullet)',
+    load: async () => {
+      const [{ loadAmmo }, { createAmmoEngine }, pkg] = await Promise.all([
+        import('./ammo/load.ts'),
+        import('./ammo/ammo.ts'),
+        packageVersion(import('ammojs-typed/package.json')),
+      ]);
+      return createAmmoEngine(await loadAmmo(), pkg);
+    },
+  },
 ];
+
+async function packageVersion(json: Promise<{ default: { version: string } }>): Promise<string> {
+  return (await json).default.version;
+}
+
+/** One PhysX module per process: the variants share it (and its foundation). */
+let physxModule: ReturnType<typeof import('./physx/load.ts')['loadPhysX']> | undefined;
+function physx(load: typeof import('./physx/load.ts')['loadPhysX']): ReturnType<typeof load> {
+  physxModule ??= load();
+  return physxModule;
+}
 
 const loaded = new Map<string, Promise<PhysicsEngine>>();
 

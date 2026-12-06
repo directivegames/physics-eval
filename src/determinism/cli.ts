@@ -66,7 +66,21 @@ process.stdout.write(`\n${toMarkdown()}\n`);
 const out = path.join(REPO_ROOT, 'results', `determinism-${host.platform}-${host.arch}.md`);
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, toMarkdown());
-process.stdout.write(`Wrote ${path.relative(REPO_ROOT, out)}\n`);
+// The same results without traces, for the report page (pnpm report).
+const summary = rows.map(({ result, comparisons }) => ({
+  engine: result.engine,
+  engineVersion: result.engineVersion,
+  crossPlatformDeterministic: result.crossPlatformDeterministic,
+  fixture: result.fixture,
+  params: result.params,
+  steps: result.steps,
+  comparisons,
+}));
+fs.writeFileSync(
+  out.replace(/\.md$/, '.json'),
+  JSON.stringify({ host, date: new Date().toISOString(), checkpointEvery, rows: summary }, null, 2),
+);
+process.stdout.write(`Wrote ${path.relative(REPO_ROOT, out)} and .json\n`);
 process.exit(failed ? 1 : 0);
 
 function withError(comparison: Comparison, reference: DeterminismResult, other: readonly number[]): Comparison {

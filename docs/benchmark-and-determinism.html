@@ -88,20 +88,6 @@
   .al { fill: var(--fg); font-size: 12px; paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
   .al-bad { fill: var(--bad); font-weight: 600; }
   .m { font-family: var(--mono); }
-  :root { --e1:#c77700; --e2:#8a4fd0; --e3:#1f8a4c; --e4:#6f9e1f; --e5:#0f7f86; --e6:#2f6fdb; --e7:#1d3f8f; --e8:#0a95b8; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --e1:#f0a83a; --e2:#b88cff; --e3:#4cc483; --e4:#a6d96a; --e5:#4fc9cf; --e6:#6f9dff; --e7:#a9bfff; --e8:#5fd0ee; } }
-  :root[data-theme="dark"] { --e1:#f0a83a; --e2:#b88cff; --e3:#4cc483; --e4:#a6d96a; --e5:#4fc9cf; --e6:#6f9dff; --e7:#a9bfff; --e8:#5fd0ee; }
-  .legend .med { fill: var(--muted); } .legend .iqr { fill: var(--card); stroke: var(--muted); } .legend .mx { stroke: var(--muted); }
-  .lbl { font-weight: 600; }
-  .num-best { fill: var(--fg); font-weight: 800; }
-  .lbl.ec1 { fill: var(--e1); } .med.ec1 { fill: var(--e1); } .p99.ec1, .whisk.ec1, .mx.ec1 { stroke: var(--e1); } .iqr.ec1 { stroke: var(--e1); fill: color-mix(in srgb, var(--e1) 20%, var(--card)); }
-  .lbl.ec2 { fill: var(--e2); } .med.ec2 { fill: var(--e2); } .p99.ec2, .whisk.ec2, .mx.ec2 { stroke: var(--e2); } .iqr.ec2 { stroke: var(--e2); fill: color-mix(in srgb, var(--e2) 20%, var(--card)); }
-  .lbl.ec3 { fill: var(--e3); } .med.ec3 { fill: var(--e3); } .p99.ec3, .whisk.ec3, .mx.ec3 { stroke: var(--e3); } .iqr.ec3 { stroke: var(--e3); fill: color-mix(in srgb, var(--e3) 20%, var(--card)); }
-  .lbl.ec4 { fill: var(--e4); } .med.ec4 { fill: var(--e4); } .p99.ec4, .whisk.ec4, .mx.ec4 { stroke: var(--e4); } .iqr.ec4 { stroke: var(--e4); fill: color-mix(in srgb, var(--e4) 20%, var(--card)); }
-  .lbl.ec5 { fill: var(--e5); } .med.ec5 { fill: var(--e5); } .p99.ec5, .whisk.ec5, .mx.ec5 { stroke: var(--e5); } .iqr.ec5 { stroke: var(--e5); fill: color-mix(in srgb, var(--e5) 20%, var(--card)); }
-  .lbl.ec6 { fill: var(--e6); } .med.ec6 { fill: var(--e6); } .p99.ec6, .whisk.ec6, .mx.ec6 { stroke: var(--e6); } .iqr.ec6 { stroke: var(--e6); fill: color-mix(in srgb, var(--e6) 20%, var(--card)); }
-  .lbl.ec7 { fill: var(--e7); } .med.ec7 { fill: var(--e7); } .p99.ec7, .whisk.ec7, .mx.ec7 { stroke: var(--e7); } .iqr.ec7 { stroke: var(--e7); fill: color-mix(in srgb, var(--e7) 20%, var(--card)); }
-  .lbl.ec8 { fill: var(--e8); } .med.ec8 { fill: var(--e8); } .p99.ec8, .whisk.ec8, .mx.ec8 { stroke: var(--e8); } .iqr.ec8 { stroke: var(--e8); fill: color-mix(in srgb, var(--e8) 20%, var(--card)); }
 
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 14px; }
@@ -143,6 +129,23 @@
     .stage:not(:last-child)::after { content: "↓"; right: auto; left: 14px; top: auto; bottom: -22px; }
     .wide svg { min-width: 720px; }
   }
+  :root { --e1:#c77700; --e2:#8c564b; --e3:#c2187f; --e4:#7a3fc7; --e5:#a77bd9; --e6:#1f8a4c; --e7:#6f9e1f; --e8:#0f7f86; --e9:#2f6fdb; --e10:#1d3f8f; --e11:#0a95b8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --e1:#f0a83a; --e2:#d39a8a; --e3:#ff7fc8; --e4:#b88cff; --e5:#dcc4ff; --e6:#4cc483; --e7:#a6d96a; --e8:#4fc9cf; --e9:#6f9dff; --e10:#a9bfff; --e11:#5fd0ee; } }
+  :root[data-theme="dark"] { --e1:#f0a83a; --e2:#d39a8a; --e3:#ff7fc8; --e4:#b88cff; --e5:#dcc4ff; --e6:#4cc483; --e7:#a6d96a; --e8:#4fc9cf; --e9:#6f9dff; --e10:#a9bfff; --e11:#5fd0ee; }
+  .lbl, code.eng { font-weight: 600; }
+  .num-best { fill: var(--fg); font-weight: 800; }
+  .key.med { fill: var(--muted); } .key.iqr { fill: var(--card); stroke: var(--muted); } .key.mx { stroke: var(--muted); } .key.whisk { stroke: var(--muted); } .key.p99 { stroke: var(--fg); }
+  .lbl.ec1, code.eng.ec1 { color: var(--e1); fill: var(--e1); } .med.ec1, .rng-end.ec1 { fill: var(--e1); } .p99.ec1, .whisk.ec1, .mx.ec1, .rng.ec1 { stroke: var(--e1); } .iqr.ec1 { stroke: var(--e1); fill: color-mix(in srgb, var(--e1) 20%, var(--card)); } .bar.ec1 { background: var(--e1); }
+  .lbl.ec2, code.eng.ec2 { color: var(--e2); fill: var(--e2); } .med.ec2, .rng-end.ec2 { fill: var(--e2); } .p99.ec2, .whisk.ec2, .mx.ec2, .rng.ec2 { stroke: var(--e2); } .iqr.ec2 { stroke: var(--e2); fill: color-mix(in srgb, var(--e2) 20%, var(--card)); } .bar.ec2 { background: var(--e2); }
+  .lbl.ec3, code.eng.ec3 { color: var(--e3); fill: var(--e3); } .med.ec3, .rng-end.ec3 { fill: var(--e3); } .p99.ec3, .whisk.ec3, .mx.ec3, .rng.ec3 { stroke: var(--e3); } .iqr.ec3 { stroke: var(--e3); fill: color-mix(in srgb, var(--e3) 20%, var(--card)); } .bar.ec3 { background: var(--e3); }
+  .lbl.ec4, code.eng.ec4 { color: var(--e4); fill: var(--e4); } .med.ec4, .rng-end.ec4 { fill: var(--e4); } .p99.ec4, .whisk.ec4, .mx.ec4, .rng.ec4 { stroke: var(--e4); } .iqr.ec4 { stroke: var(--e4); fill: color-mix(in srgb, var(--e4) 20%, var(--card)); } .bar.ec4 { background: var(--e4); }
+  .lbl.ec5, code.eng.ec5 { color: var(--e5); fill: var(--e5); } .med.ec5, .rng-end.ec5 { fill: var(--e5); } .p99.ec5, .whisk.ec5, .mx.ec5, .rng.ec5 { stroke: var(--e5); } .iqr.ec5 { stroke: var(--e5); fill: color-mix(in srgb, var(--e5) 20%, var(--card)); } .bar.ec5 { background: var(--e5); }
+  .lbl.ec6, code.eng.ec6 { color: var(--e6); fill: var(--e6); } .med.ec6, .rng-end.ec6 { fill: var(--e6); } .p99.ec6, .whisk.ec6, .mx.ec6, .rng.ec6 { stroke: var(--e6); } .iqr.ec6 { stroke: var(--e6); fill: color-mix(in srgb, var(--e6) 20%, var(--card)); } .bar.ec6 { background: var(--e6); }
+  .lbl.ec7, code.eng.ec7 { color: var(--e7); fill: var(--e7); } .med.ec7, .rng-end.ec7 { fill: var(--e7); } .p99.ec7, .whisk.ec7, .mx.ec7, .rng.ec7 { stroke: var(--e7); } .iqr.ec7 { stroke: var(--e7); fill: color-mix(in srgb, var(--e7) 20%, var(--card)); } .bar.ec7 { background: var(--e7); }
+  .lbl.ec8, code.eng.ec8 { color: var(--e8); fill: var(--e8); } .med.ec8, .rng-end.ec8 { fill: var(--e8); } .p99.ec8, .whisk.ec8, .mx.ec8, .rng.ec8 { stroke: var(--e8); } .iqr.ec8 { stroke: var(--e8); fill: color-mix(in srgb, var(--e8) 20%, var(--card)); } .bar.ec8 { background: var(--e8); }
+  .lbl.ec9, code.eng.ec9 { color: var(--e9); fill: var(--e9); } .med.ec9, .rng-end.ec9 { fill: var(--e9); } .p99.ec9, .whisk.ec9, .mx.ec9, .rng.ec9 { stroke: var(--e9); } .iqr.ec9 { stroke: var(--e9); fill: color-mix(in srgb, var(--e9) 20%, var(--card)); } .bar.ec9 { background: var(--e9); }
+  .lbl.ec10, code.eng.ec10 { color: var(--e10); fill: var(--e10); } .med.ec10, .rng-end.ec10 { fill: var(--e10); } .p99.ec10, .whisk.ec10, .mx.ec10, .rng.ec10 { stroke: var(--e10); } .iqr.ec10 { stroke: var(--e10); fill: color-mix(in srgb, var(--e10) 20%, var(--card)); } .bar.ec10 { background: var(--e10); }
+  .lbl.ec11, code.eng.ec11 { color: var(--e11); fill: var(--e11); } .med.ec11, .rng-end.ec11 { fill: var(--e11); } .p99.ec11, .whisk.ec11, .mx.ec11, .rng.ec11 { stroke: var(--e11); } .iqr.ec11 { stroke: var(--e11); fill: color-mix(in srgb, var(--e11) 20%, var(--card)); } .bar.ec11 { background: var(--e11); }
 </style>
 </head>
 <body>
@@ -157,17 +160,19 @@
 <main>
   <h1>Physics engine report</h1>
   <ul class="context">
-    <li>This page compares four physics engines that run in the browser and in Node as WebAssembly: Rapier, Jolt, PhysX and Ammo (Bullet). Eight builds in all.</li>
+    <li>This page compares 6 physics engines that run in the browser and in Node as WebAssembly: Ammo (Bullet 2), Box3D, Havok, Jolt, PhysX and Rapier. 11 builds in all.</li>
     <li>Every engine runs the same four test scenes through one shared interface, so the numbers measure the engine and not the glue code.</li>
-    <li>Speed: Rapier's SIMD build is the fastest on the big scene, 2.8 ms per step for 1005 bodies. Ammo and Jolt are the slowest, about 3 times slower.</li>
+    <li>Speed: on the biggest scene (1005 bodies) <code>jolt/wasm-mt</code> is the fastest at 1.39 ms per step, and <code>ammo/wasm</code> the slowest at 8.51 ms, 6.1 times slower.</li>
+    <li>Threads help: Jolt with 5 threads steps the biggest scene in 1.39 ms, against 4.95 ms on one thread.</li>
     <li>Repeatability: every engine gives exactly the same result when the same scene is run again, in the same process or in a new one.</li>
-    <li>No engine gives the same result when the same bodies are added in a different order. Every peer of a networked game must add bodies in the same order.</li>
-    <li>Whether results match across different machines is not known yet: the reference results were recorded on one Windows PC only.</li>
+    <li>Every engine gives a different result when the same bodies are added in a different order, on at least one scene (only <code>box3d/wasm</code> on dominoes kept the same result). Every peer of a networked game must add bodies in the same order.</li>
+    <li>Whether results match across different machines is not known yet: the reference results were recorded on one machine only.</li>
   </ul>
-  <p class="scope">Windows 11, Intel i9-12900H (20 threads), Node 24.22.1, measured 2026-12-05. Repo <code>physics-eval</code> at <code>80c1e80</code>.</p>
+  <p class="scope">12th Gen Intel(R) Core(TM) i9-12900H (20 threads), win32/x64, node v24.22.1, measured 2026-12-06. Generated by <code>pnpm report</code> from <a href="data/bench.json">data/bench.json</a> and <a href="data/determinism.json">data/determinism.json</a>.</p>
 
   <nav>
     <a href="#engines">Engine builds</a>
+    <a href="#features">Feature comparison</a>
     <a href="#scenes">Test scenes</a>
     <a href="#bench-method">How the benchmark runs</a>
     <a href="#step-time">Step time by scene</a>
@@ -175,6 +180,7 @@
     <a href="#det-method">How the determinism checks work</a>
     <a href="#det-results">Determinism results</a>
     <a href="#order">Drift after a change of insertion order</a>
+    <a href="#notes">Engine settings</a>
     <a href="#unknown">Not measured yet</a>
     <a href="#rerun">Running it again</a>
     <a href="#sources">Sources</a>
@@ -184,18 +190,42 @@
   <p>Some engines ship more than one build. Each build is tested as its own engine.</p>
   <div class="scroll">
     <table class="matrix">
-      <thead><tr><th>Key</th><th>Engine</th><th>Version</th><th>What is different</th><th>Can save and restore state</th></tr></thead>
+      <thead><tr><th>Key</th><th>Engine</th><th>Version</th><th style="text-align:left">What is different</th><th class="num">Threads</th></tr></thead>
       <tbody>
-        <tr><td><code>rapier/compat</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Default build</td><td><span class="dot on"></span></td></tr>
-        <tr><td><code>rapier/simd</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Uses the CPU's vector instructions (SIMD)</td><td><span class="dot on"></span></td></tr>
-        <tr><td><code>rapier/deterministic</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Promises the same result on every machine</td><td><span class="dot on"></span></td></tr>
-        <tr><td><code>jolt/wasm</code></td><td>Jolt</td><td>1.1.2</td><td style="text-align:left">Default build</td><td><span class="dot on"></span></td></tr>
-        <tr><td><code>physx/pgs</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">PGS solver (older, simpler)</td><td><span class="dot off"></span></td></tr>
-        <tr><td><code>physx/tgs</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">TGS solver (newer, steadier stacks)</td><td><span class="dot off"></span></td></tr>
-        <tr><td><code>physx/tgs-det</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">TGS with the "enhanced determinism" flag</td><td><span class="dot off"></span></td></tr>
-        <tr><td><code>ammo/wasm</code></td><td>Ammo (Bullet 2)</td><td>1.1.0</td><td style="text-align:left">Default build</td><td><span class="dot off"></span></td></tr>
+        <tr><td><code class="eng ec1">ammo/wasm</code></td><td>Ammo (Bullet 2)</td><td>1.1.0</td><td style="text-align:left">Default build</td><td class="num">1</td></tr>
+        <tr><td><code class="eng ec2">box3d/wasm</code></td><td>Box3D</td><td>0.1.0</td><td style="text-align:left">Single-threaded build (box3d.js)</td><td class="num">1</td></tr>
+        <tr><td><code class="eng ec3">havok/wasm</code></td><td>Havok</td><td>1.3.14</td><td style="text-align:left">The build Babylon.js ships</td><td class="num">1</td></tr>
+        <tr><td><code class="eng ec4">jolt/wasm</code></td><td>Jolt</td><td>1.1.2</td><td style="text-align:left">Single-threaded build</td><td class="num">1</td></tr>
+        <tr><td><code class="eng ec5">jolt/wasm-mt</code></td><td>Jolt</td><td>1.1.2</td><td style="text-align:left">Multithreaded build (WASM threads)</td><td class="num">5</td></tr>
+        <tr><td><code class="eng ec6">physx/pgs</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">PGS solver (older, simpler)</td><td class="num">1</td></tr>
+        <tr><td><code class="eng ec7">physx/tgs</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">TGS solver (newer, steadier stacks)</td><td class="num">1</td></tr>
+        <tr><td><code class="eng ec8">physx/tgs-det</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">TGS with the &quot;enhanced determinism&quot; flag</td><td class="num">1</td></tr>
+        <tr><td><code class="eng ec9">rapier/compat</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Default build</td><td class="num">1</td></tr>
+        <tr><td><code class="eng ec10">rapier/deterministic</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Promises the same result on every machine</td><td class="num">1</td></tr>
+        <tr><td><code class="eng ec11">rapier/simd</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Uses the CPU's vector instructions (SIMD)</td><td class="num">1</td></tr>
       </tbody>
-      <tfoot><tr><td colspan="5"><span class="dot on"></span> yes · <span class="dot off"></span> not available in this build. Only <code>rapier/deterministic</code> claims to give the same result on every machine.</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h2 id="features">Feature comparison</h2>
+  <p>What each build offers through its JavaScript API, as this repo uses it. A missing feature may exist in the engine's C or C++ code but not in its web build.</p>
+  <div class="scroll">
+    <table class="matrix">
+      <thead><tr><th>Engine</th><th>Written in</th><th>License</th><th>Open source</th><th class="num">Threads</th><th>CCD switch</th><th>Kinematic bodies</th><th>Save and restore</th><th>Promises same result on every machine</th><th>Friction mixing</th><th>Solver setting</th><th class="num">Load ms</th></tr></thead>
+      <tbody>
+        <tr><td><code class="eng ec1">ammo/wasm</code></td><td>C++</td><td>zlib</td><td><span class="dot on"></span></td><td class="num">1</td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td>multiply only</td><td>iterations</td><td class="num">45.6</td></tr>
+        <tr><td><code class="eng ec2">box3d/wasm</code></td><td>C</td><td>MIT</td><td><span class="dot on"></span></td><td class="num">1</td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td>fixed (geometric mean)</td><td>substeps</td><td class="num">40.4</td></tr>
+        <tr><td><code class="eng ec3">havok/wasm</code></td><td>C++</td><td>MIT (binary only)</td><td><span class="dot off" title="closed source"></span></td><td class="num">1</td><td><span class="dot off"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td>settable</td><td>none exposed</td><td class="num">26.0</td></tr>
+        <tr><td><code class="eng ec4">jolt/wasm</code></td><td>C++</td><td>MIT</td><td><span class="dot on"></span></td><td class="num">1</td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td>fixed (geometric mean)</td><td>velocity steps</td><td class="num">546</td></tr>
+        <tr><td><code class="eng ec5">jolt/wasm-mt</code></td><td>C++</td><td>MIT</td><td><span class="dot on"></span></td><td class="num">5</td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td>fixed (geometric mean)</td><td>velocity steps</td><td class="num">3241</td></tr>
+        <tr><td><code class="eng ec6">physx/pgs</code></td><td>C++</td><td>BSD-3-Clause</td><td><span class="dot on"></span></td><td class="num">1</td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td>settable</td><td>iterations</td><td class="num">165</td></tr>
+        <tr><td><code class="eng ec7">physx/tgs</code></td><td>C++</td><td>BSD-3-Clause</td><td><span class="dot on"></span></td><td class="num">1</td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td>settable</td><td>iterations</td><td class="num">190</td></tr>
+        <tr><td><code class="eng ec8">physx/tgs-det</code></td><td>C++</td><td>BSD-3-Clause</td><td><span class="dot on"></span></td><td class="num">1</td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td>settable</td><td>iterations</td><td class="num">184</td></tr>
+        <tr><td><code class="eng ec9">rapier/compat</code></td><td>Rust</td><td>Apache-2.0</td><td><span class="dot on"></span></td><td class="num">1</td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td>settable</td><td>iterations</td><td class="num">65.6</td></tr>
+        <tr><td><code class="eng ec10">rapier/deterministic</code></td><td>Rust</td><td>Apache-2.0</td><td><span class="dot on"></span></td><td class="num">1</td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td>settable</td><td>iterations</td><td class="num">63.8</td></tr>
+        <tr><td><code class="eng ec11">rapier/simd</code></td><td>Rust</td><td>Apache-2.0</td><td><span class="dot on"></span></td><td class="num">1</td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td>settable</td><td>iterations</td><td class="num">67.8</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="12"><span class="dot on"></span> yes · <span class="dot off"></span> no, or not exposed to JavaScript. Every build supports all six shapes the tests use: box, sphere, capsule, cylinder, convex hull and triangle mesh. "Load ms" is the median time to load and start the engine in a new process.</td></tr></tfoot>
     </table>
   </div>
 
@@ -205,10 +235,10 @@
     <table class="matrix">
       <thead><tr><th>Scene</th><th class="num">Bodies</th><th class="num">Steps</th><th style="text-align:left">What happens</th><th style="text-align:left">What it stresses</th></tr></thead>
       <tbody>
-        <tr><td><code>pyramid</code></td><td class="num">211</td><td class="num">900</td><td style="text-align:left">A pyramid of 210 boxes stands still. At step 360 a heavy ball is added and hits it.</td><td style="text-align:left">Stable stacks, fast objects, a body added during the run</td></tr>
+        <tr><td><code>pyramid</code></td><td class="num">211</td><td class="num">900</td><td style="text-align:left">A pyramid of boxes stands still. At step 360 a heavy ball is added and hits it.</td><td style="text-align:left">Stable stacks, fast objects, a body added during the run</td></tr>
         <tr><td><code>inverted-pyramid</code></td><td class="num">211</td><td class="num">600</td><td style="text-align:left">The same pyramid upside down. It falls over.</td><td style="text-align:left">Many contacts changing at once</td></tr>
-        <tr><td><code>pile</code></td><td class="num">1005</td><td class="num">600</td><td style="text-align:left">1000 boxes, balls, capsules, cylinders and rock shapes drop into a walled pit.</td><td style="text-align:left">Many bodies, every shape type</td></tr>
-        <tr><td><code>dominoes</code></td><td class="num">201</td><td class="num">2300</td><td style="text-align:left">A line of 200 dominoes. The first one starts leaning.</td><td style="text-align:left">A long chain of contacts in order</td></tr>
+        <tr><td><code>pile</code></td><td class="num">1005</td><td class="num">600</td><td style="text-align:left">Boxes, balls, capsules, cylinders and rock shapes drop into a walled pit.</td><td style="text-align:left">Many bodies, every shape type</td></tr>
+        <tr><td><code>dominoes</code></td><td class="num">201</td><td class="num">2300</td><td style="text-align:left">A line of dominoes. The first one starts leaning.</td><td style="text-align:left">A long chain of contacts in order</td></tr>
       </tbody>
       <tfoot><tr><td colspan="5">Body counts include the ground (and the pit walls for <code>pile</code>). Default sizes, seed 1.</td></tr></tfoot>
     </table>
@@ -217,424 +247,544 @@
   <h2 id="bench-method">How the benchmark runs</h2>
   <p>Each engine and scene pair runs in its own Node process, so one engine cannot slow down another. The scene is built and run 3 times, and the report shows the middle value.</p>
   <div class="flow">
-    <div class="stage"><div class="when">Load</div><h3>Start the engine</h3>Download, compile and start the WebAssembly module. Once per process.</div>
+    <div class="stage"><div class="when">Load</div><h3>Start the engine</h3>Load, compile and start the WebAssembly module. Once per process.</div>
     <div class="stage"><div class="when">Build</div><h3>Create the scene</h3>Make a world and add every body.</div>
     <div class="stage"><div class="when">Warm up</div><h3>60 steps, not timed</h3>Lets the JavaScript compiler and the first contacts settle.</div>
     <div class="stage"><div class="when">Measure</div><h3>Time every step</h3>One step, then read back every position and rotation, timed apart.</div>
     <div class="stage"><div class="when">Check</div><h3>Hash the end state</h3>All 3 runs must end in the same state ("runs agree").</div>
   </div>
-  <p style="margin-top:14px">"Step time" is the time of one physics step of 1/60 s. A game at 60 frames per second has 16.7 ms for everything in a frame, so physics should take only part of that.</p>
+  <p style="margin-top:14px">"Step time" is the time of one physics step of 1/60 s. A game at 60 frames per second has 16.7 ms for everything in a frame, so physics should take only part of that. Multithreaded builds use more than one CPU core for that time.</p>
 
   <h2 id="step-time">Step time by scene</h2>
   <p>Each row shows how long one step takes for one engine on one scene: the typical step, the slow ones, and the slowest. The scale is logarithmic, so each grid line is 10 times the one before, and the small scenes and the big one fit on one chart.</p>
   <figure>
-    <div class="wide"><svg viewBox="0 0 960 926" role="img" aria-label="Step time of 8 engine builds on 4 scenes, log scale from 0.1 to 100 ms. For each engine: median, 95th percentile, 99th percentile and slowest step. Jolt, PhysX TGS-det and PhysX PGS go over the 16.7 ms frame on pyramid; Jolt and Ammo go over it on pile.">
-      <line class="grid" x1="185.0" y1="14" x2="185.0" y2="892"/>
-      <text class="s" x="185.0" y="910" text-anchor="middle">0.1</text>
-      <line class="grid-minor" x1="248.2" y1="14" x2="248.2" y2="892"/>
-      <text class="s" x="248.2" y="910" text-anchor="middle">0.2</text>
-      <line class="grid-minor" x1="331.8" y1="14" x2="331.8" y2="892"/>
-      <text class="s" x="331.8" y="910" text-anchor="middle">0.5</text>
-      <line class="grid" x1="395.0" y1="14" x2="395.0" y2="892"/>
-      <text class="s" x="395.0" y="910" text-anchor="middle">1</text>
-      <line class="grid-minor" x1="458.2" y1="14" x2="458.2" y2="892"/>
-      <text class="s" x="458.2" y="910" text-anchor="middle">2</text>
-      <line class="grid-minor" x1="541.8" y1="14" x2="541.8" y2="892"/>
-      <text class="s" x="541.8" y="910" text-anchor="middle">5</text>
-      <line class="grid" x1="605.0" y1="14" x2="605.0" y2="892"/>
-      <text class="s" x="605.0" y="910" text-anchor="middle">10</text>
-      <line class="grid-minor" x1="668.2" y1="14" x2="668.2" y2="892"/>
-      <text class="s" x="668.2" y="910" text-anchor="middle">20</text>
-      <line class="grid-minor" x1="751.8" y1="14" x2="751.8" y2="892"/>
-      <text class="s" x="751.8" y="910" text-anchor="middle">50</text>
-      <line class="grid" x1="815.0" y1="14" x2="815.0" y2="892"/>
-      <text class="s" x="815.0" y="910" text-anchor="middle">100 ms</text>
-      <line class="budget" x1="651.6" y1="14" x2="651.6" y2="892"/>
-      <text class="al al-bad" x="651.6" y="922" text-anchor="middle">16.7 ms = one frame at 60 fps</text>
+    <div class="wide"><svg viewBox="0 0 960 1190" role="img" aria-label="Step time of 11 engine builds on 4 scenes, log scale from 0.1 to 100 ms: median, 95th and 99th percentile, and slowest step. Slowest step over one frame: ammo/wasm and rapier/deterministic on pile.">
+      <line class="grid" x1="185.0" y1="14" x2="185.0" y2="1156"/>
+      <text class="s" x="185.0" y="1174" text-anchor="middle">0.1</text>
+      <line class="grid-minor" x1="248.2" y1="14" x2="248.2" y2="1156"/>
+      <text class="s" x="248.2" y="1174" text-anchor="middle">0.2</text>
+      <line class="grid-minor" x1="331.8" y1="14" x2="331.8" y2="1156"/>
+      <text class="s" x="331.8" y="1174" text-anchor="middle">0.5</text>
+      <line class="grid" x1="395.0" y1="14" x2="395.0" y2="1156"/>
+      <text class="s" x="395.0" y="1174" text-anchor="middle">1</text>
+      <line class="grid-minor" x1="458.2" y1="14" x2="458.2" y2="1156"/>
+      <text class="s" x="458.2" y="1174" text-anchor="middle">2</text>
+      <line class="grid-minor" x1="541.8" y1="14" x2="541.8" y2="1156"/>
+      <text class="s" x="541.8" y="1174" text-anchor="middle">5</text>
+      <line class="grid" x1="605.0" y1="14" x2="605.0" y2="1156"/>
+      <text class="s" x="605.0" y="1174" text-anchor="middle">10</text>
+      <line class="grid-minor" x1="668.2" y1="14" x2="668.2" y2="1156"/>
+      <text class="s" x="668.2" y="1174" text-anchor="middle">20</text>
+      <line class="grid-minor" x1="751.8" y1="14" x2="751.8" y2="1156"/>
+      <text class="s" x="751.8" y="1174" text-anchor="middle">50</text>
+      <line class="grid" x1="815.0" y1="14" x2="815.0" y2="1156"/>
+      <text class="s" x="815.0" y="1174" text-anchor="middle">100 ms</text>
+      <line class="budget" x1="651.6" y1="14" x2="651.6" y2="1156"/>
+      <text class="al al-bad" x="651.6" y="1186" text-anchor="middle">16.7 ms = one frame at 60 fps</text>
       <text class="t" x="10" y="32">pyramid</text>
       <text class="s" x="88" y="32">211 bodies</text>
       <text class="s" x="950" y="32" text-anchor="end">median · slowest</text>
       <text class="s m lbl ec1" x="173" y="55" text-anchor="end">ammo/wasm</text>
-      <line class="whisk ec1" x1="444.7" y1="51" x2="625.1" y2="51"/>
-      <rect class="iqr ec1" x="383.4" y="46" width="61.3" height="10" rx="2"/>
-      <line class="p99 ec1" x1="481.2" y1="44" x2="481.2" y2="58"/>
-      <circle class="mx ec1" cx="625.1" cy="51" r="3.5"/>
-      <circle class="med ec1" cx="383.4" cy="51" r="4.5"/>
-      <text class="s" x="890" y="55" text-anchor="end">0.88</text>
+      <line class="whisk ec1" x1="391.9" y1="51" x2="452.0" y2="51"/>
+      <rect class="iqr ec1" x="365.1" y="46" width="26.8" height="10" rx="2"/>
+      <line class="p99 ec1" x1="405.1" y1="44" x2="405.1" y2="58"/>
+      <circle class="mx ec1" cx="452.0" cy="51" r="3.5"/>
+      <circle class="med ec1" cx="365.1" cy="51" r="4.5"/>
+      <text class="s" x="890" y="55" text-anchor="end">0.72</text>
       <text class="s" x="898" y="55" text-anchor="middle">·</text>
-      <text class="s" x="950" y="55" text-anchor="end">12.5</text>
-      <text class="s m lbl ec2" x="173" y="77" text-anchor="end">jolt/wasm</text>
-      <line class="whisk ec2" x1="553.6" y1="73" x2="809.4" y2="73"/>
-      <rect class="iqr ec2" x="435.3" y="68" width="118.4" height="10" rx="2"/>
-      <line class="p99 ec2" x1="774.2" y1="66" x2="774.2" y2="80"/>
-      <circle class="mx-bad" cx="809.4" cy="73" r="3.5"/>
-      <circle class="med ec2" cx="435.3" cy="73" r="4.5"/>
-      <text class="s" x="890" y="77" text-anchor="end">1.55</text>
+      <text class="s" x="950" y="55" text-anchor="end">1.9</text>
+      <text class="s m lbl ec2" x="173" y="77" text-anchor="end">box3d/wasm</text>
+      <line class="whisk ec2" x1="397.3" y1="73" x2="438.7" y2="73"/>
+      <rect class="iqr ec2" x="349.8" y="68" width="47.5" height="10" rx="2"/>
+      <line class="p99 ec2" x1="412.6" y1="66" x2="412.6" y2="80"/>
+      <circle class="mx ec2" cx="438.7" cy="73" r="3.5"/>
+      <circle class="med ec2" cx="349.8" cy="73" r="4.5"/>
+      <text class="s" x="890" y="77" text-anchor="end">0.61</text>
       <text class="s" x="898" y="77" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="77" text-anchor="end">94.0</text>
-      <text class="s m lbl ec3" x="173" y="99" text-anchor="end">physx/pgs</text>
-      <line class="whisk ec3" x1="434.3" y1="95" x2="658.5" y2="95"/>
-      <rect class="iqr ec3" x="362.5" y="90" width="71.8" height="10" rx="2"/>
-      <line class="p99 ec3" x1="567.1" y1="88" x2="567.1" y2="102"/>
-      <circle class="mx-bad" cx="658.5" cy="95" r="3.5"/>
-      <circle class="med ec3" cx="362.5" cy="95" r="4.5"/>
-      <text class="s" x="890" y="99" text-anchor="end">0.70</text>
+      <text class="s" x="950" y="77" text-anchor="end">1.6</text>
+      <text class="s m lbl ec3" x="173" y="99" text-anchor="end">havok/wasm</text>
+      <line class="whisk ec3" x1="359.6" y1="95" x2="510.8" y2="95"/>
+      <rect class="iqr ec3" x="307.7" y="90" width="51.9" height="10" rx="2"/>
+      <line class="p99 ec3" x1="409.7" y1="88" x2="409.7" y2="102"/>
+      <circle class="mx ec3" cx="510.8" cy="95" r="3.5"/>
+      <circle class="med ec3" cx="307.7" cy="95" r="4.5"/>
+      <text class="s num-best" x="890" y="99" text-anchor="end">0.38</text>
       <text class="s" x="898" y="99" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="99" text-anchor="end">18.0</text>
-      <text class="s m lbl ec4" x="173" y="121" text-anchor="end">physx/tgs</text>
-      <line class="whisk ec4" x1="405.3" y1="117" x2="502.9" y2="117"/>
-      <rect class="iqr ec4" x="352.1" y="112" width="53.2" height="10" rx="2"/>
-      <line class="p99 ec4" x1="415.5" y1="110" x2="415.5" y2="124"/>
-      <circle class="mx ec4" cx="502.9" cy="117" r="3.5"/>
-      <circle class="med ec4" cx="352.1" cy="117" r="4.5"/>
-      <text class="s" x="890" y="121" text-anchor="end">0.62</text>
+      <text class="s" x="950" y="99" text-anchor="end">3.6</text>
+      <text class="s m lbl ec4" x="173" y="121" text-anchor="end">jolt/wasm</text>
+      <line class="whisk ec4" x1="444.8" y1="117" x2="523.2" y2="117"/>
+      <rect class="iqr ec4" x="403.1" y="112" width="41.7" height="10" rx="2"/>
+      <line class="p99 ec4" x1="476.4" y1="110" x2="476.4" y2="124"/>
+      <circle class="mx ec4" cx="523.2" cy="117" r="3.5"/>
+      <circle class="med ec4" cx="403.1" cy="117" r="4.5"/>
+      <text class="s" x="890" y="121" text-anchor="end">1.09</text>
       <text class="s" x="898" y="121" text-anchor="middle">·</text>
-      <text class="s" x="950" y="121" text-anchor="end">3.3</text>
-      <text class="s m lbl ec5" x="173" y="143" text-anchor="end">physx/tgs-det</text>
-      <line class="whisk ec5" x1="470.0" y1="139" x2="750.7" y2="139"/>
-      <rect class="iqr ec5" x="405.5" y="134" width="64.5" height="10" rx="2"/>
-      <line class="p99 ec5" x1="556.2" y1="132" x2="556.2" y2="146"/>
-      <circle class="mx-bad" cx="750.7" cy="139" r="3.5"/>
-      <circle class="med ec5" cx="405.5" cy="139" r="4.5"/>
-      <text class="s" x="890" y="143" text-anchor="end">1.12</text>
+      <text class="s" x="950" y="121" text-anchor="end">4.1</text>
+      <text class="s m lbl ec5" x="173" y="143" text-anchor="end">jolt/wasm-mt</text>
+      <line class="whisk ec5" x1="375.6" y1="139" x2="531.9" y2="139"/>
+      <rect class="iqr ec5" x="325.3" y="134" width="50.3" height="10" rx="2"/>
+      <line class="p99 ec5" x1="444.6" y1="132" x2="444.6" y2="146"/>
+      <circle class="mx ec5" cx="531.9" cy="139" r="3.5"/>
+      <circle class="med ec5" cx="325.3" cy="139" r="4.5"/>
+      <text class="s" x="890" y="143" text-anchor="end">0.47</text>
       <text class="s" x="898" y="143" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="143" text-anchor="end">49.4</text>
-      <text class="s m lbl ec6" x="173" y="165" text-anchor="end">rapier/compat</text>
-      <line class="whisk ec6" x1="496.1" y1="161" x2="539.9" y2="161"/>
-      <rect class="iqr ec6" x="437.1" y="156" width="59.0" height="10" rx="2"/>
-      <line class="p99 ec6" x1="511.1" y1="154" x2="511.1" y2="168"/>
-      <circle class="mx ec6" cx="539.9" cy="161" r="3.5"/>
-      <circle class="med ec6" cx="437.1" cy="161" r="4.5"/>
-      <text class="s" x="890" y="165" text-anchor="end">1.59</text>
+      <text class="s" x="950" y="143" text-anchor="end">4.5</text>
+      <text class="s m lbl ec6" x="173" y="165" text-anchor="end">physx/pgs</text>
+      <line class="whisk ec6" x1="379.2" y1="161" x2="489.3" y2="161"/>
+      <rect class="iqr ec6" x="323.4" y="156" width="55.8" height="10" rx="2"/>
+      <line class="p99 ec6" x1="407.4" y1="154" x2="407.4" y2="168"/>
+      <circle class="mx ec6" cx="489.3" cy="161" r="3.5"/>
+      <circle class="med ec6" cx="323.4" cy="161" r="4.5"/>
+      <text class="s" x="890" y="165" text-anchor="end">0.46</text>
       <text class="s" x="898" y="165" text-anchor="middle">·</text>
-      <text class="s" x="950" y="165" text-anchor="end">4.9</text>
-      <text class="s m lbl ec7" x="173" y="187" text-anchor="end">rapier/deterministic</text>
-      <line class="whisk ec7" x1="481.4" y1="183" x2="518.7" y2="183"/>
-      <rect class="iqr ec7" x="409.5" y="178" width="72.0" height="10" rx="2"/>
-      <line class="p99 ec7" x1="505.8" y1="176" x2="505.8" y2="190"/>
-      <circle class="mx ec7" cx="518.7" cy="183" r="3.5"/>
-      <circle class="med ec7" cx="409.5" cy="183" r="4.5"/>
-      <text class="s" x="890" y="187" text-anchor="end">1.17</text>
+      <text class="s" x="950" y="165" text-anchor="end">2.8</text>
+      <text class="s m lbl ec7" x="173" y="187" text-anchor="end">physx/tgs</text>
+      <line class="whisk ec7" x1="414.2" y1="183" x2="618.8" y2="183"/>
+      <rect class="iqr ec7" x="350.2" y="178" width="64.0" height="10" rx="2"/>
+      <line class="p99 ec7" x1="473.2" y1="176" x2="473.2" y2="190"/>
+      <circle class="mx ec7" cx="618.8" cy="183" r="3.5"/>
+      <circle class="med ec7" cx="350.2" cy="183" r="4.5"/>
+      <text class="s" x="890" y="187" text-anchor="end">0.61</text>
       <text class="s" x="898" y="187" text-anchor="middle">·</text>
-      <text class="s" x="950" y="187" text-anchor="end">3.9</text>
-      <text class="s m lbl ec8" x="173" y="209" text-anchor="end">rapier/simd</text>
-      <line class="whisk ec8" x1="382.2" y1="205" x2="447.5" y2="205"/>
-      <rect class="iqr ec8" x="350.2" y="200" width="32.0" height="10" rx="2"/>
-      <line class="p99 ec8" x1="400.4" y1="198" x2="400.4" y2="212"/>
-      <circle class="mx ec8" cx="447.5" cy="205" r="3.5"/>
-      <circle class="med ec8" cx="350.2" cy="205" r="4.5"/>
-      <text class="s num-best" x="890" y="209" text-anchor="end">0.61</text>
+      <text class="s" x="950" y="187" text-anchor="end">11.6</text>
+      <text class="s m lbl ec8" x="173" y="209" text-anchor="end">physx/tgs-det</text>
+      <line class="whisk ec8" x1="458.7" y1="205" x2="550.4" y2="205"/>
+      <rect class="iqr ec8" x="399.4" y="200" width="59.3" height="10" rx="2"/>
+      <line class="p99 ec8" x1="516.5" y1="198" x2="516.5" y2="212"/>
+      <circle class="mx ec8" cx="550.4" cy="205" r="3.5"/>
+      <circle class="med ec8" cx="399.4" cy="205" r="4.5"/>
+      <text class="s" x="890" y="209" text-anchor="end">1.05</text>
       <text class="s" x="898" y="209" text-anchor="middle">·</text>
-      <text class="s" x="950" y="209" text-anchor="end">1.8</text>
-      <text class="t" x="10" y="256">inverted-pyramid</text>
-      <text class="s" x="172" y="256">211 bodies</text>
-      <text class="s" x="950" y="256" text-anchor="end">median · slowest</text>
-      <text class="s m lbl ec1" x="173" y="279" text-anchor="end">ammo/wasm</text>
-      <line class="whisk ec1" x1="426.5" y1="275" x2="515.1" y2="275"/>
-      <rect class="iqr ec1" x="378.8" y="270" width="47.7" height="10" rx="2"/>
-      <line class="p99 ec1" x1="456.4" y1="268" x2="456.4" y2="282"/>
-      <circle class="mx ec1" cx="515.1" cy="275" r="3.5"/>
-      <circle class="med ec1" cx="378.8" cy="275" r="4.5"/>
-      <text class="s" x="890" y="279" text-anchor="end">0.84</text>
-      <text class="s" x="898" y="279" text-anchor="middle">·</text>
-      <text class="s" x="950" y="279" text-anchor="end">3.7</text>
-      <text class="s m lbl ec2" x="173" y="301" text-anchor="end">jolt/wasm</text>
-      <line class="whisk ec2" x1="482.0" y1="297" x2="577.9" y2="297"/>
-      <rect class="iqr ec2" x="428.6" y="292" width="53.5" height="10" rx="2"/>
-      <line class="p99 ec2" x1="519.4" y1="290" x2="519.4" y2="304"/>
-      <circle class="mx ec2" cx="577.9" cy="297" r="3.5"/>
-      <circle class="med ec2" cx="428.6" cy="297" r="4.5"/>
-      <text class="s" x="890" y="301" text-anchor="end">1.45</text>
-      <text class="s" x="898" y="301" text-anchor="middle">·</text>
-      <text class="s" x="950" y="301" text-anchor="end">7.4</text>
-      <text class="s m lbl ec3" x="173" y="323" text-anchor="end">physx/pgs</text>
-      <line class="whisk ec3" x1="449.0" y1="319" x2="562.6" y2="319"/>
-      <rect class="iqr ec3" x="364.3" y="314" width="84.7" height="10" rx="2"/>
-      <line class="p99 ec3" x1="521.5" y1="312" x2="521.5" y2="326"/>
-      <circle class="mx ec3" cx="562.6" cy="319" r="3.5"/>
-      <circle class="med ec3" cx="364.3" cy="319" r="4.5"/>
-      <text class="s" x="890" y="323" text-anchor="end">0.71</text>
-      <text class="s" x="898" y="323" text-anchor="middle">·</text>
-      <text class="s" x="950" y="323" text-anchor="end">6.3</text>
-      <text class="s m lbl ec4" x="173" y="345" text-anchor="end">physx/tgs</text>
-      <line class="whisk ec4" x1="431.8" y1="341" x2="560.1" y2="341"/>
-      <rect class="iqr ec4" x="371.4" y="336" width="60.4" height="10" rx="2"/>
-      <line class="p99 ec4" x1="487.1" y1="334" x2="487.1" y2="348"/>
-      <circle class="mx ec4" cx="560.1" cy="341" r="3.5"/>
-      <circle class="med ec4" cx="371.4" cy="341" r="4.5"/>
-      <text class="s" x="890" y="345" text-anchor="end">0.77</text>
+      <text class="s" x="950" y="209" text-anchor="end">5.5</text>
+      <text class="s m lbl ec9" x="173" y="231" text-anchor="end">rapier/compat</text>
+      <line class="whisk ec9" x1="476.2" y1="227" x2="518.7" y2="227"/>
+      <rect class="iqr ec9" x="420.5" y="222" width="55.7" height="10" rx="2"/>
+      <line class="p99 ec9" x1="499.7" y1="220" x2="499.7" y2="234"/>
+      <circle class="mx ec9" cx="518.7" cy="227" r="3.5"/>
+      <circle class="med ec9" cx="420.5" cy="227" r="4.5"/>
+      <text class="s" x="890" y="231" text-anchor="end">1.32</text>
+      <text class="s" x="898" y="231" text-anchor="middle">·</text>
+      <text class="s" x="950" y="231" text-anchor="end">3.9</text>
+      <text class="s m lbl ec10" x="173" y="253" text-anchor="end">rapier/deterministic</text>
+      <line class="whisk ec10" x1="487.1" y1="249" x2="505.0" y2="249"/>
+      <rect class="iqr ec10" x="435.6" y="244" width="51.5" height="10" rx="2"/>
+      <line class="p99 ec10" x1="494.6" y1="242" x2="494.6" y2="256"/>
+      <circle class="mx ec10" cx="505.0" cy="249" r="3.5"/>
+      <circle class="med ec10" cx="435.6" cy="249" r="4.5"/>
+      <text class="s" x="890" y="253" text-anchor="end">1.56</text>
+      <text class="s" x="898" y="253" text-anchor="middle">·</text>
+      <text class="s" x="950" y="253" text-anchor="end">3.3</text>
+      <text class="s m lbl ec11" x="173" y="275" text-anchor="end">rapier/simd</text>
+      <line class="whisk ec11" x1="402.8" y1="271" x2="460.9" y2="271"/>
+      <rect class="iqr ec11" x="351.5" y="266" width="51.3" height="10" rx="2"/>
+      <line class="p99 ec11" x1="426.7" y1="264" x2="426.7" y2="278"/>
+      <circle class="mx ec11" cx="460.9" cy="271" r="3.5"/>
+      <circle class="med ec11" cx="351.5" cy="271" r="4.5"/>
+      <text class="s" x="890" y="275" text-anchor="end">0.62</text>
+      <text class="s" x="898" y="275" text-anchor="middle">·</text>
+      <text class="s" x="950" y="275" text-anchor="end">2.1</text>
+      <text class="t" x="10" y="322">inverted-pyramid</text>
+      <text class="s" x="172" y="322">211 bodies</text>
+      <text class="s" x="950" y="322" text-anchor="end">median · slowest</text>
+      <text class="s m lbl ec1" x="173" y="345" text-anchor="end">ammo/wasm</text>
+      <line class="whisk ec1" x1="393.4" y1="341" x2="435.1" y2="341"/>
+      <rect class="iqr ec1" x="351.6" y="336" width="41.9" height="10" rx="2"/>
+      <line class="p99 ec1" x1="406.1" y1="334" x2="406.1" y2="348"/>
+      <circle class="mx ec1" cx="435.1" cy="341" r="3.5"/>
+      <circle class="med ec1" cx="351.6" cy="341" r="4.5"/>
+      <text class="s" x="890" y="345" text-anchor="end">0.62</text>
       <text class="s" x="898" y="345" text-anchor="middle">·</text>
-      <text class="s" x="950" y="345" text-anchor="end">6.1</text>
-      <text class="s m lbl ec5" x="173" y="367" text-anchor="end">physx/tgs-det</text>
-      <line class="whisk ec5" x1="443.2" y1="363" x2="526.7" y2="363"/>
-      <rect class="iqr ec5" x="406.1" y="358" width="37.2" height="10" rx="2"/>
-      <line class="p99 ec5" x1="474.6" y1="356" x2="474.6" y2="370"/>
-      <circle class="mx ec5" cx="526.7" cy="363" r="3.5"/>
-      <circle class="med ec5" cx="406.1" cy="363" r="4.5"/>
-      <text class="s" x="890" y="367" text-anchor="end">1.13</text>
+      <text class="s" x="950" y="345" text-anchor="end">1.6</text>
+      <text class="s m lbl ec2" x="173" y="367" text-anchor="end">box3d/wasm</text>
+      <line class="whisk ec2" x1="374.7" y1="363" x2="411.1" y2="363"/>
+      <rect class="iqr ec2" x="337.1" y="358" width="37.6" height="10" rx="2"/>
+      <line class="p99 ec2" x1="390.5" y1="356" x2="390.5" y2="370"/>
+      <circle class="mx ec2" cx="411.1" cy="363" r="3.5"/>
+      <circle class="med ec2" cx="337.1" cy="363" r="4.5"/>
+      <text class="s" x="890" y="367" text-anchor="end">0.53</text>
       <text class="s" x="898" y="367" text-anchor="middle">·</text>
-      <text class="s" x="950" y="367" text-anchor="end">4.2</text>
-      <text class="s m lbl ec6" x="173" y="389" text-anchor="end">rapier/compat</text>
-      <line class="whisk ec6" x1="467.2" y1="385" x2="547.7" y2="385"/>
-      <rect class="iqr ec6" x="427.2" y="380" width="40.0" height="10" rx="2"/>
-      <line class="p99 ec6" x1="491.1" y1="378" x2="491.1" y2="392"/>
-      <circle class="mx ec6" cx="547.7" cy="385" r="3.5"/>
-      <circle class="med ec6" cx="427.2" cy="385" r="4.5"/>
-      <text class="s" x="890" y="389" text-anchor="end">1.42</text>
+      <text class="s" x="950" y="367" text-anchor="end">1.2</text>
+      <text class="s m lbl ec3" x="173" y="389" text-anchor="end">havok/wasm</text>
+      <line class="whisk ec3" x1="335.7" y1="385" x2="456.3" y2="385"/>
+      <rect class="iqr ec3" x="295.7" y="380" width="40.0" height="10" rx="2"/>
+      <line class="p99 ec3" x1="362.4" y1="378" x2="362.4" y2="392"/>
+      <circle class="mx ec3" cx="456.3" cy="385" r="3.5"/>
+      <circle class="med ec3" cx="295.7" cy="385" r="4.5"/>
+      <text class="s num-best" x="890" y="389" text-anchor="end">0.34</text>
       <text class="s" x="898" y="389" text-anchor="middle">·</text>
-      <text class="s" x="950" y="389" text-anchor="end">5.3</text>
-      <text class="s m lbl ec7" x="173" y="411" text-anchor="end">rapier/deterministic</text>
-      <line class="whisk ec7" x1="474.0" y1="407" x2="533.2" y2="407"/>
-      <rect class="iqr ec7" x="431.9" y="402" width="42.1" height="10" rx="2"/>
-      <line class="p99 ec7" x1="490.0" y1="400" x2="490.0" y2="414"/>
-      <circle class="mx ec7" cx="533.2" cy="407" r="3.5"/>
-      <circle class="med ec7" cx="431.9" cy="407" r="4.5"/>
-      <text class="s" x="890" y="411" text-anchor="end">1.50</text>
+      <text class="s" x="950" y="389" text-anchor="end">2.0</text>
+      <text class="s m lbl ec4" x="173" y="411" text-anchor="end">jolt/wasm</text>
+      <line class="whisk ec4" x1="435.4" y1="407" x2="472.3" y2="407"/>
+      <rect class="iqr ec4" x="397.3" y="402" width="38.1" height="10" rx="2"/>
+      <line class="p99 ec4" x1="451.6" y1="400" x2="451.6" y2="414"/>
+      <circle class="mx ec4" cx="472.3" cy="407" r="3.5"/>
+      <circle class="med ec4" cx="397.3" cy="407" r="4.5"/>
+      <text class="s" x="890" y="411" text-anchor="end">1.03</text>
       <text class="s" x="898" y="411" text-anchor="middle">·</text>
-      <text class="s" x="950" y="411" text-anchor="end">4.6</text>
-      <text class="s m lbl ec8" x="173" y="433" text-anchor="end">rapier/simd</text>
-      <line class="whisk ec8" x1="405.4" y1="429" x2="505.3" y2="429"/>
-      <rect class="iqr ec8" x="342.9" y="424" width="62.5" height="10" rx="2"/>
-      <line class="p99 ec8" x1="430.6" y1="422" x2="430.6" y2="436"/>
-      <circle class="mx ec8" cx="505.3" cy="429" r="3.5"/>
-      <circle class="med ec8" cx="342.9" cy="429" r="4.5"/>
-      <text class="s num-best" x="890" y="433" text-anchor="end">0.56</text>
+      <text class="s" x="950" y="411" text-anchor="end">2.3</text>
+      <text class="s m lbl ec5" x="173" y="433" text-anchor="end">jolt/wasm-mt</text>
+      <line class="whisk ec5" x1="343.4" y1="429" x2="374.8" y2="429"/>
+      <rect class="iqr ec5" x="319.4" y="424" width="24.1" height="10" rx="2"/>
+      <line class="p99 ec5" x1="354.6" y1="422" x2="354.6" y2="436"/>
+      <circle class="mx ec5" cx="374.8" cy="429" r="3.5"/>
+      <circle class="med ec5" cx="319.4" cy="429" r="4.5"/>
+      <text class="s" x="890" y="433" text-anchor="end">0.44</text>
       <text class="s" x="898" y="433" text-anchor="middle">·</text>
-      <text class="s" x="950" y="433" text-anchor="end">3.4</text>
-      <text class="t" x="10" y="480">pile</text>
-      <text class="s" x="60" y="480">1005 bodies</text>
-      <text class="s" x="950" y="480" text-anchor="end">median · slowest</text>
-      <text class="s m lbl ec1" x="173" y="503" text-anchor="end">ammo/wasm</text>
-      <line class="whisk ec1" x1="618.2" y1="499" x2="709.3" y2="499"/>
-      <rect class="iqr ec1" x="591.1" y="494" width="27.1" height="10" rx="2"/>
-      <line class="p99 ec1" x1="668.4" y1="492" x2="668.4" y2="506"/>
-      <circle class="mx-bad" cx="709.3" cy="499" r="3.5"/>
-      <circle class="med ec1" cx="591.1" cy="499" r="4.5"/>
-      <text class="s" x="890" y="503" text-anchor="end">8.59</text>
-      <text class="s" x="898" y="503" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="503" text-anchor="end">31.4</text>
-      <text class="s m lbl ec2" x="173" y="525" text-anchor="end">jolt/wasm</text>
-      <line class="whisk ec2" x1="659.4" y1="521" x2="776.2" y2="521"/>
-      <rect class="iqr ec2" x="587.5" y="516" width="72.0" height="10" rx="2"/>
-      <line class="p99 ec2" x1="706.0" y1="514" x2="706.0" y2="528"/>
-      <circle class="mx-bad" cx="776.2" cy="521" r="3.5"/>
-      <circle class="med ec2" cx="587.5" cy="521" r="4.5"/>
-      <text class="s" x="890" y="525" text-anchor="end">8.25</text>
-      <text class="s" x="898" y="525" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="525" text-anchor="end">65.4</text>
-      <text class="s m lbl ec3" x="173" y="547" text-anchor="end">physx/pgs</text>
-      <line class="whisk ec3" x1="555.1" y1="543" x2="609.8" y2="543"/>
-      <rect class="iqr ec3" x="520.3" y="538" width="34.8" height="10" rx="2"/>
-      <line class="p99 ec3" x1="568.8" y1="536" x2="568.8" y2="550"/>
-      <circle class="mx ec3" cx="609.8" cy="543" r="3.5"/>
-      <circle class="med ec3" cx="520.3" cy="543" r="4.5"/>
-      <text class="s" x="890" y="547" text-anchor="end">3.95</text>
-      <text class="s" x="898" y="547" text-anchor="middle">·</text>
-      <text class="s" x="950" y="547" text-anchor="end">10.5</text>
-      <text class="s m lbl ec4" x="173" y="569" text-anchor="end">physx/tgs</text>
-      <line class="whisk ec4" x1="553.5" y1="565" x2="584.3" y2="565"/>
-      <rect class="iqr ec4" x="527.8" y="560" width="25.7" height="10" rx="2"/>
-      <line class="p99 ec4" x1="562.0" y1="558" x2="562.0" y2="572"/>
-      <circle class="mx ec4" cx="584.3" cy="565" r="3.5"/>
-      <circle class="med ec4" cx="527.8" cy="565" r="4.5"/>
-      <text class="s" x="890" y="569" text-anchor="end">4.29</text>
-      <text class="s" x="898" y="569" text-anchor="middle">·</text>
-      <text class="s" x="950" y="569" text-anchor="end">8.0</text>
-      <text class="s m lbl ec5" x="173" y="591" text-anchor="end">physx/tgs-det</text>
-      <line class="whisk ec5" x1="564.2" y1="587" x2="581.4" y2="587"/>
-      <rect class="iqr ec5" x="541.8" y="582" width="22.4" height="10" rx="2"/>
-      <line class="p99 ec5" x1="575.2" y1="580" x2="575.2" y2="594"/>
-      <circle class="mx ec5" cx="581.4" cy="587" r="3.5"/>
-      <circle class="med ec5" cx="541.8" cy="587" r="4.5"/>
-      <text class="s" x="890" y="591" text-anchor="end">5.00</text>
-      <text class="s" x="898" y="591" text-anchor="middle">·</text>
-      <text class="s" x="950" y="591" text-anchor="end">7.7</text>
-      <text class="s m lbl ec6" x="173" y="613" text-anchor="end">rapier/compat</text>
-      <line class="whisk ec6" x1="606.8" y1="609" x2="631.5" y2="609"/>
-      <rect class="iqr ec6" x="572.5" y="604" width="34.3" height="10" rx="2"/>
-      <line class="p99 ec6" x1="620.5" y1="602" x2="620.5" y2="616"/>
-      <circle class="mx ec6" cx="631.5" cy="609" r="3.5"/>
-      <circle class="med ec6" cx="572.5" cy="609" r="4.5"/>
-      <text class="s" x="890" y="613" text-anchor="end">7.00</text>
-      <text class="s" x="898" y="613" text-anchor="middle">·</text>
-      <text class="s" x="950" y="613" text-anchor="end">13.4</text>
-      <text class="s m lbl ec7" x="173" y="635" text-anchor="end">rapier/deterministic</text>
-      <line class="whisk ec7" x1="582.9" y1="631" x2="617.0" y2="631"/>
-      <rect class="iqr ec7" x="554.5" y="626" width="28.5" height="10" rx="2"/>
-      <line class="p99 ec7" x1="606.7" y1="624" x2="606.7" y2="638"/>
-      <circle class="mx ec7" cx="617.0" cy="631" r="3.5"/>
-      <circle class="med ec7" cx="554.5" cy="631" r="4.5"/>
-      <text class="s" x="890" y="635" text-anchor="end">5.75</text>
+      <text class="s" x="950" y="433" text-anchor="end">0.8</text>
+      <text class="s m lbl ec6" x="173" y="455" text-anchor="end">physx/pgs</text>
+      <line class="whisk ec6" x1="369.2" y1="451" x2="427.2" y2="451"/>
+      <rect class="iqr ec6" x="312.9" y="446" width="56.3" height="10" rx="2"/>
+      <line class="p99 ec6" x1="377.8" y1="444" x2="377.8" y2="458"/>
+      <circle class="mx ec6" cx="427.2" cy="451" r="3.5"/>
+      <circle class="med ec6" cx="312.9" cy="451" r="4.5"/>
+      <text class="s" x="890" y="455" text-anchor="end">0.41</text>
+      <text class="s" x="898" y="455" text-anchor="middle">·</text>
+      <text class="s" x="950" y="455" text-anchor="end">1.4</text>
+      <text class="s m lbl ec7" x="173" y="477" text-anchor="end">physx/tgs</text>
+      <line class="whisk ec7" x1="390.2" y1="473" x2="428.5" y2="473"/>
+      <rect class="iqr ec7" x="340.3" y="468" width="49.9" height="10" rx="2"/>
+      <line class="p99 ec7" x1="404.3" y1="466" x2="404.3" y2="480"/>
+      <circle class="mx ec7" cx="428.5" cy="473" r="3.5"/>
+      <circle class="med ec7" cx="340.3" cy="473" r="4.5"/>
+      <text class="s" x="890" y="477" text-anchor="end">0.55</text>
+      <text class="s" x="898" y="477" text-anchor="middle">·</text>
+      <text class="s" x="950" y="477" text-anchor="end">1.4</text>
+      <text class="s m lbl ec8" x="173" y="499" text-anchor="end">physx/tgs-det</text>
+      <line class="whisk ec8" x1="410.8" y1="495" x2="427.0" y2="495"/>
+      <rect class="iqr ec8" x="361.3" y="490" width="49.5" height="10" rx="2"/>
+      <line class="p99 ec8" x1="417.7" y1="488" x2="417.7" y2="502"/>
+      <circle class="mx ec8" cx="427.0" cy="495" r="3.5"/>
+      <circle class="med ec8" cx="361.3" cy="495" r="4.5"/>
+      <text class="s" x="890" y="499" text-anchor="end">0.69</text>
+      <text class="s" x="898" y="499" text-anchor="middle">·</text>
+      <text class="s" x="950" y="499" text-anchor="end">1.4</text>
+      <text class="s m lbl ec9" x="173" y="521" text-anchor="end">rapier/compat</text>
+      <line class="whisk ec9" x1="440.2" y1="517" x2="473.0" y2="517"/>
+      <rect class="iqr ec9" x="400.9" y="512" width="39.3" height="10" rx="2"/>
+      <line class="p99 ec9" x1="462.8" y1="510" x2="462.8" y2="524"/>
+      <circle class="mx ec9" cx="473.0" cy="517" r="3.5"/>
+      <circle class="med ec9" cx="400.9" cy="517" r="4.5"/>
+      <text class="s" x="890" y="521" text-anchor="end">1.07</text>
+      <text class="s" x="898" y="521" text-anchor="middle">·</text>
+      <text class="s" x="950" y="521" text-anchor="end">2.4</text>
+      <text class="s m lbl ec10" x="173" y="543" text-anchor="end">rapier/deterministic</text>
+      <line class="whisk ec10" x1="468.1" y1="539" x2="500.7" y2="539"/>
+      <rect class="iqr ec10" x="413.7" y="534" width="54.4" height="10" rx="2"/>
+      <line class="p99 ec10" x1="487.2" y1="532" x2="487.2" y2="546"/>
+      <circle class="mx ec10" cx="500.7" cy="539" r="3.5"/>
+      <circle class="med ec10" cx="413.7" cy="539" r="4.5"/>
+      <text class="s" x="890" y="543" text-anchor="end">1.23</text>
+      <text class="s" x="898" y="543" text-anchor="middle">·</text>
+      <text class="s" x="950" y="543" text-anchor="end">3.2</text>
+      <text class="s m lbl ec11" x="173" y="565" text-anchor="end">rapier/simd</text>
+      <line class="whisk ec11" x1="352.9" y1="561" x2="420.5" y2="561"/>
+      <rect class="iqr ec11" x="324.8" y="556" width="28.1" height="10" rx="2"/>
+      <line class="p99 ec11" x1="373.5" y1="554" x2="373.5" y2="568"/>
+      <circle class="mx ec11" cx="420.5" cy="561" r="3.5"/>
+      <circle class="med ec11" cx="324.8" cy="561" r="4.5"/>
+      <text class="s" x="890" y="565" text-anchor="end">0.46</text>
+      <text class="s" x="898" y="565" text-anchor="middle">·</text>
+      <text class="s" x="950" y="565" text-anchor="end">1.3</text>
+      <text class="t" x="10" y="612">pile</text>
+      <text class="s" x="60" y="612">1005 bodies</text>
+      <text class="s" x="950" y="612" text-anchor="end">median · slowest</text>
+      <text class="s m lbl ec1" x="173" y="635" text-anchor="end">ammo/wasm</text>
+      <line class="whisk ec1" x1="656.2" y1="631" x2="709.7" y2="631"/>
+      <rect class="iqr ec1" x="590.3" y="626" width="65.9" height="10" rx="2"/>
+      <line class="p99 ec1" x1="681.4" y1="624" x2="681.4" y2="638"/>
+      <circle class="mx-bad" cx="709.7" cy="631" r="3.5"/>
+      <circle class="med ec1" cx="590.3" cy="631" r="4.5"/>
+      <text class="s" x="890" y="635" text-anchor="end">8.51</text>
       <text class="s" x="898" y="635" text-anchor="middle">·</text>
-      <text class="s" x="950" y="635" text-anchor="end">11.4</text>
-      <text class="s m lbl ec8" x="173" y="657" text-anchor="end">rapier/simd</text>
-      <line class="whisk ec8" x1="541.1" y1="653" x2="562.4" y2="653"/>
-      <rect class="iqr ec8" x="488.7" y="648" width="52.3" height="10" rx="2"/>
-      <line class="p99 ec8" x1="552.0" y1="646" x2="552.0" y2="660"/>
-      <circle class="mx ec8" cx="562.4" cy="653" r="3.5"/>
-      <circle class="med ec8" cx="488.7" cy="653" r="4.5"/>
-      <text class="s num-best" x="890" y="657" text-anchor="end">2.79</text>
+      <text class="s num-bad" x="950" y="635" text-anchor="end">31.5</text>
+      <text class="s m lbl ec2" x="173" y="657" text-anchor="end">box3d/wasm</text>
+      <line class="whisk ec2" x1="528.9" y1="653" x2="553.9" y2="653"/>
+      <rect class="iqr ec2" x="471.7" y="648" width="57.2" height="10" rx="2"/>
+      <line class="p99 ec2" x1="541.3" y1="646" x2="541.3" y2="660"/>
+      <circle class="mx ec2" cx="553.9" cy="653" r="3.5"/>
+      <circle class="med ec2" cx="471.7" cy="653" r="4.5"/>
+      <text class="s" x="890" y="657" text-anchor="end">2.32</text>
       <text class="s" x="898" y="657" text-anchor="middle">·</text>
-      <text class="s" x="950" y="657" text-anchor="end">6.3</text>
-      <text class="t" x="10" y="704">dominoes</text>
-      <text class="s" x="97" y="704">201 bodies</text>
-      <text class="s" x="950" y="704" text-anchor="end">median · slowest</text>
-      <text class="s m lbl ec1" x="173" y="727" text-anchor="end">ammo/wasm</text>
-      <line class="whisk ec1" x1="346.3" y1="723" x2="432.4" y2="723"/>
-      <rect class="iqr ec1" x="310.5" y="718" width="35.7" height="10" rx="2"/>
-      <line class="p99 ec1" x1="380.1" y1="716" x2="380.1" y2="730"/>
-      <circle class="mx ec1" cx="432.4" cy="723" r="3.5"/>
-      <circle class="med ec1" cx="310.5" cy="723" r="4.5"/>
-      <text class="s" x="890" y="727" text-anchor="end">0.40</text>
-      <text class="s" x="898" y="727" text-anchor="middle">·</text>
-      <text class="s" x="950" y="727" text-anchor="end">1.5</text>
-      <text class="s m lbl ec2" x="173" y="749" text-anchor="end">jolt/wasm</text>
-      <line class="whisk ec2" x1="390.0" y1="745" x2="461.6" y2="745"/>
-      <rect class="iqr ec2" x="334.7" y="740" width="55.4" height="10" rx="2"/>
-      <line class="p99 ec2" x1="407.5" y1="738" x2="407.5" y2="752"/>
-      <circle class="mx ec2" cx="461.6" cy="745" r="3.5"/>
-      <circle class="med ec2" cx="334.7" cy="745" r="4.5"/>
-      <text class="s" x="890" y="749" text-anchor="end">0.52</text>
-      <text class="s" x="898" y="749" text-anchor="middle">·</text>
-      <text class="s" x="950" y="749" text-anchor="end">2.1</text>
-      <text class="s m lbl ec3" x="173" y="771" text-anchor="end">physx/pgs</text>
-      <line class="whisk ec3" x1="321.6" y1="767" x2="394.3" y2="767"/>
-      <rect class="iqr ec3" x="265.2" y="762" width="56.3" height="10" rx="2"/>
-      <line class="p99 ec3" x1="335.9" y1="760" x2="335.9" y2="774"/>
-      <circle class="mx ec3" cx="394.3" cy="767" r="3.5"/>
-      <circle class="med ec3" cx="265.2" cy="767" r="4.5"/>
-      <text class="s num-best" x="890" y="771" text-anchor="end">0.24</text>
-      <text class="s" x="898" y="771" text-anchor="middle">·</text>
-      <text class="s" x="950" y="771" text-anchor="end">1.0</text>
-      <text class="s m lbl ec4" x="173" y="793" text-anchor="end">physx/tgs</text>
-      <line class="whisk ec4" x1="344.1" y1="789" x2="390.8" y2="789"/>
-      <rect class="iqr ec4" x="286.7" y="784" width="57.4" height="10" rx="2"/>
-      <line class="p99 ec4" x1="363.4" y1="782" x2="363.4" y2="796"/>
-      <circle class="mx ec4" cx="390.8" cy="789" r="3.5"/>
-      <circle class="med ec4" cx="286.7" cy="789" r="4.5"/>
-      <text class="s" x="890" y="793" text-anchor="end">0.30</text>
-      <text class="s" x="898" y="793" text-anchor="middle">·</text>
-      <text class="s" x="950" y="793" text-anchor="end">1.0</text>
-      <text class="s m lbl ec5" x="173" y="815" text-anchor="end">physx/tgs-det</text>
-      <line class="whisk ec5" x1="366.9" y1="811" x2="418.3" y2="811"/>
-      <rect class="iqr ec5" x="334.8" y="806" width="32.1" height="10" rx="2"/>
-      <line class="p99 ec5" x1="381.5" y1="804" x2="381.5" y2="818"/>
-      <circle class="mx ec5" cx="418.3" cy="811" r="3.5"/>
-      <circle class="med ec5" cx="334.8" cy="811" r="4.5"/>
-      <text class="s" x="890" y="815" text-anchor="end">0.52</text>
-      <text class="s" x="898" y="815" text-anchor="middle">·</text>
-      <text class="s" x="950" y="815" text-anchor="end">1.3</text>
-      <text class="s m lbl ec6" x="173" y="837" text-anchor="end">rapier/compat</text>
-      <line class="whisk ec6" x1="461.0" y1="833" x2="634.2" y2="833"/>
-      <rect class="iqr ec6" x="409.4" y="828" width="51.6" height="10" rx="2"/>
-      <line class="p99 ec6" x1="538.3" y1="826" x2="538.3" y2="840"/>
-      <circle class="mx ec6" cx="634.2" cy="833" r="3.5"/>
-      <circle class="med ec6" cx="409.4" cy="833" r="4.5"/>
-      <text class="s" x="890" y="837" text-anchor="end">1.17</text>
-      <text class="s" x="898" y="837" text-anchor="middle">·</text>
-      <text class="s" x="950" y="837" text-anchor="end">13.8</text>
-      <text class="s m lbl ec7" x="173" y="859" text-anchor="end">rapier/deterministic</text>
-      <line class="whisk ec7" x1="424.4" y1="855" x2="488.8" y2="855"/>
-      <rect class="iqr ec7" x="367.8" y="850" width="56.6" height="10" rx="2"/>
-      <line class="p99 ec7" x1="437.5" y1="848" x2="437.5" y2="862"/>
-      <circle class="mx ec7" cx="488.8" cy="855" r="3.5"/>
-      <circle class="med ec7" cx="367.8" cy="855" r="4.5"/>
-      <text class="s" x="890" y="859" text-anchor="end">0.74</text>
-      <text class="s" x="898" y="859" text-anchor="middle">·</text>
-      <text class="s" x="950" y="859" text-anchor="end">2.8</text>
-      <text class="s m lbl ec8" x="173" y="881" text-anchor="end">rapier/simd</text>
-      <line class="whisk ec8" x1="383.5" y1="877" x2="555.5" y2="877"/>
-      <rect class="iqr ec8" x="336.8" y="872" width="46.8" height="10" rx="2"/>
-      <line class="p99 ec8" x1="427.0" y1="870" x2="427.0" y2="884"/>
-      <circle class="mx ec8" cx="555.5" cy="877" r="3.5"/>
-      <circle class="med ec8" cx="336.8" cy="877" r="4.5"/>
-      <text class="s" x="890" y="881" text-anchor="end">0.53</text>
-      <text class="s" x="898" y="881" text-anchor="middle">·</text>
-      <text class="s" x="950" y="881" text-anchor="end">5.8</text>
+      <text class="s" x="950" y="657" text-anchor="end">5.7</text>
+      <text class="s m lbl ec3" x="173" y="679" text-anchor="end">havok/wasm</text>
+      <line class="whisk ec3" x1="515.9" y1="675" x2="592.8" y2="675"/>
+      <rect class="iqr ec3" x="482.5" y="670" width="33.4" height="10" rx="2"/>
+      <line class="p99 ec3" x1="535.2" y1="668" x2="535.2" y2="682"/>
+      <circle class="mx ec3" cx="592.8" cy="675" r="3.5"/>
+      <circle class="med ec3" cx="482.5" cy="675" r="4.5"/>
+      <text class="s" x="890" y="679" text-anchor="end">2.61</text>
+      <text class="s" x="898" y="679" text-anchor="middle">·</text>
+      <text class="s" x="950" y="679" text-anchor="end">8.8</text>
+      <text class="s m lbl ec4" x="173" y="701" text-anchor="end">jolt/wasm</text>
+      <line class="whisk ec4" x1="589.8" y1="697" x2="625.3" y2="697"/>
+      <rect class="iqr ec4" x="540.8" y="692" width="49.0" height="10" rx="2"/>
+      <line class="p99 ec4" x1="613.4" y1="690" x2="613.4" y2="704"/>
+      <circle class="mx ec4" cx="625.3" cy="697" r="3.5"/>
+      <circle class="med ec4" cx="540.8" cy="697" r="4.5"/>
+      <text class="s" x="890" y="701" text-anchor="end">4.95</text>
+      <text class="s" x="898" y="701" text-anchor="middle">·</text>
+      <text class="s" x="950" y="701" text-anchor="end">12.5</text>
+      <text class="s m lbl ec5" x="173" y="723" text-anchor="end">jolt/wasm-mt</text>
+      <line class="whisk ec5" x1="441.8" y1="719" x2="466.2" y2="719"/>
+      <rect class="iqr ec5" x="425.1" y="714" width="16.7" height="10" rx="2"/>
+      <line class="p99 ec5" x1="449.7" y1="712" x2="449.7" y2="726"/>
+      <circle class="mx ec5" cx="466.2" cy="719" r="3.5"/>
+      <circle class="med ec5" cx="425.1" cy="719" r="4.5"/>
+      <text class="s num-best" x="890" y="723" text-anchor="end">1.39</text>
+      <text class="s" x="898" y="723" text-anchor="middle">·</text>
+      <text class="s" x="950" y="723" text-anchor="end">2.2</text>
+      <text class="s m lbl ec6" x="173" y="745" text-anchor="end">physx/pgs</text>
+      <line class="whisk ec6" x1="519.6" y1="741" x2="542.0" y2="741"/>
+      <rect class="iqr ec6" x="495.1" y="736" width="24.5" height="10" rx="2"/>
+      <line class="p99 ec6" x1="529.7" y1="734" x2="529.7" y2="748"/>
+      <circle class="mx ec6" cx="542.0" cy="741" r="3.5"/>
+      <circle class="med ec6" cx="495.1" cy="741" r="4.5"/>
+      <text class="s" x="890" y="745" text-anchor="end">3.00</text>
+      <text class="s" x="898" y="745" text-anchor="middle">·</text>
+      <text class="s" x="950" y="745" text-anchor="end">5.0</text>
+      <text class="s m lbl ec7" x="173" y="767" text-anchor="end">physx/tgs</text>
+      <line class="whisk ec7" x1="526.6" y1="763" x2="549.5" y2="763"/>
+      <rect class="iqr ec7" x="503.9" y="758" width="22.7" height="10" rx="2"/>
+      <line class="p99 ec7" x1="535.6" y1="756" x2="535.6" y2="770"/>
+      <circle class="mx ec7" cx="549.5" cy="763" r="3.5"/>
+      <circle class="med ec7" cx="503.9" cy="763" r="4.5"/>
+      <text class="s" x="890" y="767" text-anchor="end">3.30</text>
+      <text class="s" x="898" y="767" text-anchor="middle">·</text>
+      <text class="s" x="950" y="767" text-anchor="end">5.4</text>
+      <text class="s m lbl ec8" x="173" y="789" text-anchor="end">physx/tgs-det</text>
+      <line class="whisk ec8" x1="550.6" y1="785" x2="573.2" y2="785"/>
+      <rect class="iqr ec8" x="527.0" y="780" width="23.5" height="10" rx="2"/>
+      <line class="p99 ec8" x1="563.3" y1="778" x2="563.3" y2="792"/>
+      <circle class="mx ec8" cx="573.2" cy="785" r="3.5"/>
+      <circle class="med ec8" cx="527.0" cy="785" r="4.5"/>
+      <text class="s" x="890" y="789" text-anchor="end">4.25</text>
+      <text class="s" x="898" y="789" text-anchor="middle">·</text>
+      <text class="s" x="950" y="789" text-anchor="end">7.1</text>
+      <text class="s m lbl ec9" x="173" y="811" text-anchor="end">rapier/compat</text>
+      <line class="whisk ec9" x1="597.5" y1="807" x2="623.1" y2="807"/>
+      <rect class="iqr ec9" x="560.5" y="802" width="37.0" height="10" rx="2"/>
+      <line class="p99 ec9" x1="613.4" y1="800" x2="613.4" y2="814"/>
+      <circle class="mx ec9" cx="623.1" cy="807" r="3.5"/>
+      <circle class="med ec9" cx="560.5" cy="807" r="4.5"/>
+      <text class="s" x="890" y="811" text-anchor="end">6.14</text>
+      <text class="s" x="898" y="811" text-anchor="middle">·</text>
+      <text class="s" x="950" y="811" text-anchor="end">12.2</text>
+      <text class="s m lbl ec10" x="173" y="833" text-anchor="end">rapier/deterministic</text>
+      <line class="whisk ec10" x1="611.1" y1="829" x2="673.5" y2="829"/>
+      <rect class="iqr ec10" x="568.9" y="824" width="42.1" height="10" rx="2"/>
+      <line class="p99 ec10" x1="634.0" y1="822" x2="634.0" y2="836"/>
+      <circle class="mx-bad" cx="673.5" cy="829" r="3.5"/>
+      <circle class="med ec10" cx="568.9" cy="829" r="4.5"/>
+      <text class="s" x="890" y="833" text-anchor="end">6.73</text>
+      <text class="s" x="898" y="833" text-anchor="middle">·</text>
+      <text class="s num-bad" x="950" y="833" text-anchor="end">21.2</text>
+      <text class="s m lbl ec11" x="173" y="855" text-anchor="end">rapier/simd</text>
+      <line class="whisk ec11" x1="567.0" y1="851" x2="592.6" y2="851"/>
+      <rect class="iqr ec11" x="503.4" y="846" width="63.6" height="10" rx="2"/>
+      <line class="p99 ec11" x1="584.5" y1="844" x2="584.5" y2="858"/>
+      <circle class="mx ec11" cx="592.6" cy="851" r="3.5"/>
+      <circle class="med ec11" cx="503.4" cy="851" r="4.5"/>
+      <text class="s" x="890" y="855" text-anchor="end">3.28</text>
+      <text class="s" x="898" y="855" text-anchor="middle">·</text>
+      <text class="s" x="950" y="855" text-anchor="end">8.7</text>
+      <text class="t" x="10" y="902">dominoes</text>
+      <text class="s" x="97" y="902">201 bodies</text>
+      <text class="s" x="950" y="902" text-anchor="end">median · slowest</text>
+      <text class="s m lbl ec1" x="173" y="925" text-anchor="end">ammo/wasm</text>
+      <line class="whisk ec1" x1="333.1" y1="921" x2="462.9" y2="921"/>
+      <rect class="iqr ec1" x="307.7" y="916" width="25.4" height="10" rx="2"/>
+      <line class="p99 ec1" x1="351.7" y1="914" x2="351.7" y2="928"/>
+      <circle class="mx ec1" cx="462.9" cy="921" r="3.5"/>
+      <circle class="med ec1" cx="307.7" cy="921" r="4.5"/>
+      <text class="s" x="890" y="925" text-anchor="end">0.38</text>
+      <text class="s" x="898" y="925" text-anchor="middle">·</text>
+      <text class="s" x="950" y="925" text-anchor="end">2.1</text>
+      <text class="s m lbl ec2" x="173" y="947" text-anchor="end">box3d/wasm</text>
+      <line class="whisk ec2" x1="330.2" y1="943" x2="380.9" y2="943"/>
+      <rect class="iqr ec2" x="299.1" y="938" width="31.0" height="10" rx="2"/>
+      <line class="p99 ec2" x1="344.7" y1="936" x2="344.7" y2="950"/>
+      <circle class="mx ec2" cx="380.9" cy="943" r="3.5"/>
+      <circle class="med ec2" cx="299.1" cy="943" r="4.5"/>
+      <text class="s" x="890" y="947" text-anchor="end">0.35</text>
+      <text class="s" x="898" y="947" text-anchor="middle">·</text>
+      <text class="s" x="950" y="947" text-anchor="end">0.9</text>
+      <text class="s m lbl ec3" x="173" y="969" text-anchor="end">havok/wasm</text>
+      <line class="whisk ec3" x1="303.4" y1="965" x2="441.7" y2="965"/>
+      <rect class="iqr ec3" x="278.3" y="960" width="25.1" height="10" rx="2"/>
+      <line class="p99 ec3" x1="325.1" y1="958" x2="325.1" y2="972"/>
+      <circle class="mx ec3" cx="441.7" cy="965" r="3.5"/>
+      <circle class="med ec3" cx="278.3" cy="965" r="4.5"/>
+      <text class="s" x="890" y="969" text-anchor="end">0.28</text>
+      <text class="s" x="898" y="969" text-anchor="middle">·</text>
+      <text class="s" x="950" y="969" text-anchor="end">1.7</text>
+      <text class="s m lbl ec4" x="173" y="991" text-anchor="end">jolt/wasm</text>
+      <line class="whisk ec4" x1="353.2" y1="987" x2="411.2" y2="987"/>
+      <rect class="iqr ec4" x="322.9" y="982" width="30.3" height="10" rx="2"/>
+      <line class="p99 ec4" x1="370.3" y1="980" x2="370.3" y2="994"/>
+      <circle class="mx ec4" cx="411.2" cy="987" r="3.5"/>
+      <circle class="med ec4" cx="322.9" cy="987" r="4.5"/>
+      <text class="s" x="890" y="991" text-anchor="end">0.45</text>
+      <text class="s" x="898" y="991" text-anchor="middle">·</text>
+      <text class="s" x="950" y="991" text-anchor="end">1.2</text>
+      <text class="s m lbl ec5" x="173" y="1013" text-anchor="end">jolt/wasm-mt</text>
+      <line class="whisk ec5" x1="287.3" y1="1009" x2="338.7" y2="1009"/>
+      <rect class="iqr ec5" x="252.8" y="1004" width="34.5" height="10" rx="2"/>
+      <line class="p99 ec5" x1="302.5" y1="1002" x2="302.5" y2="1016"/>
+      <circle class="mx ec5" cx="338.7" cy="1009" r="3.5"/>
+      <circle class="med ec5" cx="252.8" cy="1009" r="4.5"/>
+      <text class="s" x="890" y="1013" text-anchor="end">0.21</text>
+      <text class="s" x="898" y="1013" text-anchor="middle">·</text>
+      <text class="s" x="950" y="1013" text-anchor="end">0.5</text>
+      <text class="s m lbl ec6" x="173" y="1035" text-anchor="end">physx/pgs</text>
+      <line class="whisk ec6" x1="276.3" y1="1031" x2="350.2" y2="1031"/>
+      <rect class="iqr ec6" x="251.2" y="1026" width="25.1" height="10" rx="2"/>
+      <line class="p99 ec6" x1="302.8" y1="1024" x2="302.8" y2="1038"/>
+      <circle class="mx ec6" cx="350.2" cy="1031" r="3.5"/>
+      <circle class="med ec6" cx="251.2" cy="1031" r="4.5"/>
+      <text class="s num-best" x="890" y="1035" text-anchor="end">0.21</text>
+      <text class="s" x="898" y="1035" text-anchor="middle">·</text>
+      <text class="s" x="950" y="1035" text-anchor="end">0.6</text>
+      <text class="s m lbl ec7" x="173" y="1057" text-anchor="end">physx/tgs</text>
+      <line class="whisk ec7" x1="314.5" y1="1053" x2="398.8" y2="1053"/>
+      <rect class="iqr ec7" x="273.1" y="1048" width="41.4" height="10" rx="2"/>
+      <line class="p99 ec7" x1="342.1" y1="1046" x2="342.1" y2="1060"/>
+      <circle class="mx ec7" cx="398.8" cy="1053" r="3.5"/>
+      <circle class="med ec7" cx="273.1" cy="1053" r="4.5"/>
+      <text class="s" x="890" y="1057" text-anchor="end">0.26</text>
+      <text class="s" x="898" y="1057" text-anchor="middle">·</text>
+      <text class="s" x="950" y="1057" text-anchor="end">1.0</text>
+      <text class="s m lbl ec8" x="173" y="1079" text-anchor="end">physx/tgs-det</text>
+      <line class="whisk ec8" x1="351.2" y1="1075" x2="423.4" y2="1075"/>
+      <rect class="iqr ec8" x="332.7" y="1070" width="18.4" height="10" rx="2"/>
+      <line class="p99 ec8" x1="374.8" y1="1068" x2="374.8" y2="1082"/>
+      <circle class="mx ec8" cx="423.4" cy="1075" r="3.5"/>
+      <circle class="med ec8" cx="332.7" cy="1075" r="4.5"/>
+      <text class="s" x="890" y="1079" text-anchor="end">0.51</text>
+      <text class="s" x="898" y="1079" text-anchor="middle">·</text>
+      <text class="s" x="950" y="1079" text-anchor="end">1.4</text>
+      <text class="s m lbl ec9" x="173" y="1101" text-anchor="end">rapier/compat</text>
+      <line class="whisk ec9" x1="380.2" y1="1097" x2="449.3" y2="1097"/>
+      <rect class="iqr ec9" x="350.8" y="1092" width="29.4" height="10" rx="2"/>
+      <line class="p99 ec9" x1="412.1" y1="1090" x2="412.1" y2="1104"/>
+      <circle class="mx ec9" cx="449.3" cy="1097" r="3.5"/>
+      <circle class="med ec9" cx="350.8" cy="1097" r="4.5"/>
+      <text class="s" x="890" y="1101" text-anchor="end">0.62</text>
+      <text class="s" x="898" y="1101" text-anchor="middle">·</text>
+      <text class="s" x="950" y="1101" text-anchor="end">1.8</text>
+      <text class="s m lbl ec10" x="173" y="1123" text-anchor="end">rapier/deterministic</text>
+      <line class="whisk ec10" x1="380.1" y1="1119" x2="450.4" y2="1119"/>
+      <rect class="iqr ec10" x="354.9" y="1114" width="25.2" height="10" rx="2"/>
+      <line class="p99 ec10" x1="402.5" y1="1112" x2="402.5" y2="1126"/>
+      <circle class="mx ec10" cx="450.4" cy="1119" r="3.5"/>
+      <circle class="med ec10" cx="354.9" cy="1119" r="4.5"/>
+      <text class="s" x="890" y="1123" text-anchor="end">0.64</text>
+      <text class="s" x="898" y="1123" text-anchor="middle">·</text>
+      <text class="s" x="950" y="1123" text-anchor="end">1.8</text>
+      <text class="s m lbl ec11" x="173" y="1145" text-anchor="end">rapier/simd</text>
+      <line class="whisk ec11" x1="322.2" y1="1141" x2="363.2" y2="1141"/>
+      <rect class="iqr ec11" x="281.6" y="1136" width="40.6" height="10" rx="2"/>
+      <line class="p99 ec11" x1="333.1" y1="1134" x2="333.1" y2="1148"/>
+      <circle class="mx ec11" cx="363.2" cy="1141" r="3.5"/>
+      <circle class="med ec11" cx="281.6" cy="1141" r="4.5"/>
+      <text class="s" x="890" y="1145" text-anchor="end">0.29</text>
+      <text class="s" x="898" y="1145" text-anchor="middle">·</text>
+      <text class="s" x="950" y="1145" text-anchor="end">0.7</text>
     </svg></div>
     <div class="legend">
-      <span><svg width="14" height="12" style="display:inline;margin-right:5px;vertical-align:-1px;width:14px"><circle class="med" cx="7" cy="6" r="4.5"/></svg>median step</span>
-      <span><svg width="24" height="12" style="display:inline;margin-right:5px;vertical-align:-1px;width:24px"><rect class="iqr" x="1" y="1" width="22" height="10" rx="2"/></svg>median to p95 (95% of steps are faster than its right end)</span>
-      <span><svg width="10" height="14" style="display:inline;margin-right:5px;vertical-align:-2px;width:10px"><line class="p99" x1="5" y1="0" x2="5" y2="14"/></svg>p99</span>
-      <span><svg width="24" height="12" style="display:inline;margin-right:5px;vertical-align:-1px;width:24px"><line class="whisk" x1="0" y1="6" x2="18" y2="6"/><circle class="mx" cx="18" cy="6" r="3.5"/></svg>slowest step</span>
-      <span><svg width="12" height="12" style="display:inline;margin-right:5px;vertical-align:-1px;width:12px"><circle class="mx-bad" cx="6" cy="6" r="3.5"/></svg>slowest step longer than one frame</span>
+      <span><svg width="14" height="14" style="display:inline;margin-right:5px;vertical-align:-2px;width:14px"><circle class="med key" cx="7" cy="7" r="4.5"/></svg>median step</span>
+      <span><svg width="24" height="14" style="display:inline;margin-right:5px;vertical-align:-2px;width:24px"><rect class="iqr key" x="1" y="2" width="22" height="10" rx="2"/></svg>median to p95 (95% of steps are faster than its right end)</span>
+      <span><svg width="10" height="14" style="display:inline;margin-right:5px;vertical-align:-2px;width:10px"><line class="p99 key" x1="5" y1="0" x2="5" y2="14"/></svg>p99</span>
+      <span><svg width="24" height="14" style="display:inline;margin-right:5px;vertical-align:-2px;width:24px"><line class="whisk key" x1="0" y1="7" x2="18" y2="7"/><circle class="mx key" cx="18" cy="7" r="3.5"/></svg>slowest step</span>
+      <span><svg width="12" height="14" style="display:inline;margin-right:5px;vertical-align:-2px;width:12px"><circle class="mx-bad" cx="6" cy="7" r="3.5"/></svg>slowest step longer than one frame</span>
       <span><b>bold</b> median: fastest on the scene</span>
     </div>
-    <figcaption>Step time of every engine on every scene, one colour per engine, rows sorted by name. Medians over 3 runs, after 60 warm-up steps; the full numbers are in the table at the end of the page.</figcaption>
+    <figcaption>Step time of every engine on every scene, one colour per engine, rows sorted by name. Medians over 3 runs, after 60 warm-up steps; the full numbers are at the end of the page.</figcaption>
   </figure>
-  <p>Rapier SIMD has the fastest median on three scenes, PhysX PGS on <code>dominoes</code>. On <code>pile</code>, the only big scene, the engines differ by up to 3 times: 2.8 ms for Rapier SIMD, about 8.5 ms for Jolt and Ammo. Ammo is fast on the small scenes but the slowest on <code>pile</code>, so its cost grows faster with the number of bodies. The PhysX "enhanced determinism" flag costs 17–80% more than plain TGS and did not make results more repeatable (see <a href="#order">insertion order</a>).</p>
-  <p>Single slow steps show up as a stutter in a game. Jolt has them on two scenes, and often enough to move the p99: 64 ms on <code>pyramid</code> and 30 ms on <code>pile</code>, with slowest steps of 94 and 65 ms. Their cause has not been investigated. A lone slowest step, such as PhysX TGS-det's 49 ms on <code>pyramid</code>, can also be a pause of Node's garbage collector, so treat it as a hint, not a finding.</p>
+  <p>Fastest median: <code>havok/wasm</code> on <code>pyramid</code> and <code>inverted-pyramid</code>, <code>jolt/wasm-mt</code> on <code>pile</code> and <code>physx/pgs</code> on <code>dominoes</code>. On <code>pile</code>, the biggest scene, the spread is 6.1 times, from 1.39 ms to 8.51 ms.</p>
+  <p>Single slow steps show as a stutter in a game. Steps longer than one frame: <code>ammo/wasm</code> on <code>pile</code> and <code>rapier/deterministic</code> on <code>pile</code>. A lone slow step can also be a pause of Node's garbage collector, so a high p99 matters more than one slowest step.</p>
 
   <h2 id="startup">Load and build time</h2>
-  <p>Load time is paid once, when the page or server starts. Jolt takes 0.5–1.9 s to start; Rapier and Ammo take less than 0.12 s.</p>
+  <p>Load time is paid once, when the page or server starts.</p>
   <figure>
-    <div class="wide"><svg viewBox="0 0 960 330" role="img" aria-label="Range of load times per engine over four processes. Jolt 540 to 1899 ms, PhysX PGS 182 to 404 ms, PhysX TGS 174 to 292 ms, PhysX TGS deterministic 172 to 229 ms, Rapier SIMD 64 to 114 ms, Rapier deterministic 62 to 84 ms, Rapier default 68 to 79 ms, Ammo 43 to 77 ms">
-      <!-- x: 0 ms at 200, 2000 ms at 900 → 0.35 units per ms -->
-      <line class="grid" x1="200" y1="20" x2="200" y2="290"/>
-      <line class="grid" x1="375" y1="20" x2="375" y2="290"/>
-      <line class="grid" x1="550" y1="20" x2="550" y2="290"/>
-      <line class="grid" x1="725" y1="20" x2="725" y2="290"/>
-      <line class="grid" x1="900" y1="20" x2="900" y2="290"/>
-      <text class="s" x="200" y="312" text-anchor="middle">0 ms</text>
-      <text class="s" x="375" y="312" text-anchor="middle">500</text>
-      <text class="s" x="550" y="312" text-anchor="middle">1000</text>
-      <text class="s" x="725" y="312" text-anchor="middle">1500</text>
-      <text class="s" x="900" y="312" text-anchor="middle">2000</text>
-
-      <text class="s" x="190" y="44" text-anchor="end">jolt/wasm</text>
-      <line class="rng" x1="389" y1="40" x2="865" y2="40"/><circle class="rng-end" cx="389" cy="40" r="4"/><circle class="rng-end" cx="865" cy="40" r="4"/>
-      <text class="s" x="875" y="44">540–1899</text>
-
-      <text class="s" x="190" y="78" text-anchor="end">physx/pgs</text>
-      <line class="rng" x1="264" y1="74" x2="341" y2="74"/><circle class="rng-end" cx="264" cy="74" r="4"/><circle class="rng-end" cx="341" cy="74" r="4"/>
-      <text class="s" x="352" y="78">182–404</text>
-
-      <text class="s" x="190" y="112" text-anchor="end">physx/tgs</text>
-      <line class="rng" x1="261" y1="108" x2="302" y2="108"/><circle class="rng-end" cx="261" cy="108" r="4"/><circle class="rng-end" cx="302" cy="108" r="4"/>
-      <text class="s" x="313" y="112">174–292</text>
-
-      <text class="s" x="190" y="146" text-anchor="end">physx/tgs-det</text>
-      <line class="rng" x1="260" y1="142" x2="280" y2="142"/><circle class="rng-end" cx="260" cy="142" r="4"/><circle class="rng-end" cx="280" cy="142" r="4"/>
-      <text class="s" x="291" y="146">172–229</text>
-
-      <text class="s" x="190" y="180" text-anchor="end">rapier/simd</text>
-      <line class="rng" x1="222" y1="176" x2="240" y2="176"/><circle class="rng-end" cx="222" cy="176" r="4"/><circle class="rng-end" cx="240" cy="176" r="4"/>
-      <text class="s" x="251" y="180">64–114</text>
-
-      <text class="s" x="190" y="214" text-anchor="end">rapier/deterministic</text>
-      <line class="rng" x1="222" y1="210" x2="229" y2="210"/><circle class="rng-end" cx="222" cy="210" r="4"/><circle class="rng-end" cx="229" cy="210" r="4"/>
-      <text class="s" x="240" y="214">62–84</text>
-
-      <text class="s" x="190" y="248" text-anchor="end">rapier/compat</text>
-      <line class="rng" x1="224" y1="244" x2="228" y2="244"/><circle class="rng-end" cx="224" cy="244" r="4"/><circle class="rng-end" cx="228" cy="244" r="4"/>
-      <text class="s" x="239" y="248">68–79</text>
-
-      <text class="s" x="190" y="282" text-anchor="end">ammo/wasm</text>
-      <line class="rng" x1="215" y1="278" x2="227" y2="278"/><circle class="rng-end" cx="215" cy="278" r="4"/><circle class="rng-end" cx="227" cy="278" r="4"/>
-      <text class="s" x="238" y="282">43–77</text>
+    <div class="wide"><svg viewBox="0 0 960 408" role="img" aria-label="Range of load times per engine over 4 processes: jolt/wasm-mt 2811 to 3622 ms, jolt/wasm 488 to 605 ms, physx/tgs 144 to 346 ms, physx/tgs-det 147 to 204 ms, physx/pgs 149 to 168 ms, rapier/compat 57 to 77 ms, rapier/deterministic 54 to 77 ms, rapier/simd 61 to 71 ms, ammo/wasm 42 to 51 ms, box3d/wasm 35 to 48 ms, havok/wasm 25 to 27 ms">
+      <line class="grid" x1="200.0" y1="14" x2="200.0" y2="376"/>
+      <text class="s" x="200.0" y="396" text-anchor="middle">0 ms</text>
+      <line class="grid" x1="365.0" y1="14" x2="365.0" y2="376"/>
+      <text class="s" x="365.0" y="396" text-anchor="middle">1250</text>
+      <line class="grid" x1="530.0" y1="14" x2="530.0" y2="376"/>
+      <text class="s" x="530.0" y="396" text-anchor="middle">2500</text>
+      <line class="grid" x1="695.0" y1="14" x2="695.0" y2="376"/>
+      <text class="s" x="695.0" y="396" text-anchor="middle">3750</text>
+      <line class="grid" x1="860.0" y1="14" x2="860.0" y2="376"/>
+      <text class="s" x="860.0" y="396" text-anchor="middle">5000</text>
+      <text class="s m lbl ec5" x="190" y="36" text-anchor="end">jolt/wasm-mt</text>
+      <line class="rng ec5" x1="571.1" y1="32" x2="678.1" y2="32"/>
+      <circle class="rng-end ec5" cx="571.1" cy="32" r="4"/><circle class="rng-end ec5" cx="678.1" cy="32" r="4"/>
+      <text class="s" x="688.1" y="36">2811–3622</text>
+      <text class="s m lbl ec4" x="190" y="68" text-anchor="end">jolt/wasm</text>
+      <line class="rng ec4" x1="264.5" y1="64" x2="279.9" y2="64"/>
+      <circle class="rng-end ec4" cx="264.5" cy="64" r="4"/><circle class="rng-end ec4" cx="279.9" cy="64" r="4"/>
+      <text class="s" x="289.9" y="68">488–605</text>
+      <text class="s m lbl ec7" x="190" y="100" text-anchor="end">physx/tgs</text>
+      <line class="rng ec7" x1="219.1" y1="96" x2="245.7" y2="96"/>
+      <circle class="rng-end ec7" cx="219.1" cy="96" r="4"/><circle class="rng-end ec7" cx="245.7" cy="96" r="4"/>
+      <text class="s" x="255.7" y="100">144–346</text>
+      <text class="s m lbl ec8" x="190" y="132" text-anchor="end">physx/tgs-det</text>
+      <line class="rng ec8" x1="219.4" y1="128" x2="227.0" y2="128"/>
+      <circle class="rng-end ec8" cx="219.4" cy="128" r="4"/><circle class="rng-end ec8" cx="227.0" cy="128" r="4"/>
+      <text class="s" x="237.0" y="132">147–204</text>
+      <text class="s m lbl ec6" x="190" y="164" text-anchor="end">physx/pgs</text>
+      <line class="rng ec6" x1="219.7" y1="160" x2="222.2" y2="160"/>
+      <circle class="rng-end ec6" cx="219.7" cy="160" r="4"/><circle class="rng-end ec6" cx="222.2" cy="160" r="4"/>
+      <text class="s" x="232.2" y="164">149–168</text>
+      <text class="s m lbl ec9" x="190" y="196" text-anchor="end">rapier/compat</text>
+      <line class="rng ec9" x1="207.5" y1="192" x2="210.2" y2="192"/>
+      <circle class="rng-end ec9" cx="207.5" cy="192" r="4"/><circle class="rng-end ec9" cx="210.2" cy="192" r="4"/>
+      <text class="s" x="220.2" y="196">57–77</text>
+      <text class="s m lbl ec10" x="190" y="228" text-anchor="end">rapier/deterministic</text>
+      <line class="rng ec10" x1="207.2" y1="224" x2="210.1" y2="224"/>
+      <circle class="rng-end ec10" cx="207.2" cy="224" r="4"/><circle class="rng-end ec10" cx="210.1" cy="224" r="4"/>
+      <text class="s" x="220.1" y="228">54–77</text>
+      <text class="s m lbl ec11" x="190" y="260" text-anchor="end">rapier/simd</text>
+      <line class="rng ec11" x1="208.1" y1="256" x2="209.3" y2="256"/>
+      <circle class="rng-end ec11" cx="208.1" cy="256" r="4"/><circle class="rng-end ec11" cx="209.3" cy="256" r="4"/>
+      <text class="s" x="219.3" y="260">61–71</text>
+      <text class="s m lbl ec1" x="190" y="292" text-anchor="end">ammo/wasm</text>
+      <line class="rng ec1" x1="205.5" y1="288" x2="206.8" y2="288"/>
+      <circle class="rng-end ec1" cx="205.5" cy="288" r="4"/><circle class="rng-end ec1" cx="206.8" cy="288" r="4"/>
+      <text class="s" x="216.8" y="292">42–51</text>
+      <text class="s m lbl ec2" x="190" y="324" text-anchor="end">box3d/wasm</text>
+      <line class="rng ec2" x1="204.6" y1="320" x2="206.3" y2="320"/>
+      <circle class="rng-end ec2" cx="204.6" cy="320" r="4"/><circle class="rng-end ec2" cx="206.3" cy="320" r="4"/>
+      <text class="s" x="216.3" y="324">35–48</text>
+      <text class="s m lbl ec3" x="190" y="356" text-anchor="end">havok/wasm</text>
+      <line class="rng ec3" x1="203.3" y1="352" x2="203.6" y2="352"/>
+      <circle class="rng-end ec3" cx="203.3" cy="352" r="4"/><circle class="rng-end ec3" cx="203.6" cy="352" r="4"/>
+      <text class="s" x="213.6" y="356">25–27</text>
     </svg></div>
-    <div class="legend"><span><i style="border-color:var(--warn);background:var(--warn)"></i>shortest to longest load over 4 processes (one per scene)</span></div>
-    <figcaption>Time to load and start each engine in a new Node process. Load time changes a lot between processes, so it is shown as a range.</figcaption>
+    <figcaption>Time to load and start each engine in a new Node process, shortest to longest over 4 processes (one per scene), longest first. Load time changes a lot between processes, so it is shown as a range.</figcaption>
   </figure>
-
   <figure>
     <div class="scroll">
       <table class="matrix">
         <thead><tr><th>Engine</th><th class="num">build ms</th><th class="barcell"></th><th class="num">read back ms</th></tr></thead>
         <tbody>
-          <tr><td><code>physx/pgs</code></td><td class="num">55.4</td><td class="barcell"><span class="bar bad" style="--v:100%"></span></td><td class="num">0.27</td></tr>
-          <tr><td><code>physx/tgs-det</code></td><td class="num">41.0</td><td class="barcell"><span class="bar" style="--v:74.0%"></span></td><td class="num">0.26</td></tr>
-          <tr><td><code>physx/tgs</code></td><td class="num">38.5</td><td class="barcell"><span class="bar" style="--v:69.5%"></span></td><td class="num">0.28</td></tr>
-          <tr><td><code>jolt/wasm</code></td><td class="num">37.9</td><td class="barcell"><span class="bar" style="--v:68.4%"></span></td><td class="num">0.41</td></tr>
-          <tr><td><code>ammo/wasm</code></td><td class="num">17.7</td><td class="barcell"><span class="bar" style="--v:32.0%"></span></td><td class="num">0.26</td></tr>
-          <tr><td><code>rapier/deterministic</code></td><td class="num">15.2</td><td class="barcell"><span class="bar" style="--v:27.4%"></span></td><td class="num">0.09</td></tr>
-          <tr><td><code>rapier/compat</code></td><td class="num">13.3</td><td class="barcell"><span class="bar" style="--v:23.9%"></span></td><td class="num">0.11</td></tr>
-          <tr><td><code>rapier/simd</code></td><td class="num">9.3</td><td class="barcell"><span class="bar good" style="--v:16.8%"></span></td><td class="num">0.09</td></tr>
+          <tr><td><code class="eng ec8">physx/tgs-det</code></td><td class="num">34.6</td><td class="barcell"><span class="bar ec8" style="--v:100.0%"></span></td><td class="num">0.24</td></tr>
+          <tr><td><code class="eng ec7">physx/tgs</code></td><td class="num">32.8</td><td class="barcell"><span class="bar ec7" style="--v:94.9%"></span></td><td class="num">0.24</td></tr>
+          <tr><td><code class="eng ec3">havok/wasm</code></td><td class="num">32.5</td><td class="barcell"><span class="bar ec3" style="--v:94.0%"></span></td><td class="num">0.33</td></tr>
+          <tr><td><code class="eng ec6">physx/pgs</code></td><td class="num">31.6</td><td class="barcell"><span class="bar ec6" style="--v:91.5%"></span></td><td class="num">0.23</td></tr>
+          <tr><td><code class="eng ec1">ammo/wasm</code></td><td class="num">23.9</td><td class="barcell"><span class="bar ec1" style="--v:69.3%"></span></td><td class="num">0.25</td></tr>
+          <tr><td><code class="eng ec2">box3d/wasm</code></td><td class="num">18.8</td><td class="barcell"><span class="bar ec2" style="--v:54.4%"></span></td><td class="num">0.10</td></tr>
+          <tr><td><code class="eng ec10">rapier/deterministic</code></td><td class="num">17.7</td><td class="barcell"><span class="bar ec10" style="--v:51.2%"></span></td><td class="num">0.11</td></tr>
+          <tr><td><code class="eng ec11">rapier/simd</code></td><td class="num">13.5</td><td class="barcell"><span class="bar ec11" style="--v:39.1%"></span></td><td class="num">0.10</td></tr>
+          <tr><td><code class="eng ec4">jolt/wasm</code></td><td class="num">12.0</td><td class="barcell"><span class="bar ec4" style="--v:34.7%"></span></td><td class="num">0.28</td></tr>
+          <tr><td><code class="eng ec5">jolt/wasm-mt</code></td><td class="num">11.4</td><td class="barcell"><span class="bar ec5" style="--v:33.0%"></span></td><td class="num">0.31</td></tr>
+          <tr><td><code class="eng ec9">rapier/compat</code></td><td class="num">11.2</td><td class="barcell"><span class="bar ec9" style="--v:32.3%"></span></td><td class="num">0.10</td></tr>
         </tbody>
         <tfoot><tr><td colspan="4">"Build": create the world and add 1005 bodies (includes making the rock shapes). "Read back": copy every position and rotation out of the engine after a step (median).</td></tr></tfoot>
       </table>
     </div>
-    <figcaption>Build and read-back time on <code>pile</code>, slowest build first. Rapier is the cheapest on both.</figcaption>
+    <figcaption>Build and read-back time on <code>pile</code>, slowest build first.</figcaption>
   </figure>
 
   <h2 id="det-method">How the determinism checks work</h2>
@@ -685,136 +835,168 @@
 
   <p>"Golden" files are saved fingerprints from one reference run, committed to the repo under <code>results/golden/</code>. Every later run compares its fingerprints with them. On another machine this shows whether machines agree; on the same machine it shows whether a code or engine update changed the results. The run that writes them (the first run, or <code>--update-golden</code>) has nothing to compare with, so it reports the check as skipped.</p>
 
+
   <h2 id="det-results">Determinism results</h2>
-  <p>The results were the same on all four scenes. Every engine repeats itself exactly on this machine.</p>
+  <p>Fingerprints are taken every 30 steps.</p>
   <figure>
     <div class="scroll">
       <table class="matrix">
         <thead><tr><th>Engine</th><th>same-process</th><th>fresh-process</th><th>snapshot-restore</th><th>insertion-order</th><th>golden</th></tr></thead>
         <tbody>
-          <tr><td><code>rapier/compat</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
-          <tr><td><code>rapier/simd</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
-          <tr><td><code>rapier/deterministic</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
-          <tr><td><code>jolt/wasm</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
-          <tr><td><code>physx/pgs</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
-          <tr><td><code>physx/tgs</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
-          <tr><td><code>physx/tgs-det</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
-          <tr><td><code>ammo/wasm</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
+          <tr><td><code class="eng ec1">ammo/wasm</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off" title="no snapshot support"></span></td><td><span class="dot bad"></span></td><td><span class="dot on"></span></td></tr>
+          <tr><td><code class="eng ec2">box3d/wasm</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off" title="no snapshot support"></span></td><td><span class="dot part" title="pyramid: diverged, inverted-pyramid: diverged, pile: diverged, dominoes: match"></span></td><td><span class="dot off" title="recorded on this host"></span></td></tr>
+          <tr><td><code class="eng ec3">havok/wasm</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off" title="no snapshot support"></span></td><td><span class="dot bad"></span></td><td><span class="dot off" title="recorded on this host"></span></td></tr>
+          <tr><td><code class="eng ec4">jolt/wasm</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot on"></span></td></tr>
+          <tr><td><code class="eng ec5">jolt/wasm-mt</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot off" title="recorded on this host"></span></td></tr>
+          <tr><td><code class="eng ec6">physx/pgs</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off" title="no snapshot support"></span></td><td><span class="dot bad"></span></td><td><span class="dot on"></span></td></tr>
+          <tr><td><code class="eng ec7">physx/tgs</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off" title="no snapshot support"></span></td><td><span class="dot bad"></span></td><td><span class="dot on"></span></td></tr>
+          <tr><td><code class="eng ec8">physx/tgs-det</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off" title="no snapshot support"></span></td><td><span class="dot bad"></span></td><td><span class="dot on"></span></td></tr>
+          <tr><td><code class="eng ec9">rapier/compat</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot on"></span></td></tr>
+          <tr><td><code class="eng ec10">rapier/deterministic</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot on"></span></td></tr>
+          <tr><td><code class="eng ec11">rapier/simd</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot on"></span></td></tr>
         </tbody>
-        <tfoot><tr><td colspan="6"><span class="dot on"></span> bit-identical · <span class="dot bad"></span> diverged · <span class="dot off"></span> not tested: no snapshot support, or this run wrote the golden files</td></tr></tfoot>
+        <tfoot><tr><td colspan="6"><span class="dot on"></span> bit-identical on every scene · <span class="dot bad"></span> diverged · <span class="dot part"></span> differs between scenes (hover for detail) · <span class="dot off"></span> not tested: no save and restore, or this run wrote the golden files</td></tr></tfoot>
       </table>
     </div>
-    <figcaption>Result of each check, the same on all four scenes. Snapshot and restore works for Rapier and Jolt; the PhysX and Ammo builds here have no snapshot.</figcaption>
+    <figcaption>Result of each check over all 4 scenes. "golden" compares with the reference files in <code>results/golden</code>, recorded on win32/x64.</figcaption>
   </figure>
-  <p>One more finding from the golden files: <code>rapier/compat</code> and <code>rapier/deterministic</code> give bit-identical fingerprints on every scene on this machine. The deterministic build only matters on other machines, which has not been tested yet. The PhysX "enhanced determinism" flag does change the results: <code>physx/tgs</code> and <code>physx/tgs-det</code> differ.</p>
+  <p>These pairs of builds give bit-identical fingerprints on every scene on this machine: <code>jolt/wasm</code> with <code>jolt/wasm-mt</code>; <code>rapier/compat</code> with <code>rapier/deterministic</code>. Only <code>rapier/deterministic</code> promises the same result on every machine, which only a run on another machine can test.</p>
 
   <h2 id="order">Drift after a change of insertion order</h2>
-  <p>Adding the same bodies in a different order changes the order in which the solver handles contacts, so the results drift apart. Every engine differed at the first fingerprint, step 30, except PhysX TGS on <code>dominoes</code> (step 60).</p>
+  <p>Adding the same bodies in a different order changes the order in which the solver handles contacts, so the results drift apart. Most engines differed at the first fingerprint, step 30; later ones: <code>physx/tgs-det</code> on <code>dominoes</code> (step 60), <code>physx/tgs</code> on <code>dominoes</code> (step 60) and <code>havok/wasm</code> on <code>dominoes</code> (step 60).</p>
   <figure>
     <div class="scroll">
       <table class="matrix">
         <thead><tr><th>Engine</th><th class="num">pyramid m</th><th class="num">inverted-pyramid m</th><th class="num">pile m</th><th class="num">dominoes m</th></tr></thead>
         <tbody>
-          <tr><td><code>physx/tgs-det</code></td><td class="num worst">63.5</td><td class="num worst">211</td><td class="num">2.32</td><td class="num">0.041</td></tr>
-          <tr><td><code>physx/tgs</code></td><td class="num worst">63.5</td><td class="num">105</td><td class="num">2.05</td><td class="num">0.044</td></tr>
-          <tr><td><code>jolt/wasm</code></td><td class="num">22.8</td><td class="num">50.9</td><td class="num">2.23</td><td class="num best">0.008</td></tr>
-          <tr><td><code>physx/pgs</code></td><td class="num">28.8</td><td class="num">31.8</td><td class="num worst">2.50</td><td class="num">0.015</td></tr>
-          <tr><td><code>ammo/wasm</code></td><td class="num best">13.6</td><td class="num">27.9</td><td class="num">2.29</td><td class="num">0.111</td></tr>
-          <tr><td><code>rapier/compat</code></td><td class="num">14.7</td><td class="num">21.8</td><td class="num">2.19</td><td class="num">0.114</td></tr>
-          <tr><td><code>rapier/deterministic</code></td><td class="num">14.7</td><td class="num">21.8</td><td class="num">2.19</td><td class="num">0.114</td></tr>
-          <tr><td><code>rapier/simd</code></td><td class="num">21.0</td><td class="num best">16.4</td><td class="num best">2.01</td><td class="num worst">0.172</td></tr>
+          <tr><td><code class="eng ec8">physx/tgs-det</code></td><td class="num">63.5</td><td class="num worst">210.7</td><td class="num">2.32</td><td class="num">0.041</td></tr>
+          <tr><td><code class="eng ec7">physx/tgs</code></td><td class="num worst">63.5</td><td class="num">104.7</td><td class="num">2.05</td><td class="num">0.044</td></tr>
+          <tr><td><code class="eng ec4">jolt/wasm</code></td><td class="num">22.8</td><td class="num">50.9</td><td class="num">2.23</td><td class="num best">0.008</td></tr>
+          <tr><td><code class="eng ec5">jolt/wasm-mt</code></td><td class="num">22.8</td><td class="num">50.9</td><td class="num">2.23</td><td class="num best">0.008</td></tr>
+          <tr><td><code class="eng ec3">havok/wasm</code></td><td class="num">16.1</td><td class="num">40.6</td><td class="num">2.09</td><td class="num">0.026</td></tr>
+          <tr><td><code class="eng ec2">box3d/wasm</code></td><td class="num">21.2</td><td class="num">33.6</td><td class="num worst">3.34</td><td class="num">same</td></tr>
+          <tr><td><code class="eng ec6">physx/pgs</code></td><td class="num">28.8</td><td class="num">31.8</td><td class="num">2.50</td><td class="num">0.015</td></tr>
+          <tr><td><code class="eng ec1">ammo/wasm</code></td><td class="num best">13.6</td><td class="num">27.9</td><td class="num">2.29</td><td class="num">0.111</td></tr>
+          <tr><td><code class="eng ec9">rapier/compat</code></td><td class="num">14.7</td><td class="num">21.8</td><td class="num">2.19</td><td class="num">0.114</td></tr>
+          <tr><td><code class="eng ec10">rapier/deterministic</code></td><td class="num">14.7</td><td class="num">21.8</td><td class="num">2.19</td><td class="num">0.114</td></tr>
+          <tr><td><code class="eng ec11">rapier/simd</code></td><td class="num">21.0</td><td class="num best">16.4</td><td class="num best">2.01</td><td class="num worst">0.172</td></tr>
         </tbody>
         <tfoot><tr><td colspan="5">Largest distance between the same body in the two runs, at the last step, in metres. <span class="best">Green</span>: smallest in the scene. <span class="worst">Red</span>: largest.</td></tr></tfoot>
       </table>
     </div>
     <figcaption>Position drift after a shuffled insertion order, sorted by <code>inverted-pyramid</code>. In the falling scenes a tiny difference grows until boxes land metres apart.</figcaption>
   </figure>
-  <p>The size of the drift says more about the scene than the engine: scenes that collapse turn any small difference into a big one, while the <code>pile</code> settles in a pit and the dominoes fall in a line. For a networked game the rule is simple: every peer must create bodies in the same order, whichever engine it uses.</p>
+  <p>The size of the drift says more about the scene than the engine: scenes that collapse turn any small difference into a big one. For a networked game the rule is simple: every peer must create bodies in the same order, whichever engine it uses.</p>
+
+  <h2 id="notes">Engine settings</h2>
+  <p>How each adapter maps the shared settings to its engine, and what does not map. These notes come from the adapters themselves.</p>
+  <details><summary>ammo/wasm: how the shared settings map</summary><ul><li>ammo.js (Bullet) WASM build from ammojs-typed 1.1.0.</li><li>btDiscreteDynamicsWorld with btDbvtBroadphase and btSequentialImpulseConstraintSolver.</li><li>solverIterations -&gt; btContactSolverInfo.m_numIterations.</li><li>substeps -&gt; stepSimulation(dt / substeps, 0) called `substeps` times (no interpolation).</li><li>Bullet always multiplies friction and restitution. For any rule but multiply, each body gets sqrt(value), so a pair combines as the geometric mean: equal to average, min and max for equal values. A restitution max with a 0-restitution partner gives 0.</li><li>Mass = density x volume, computed in JS (Bullet takes a mass); convex hull inertia comes from Bullet's bounding-box estimate.</li><li>Convex hulls keep Bullet's default 0.04 m collision margin, which makes them slightly larger.</li><li>ccd -&gt; motion threshold and swept-sphere radius from the shape size.</li><li>Trimeshes are btBvhTriangleMeshShape and can only be static.</li><li>No snapshot: Bullet has no simulation-state serialization in ammo.js.</li></ul></details>
+  <details><summary>box3d/wasm: how the shared settings map</summary><ul><li>box3d.js: single-threaded WASM build of Box3D (workerCount 0).</li><li>solverIterations -&gt; the subStepCount of b3World_Step. Box3D solves with substeps (soft step), not iterations.</li><li>substeps -&gt; step() calls b3World_Step `substeps` times with dt / substeps.</li><li>Friction combines as the geometric mean and restitution as the max: the JS bindings cannot change it. For equal frictions this equals average, min and max.</li><li>Cylinders are 24-sided convex hulls (b3CreateCylinder).</li><li>ccd -&gt; isBullet (continuous collision against moving bodies too). Continuous against static bodies is on for every body.</li><li>Box3D can record and replay a world, but not save and restore its state, so snapshot is off.</li></ul></details>
+  <details><summary>havok/wasm: how the shared settings map</summary><ul><li>Havok as shipped for Babylon.js (@babylonjs/havok): single-threaded WASM, the same plugin API Babylon uses.</li><li>solverIterations has no setting in the JS API; Havok uses its own solver settings.</li><li>substeps -&gt; step() calls HP_World_Step `substeps` times with dt / substeps.</li><li>Friction and restitution combine rules map 1:1 (Havok supports average, min, max, multiply and geometric mean).</li><li>No CCD switch in the JS API: the ccd flag is ignored.</li><li>Sleep off -&gt; ActivationControl.ALWAYS_ACTIVE on every body.</li><li>No snapshot or restore in the JS API.</li></ul></details>
+  <details><summary>jolt/wasm: how the shared settings map</summary><ul><li>wasm-compat build (single-threaded, WASM embedded in the JS).</li><li>At most 10240 contact constraints: the JS build has a temp allocator that is fixed at 10 MB. Bigger scenes drop contacts.</li><li>solverIterations -&gt; PhysicsSettings.mNumVelocitySteps; mNumPositionSteps stays at its default (2).</li><li>substeps -&gt; JoltInterface.Step(dt, substeps) collision steps.</li><li>Friction always combines as the geometric mean and restitution as the max: the JS bindings cannot change it. For equal frictions this equals average, min and max.</li><li>Box and cylinder shapes use Jolt's default 0.05 m convex radius (rounded edges).</li><li>ccd -&gt; EMotionQuality_LinearCast.</li><li>Snapshots use SaveState/RestoreState: restore expects the same set of bodies as when the snapshot was taken.</li></ul></details>
+  <details><summary>jolt/wasm-mt: how the shared settings map</summary><ul><li>wasm-compat-multithread build: WASM threads, 4 worker threads plus the caller (JoltSettings.mMaxWorkerThreads). Needs SharedArrayBuffer (cross-origin isolation in a browser).</li><li>At most 10240 contact constraints: the JS build has a temp allocator that is fixed at 10 MB. Bigger scenes drop contacts.</li><li>solverIterations -&gt; PhysicsSettings.mNumVelocitySteps; mNumPositionSteps stays at its default (2).</li><li>substeps -&gt; JoltInterface.Step(dt, substeps) collision steps.</li><li>Friction always combines as the geometric mean and restitution as the max: the JS bindings cannot change it. For equal frictions this equals average, min and max.</li><li>Box and cylinder shapes use Jolt's default 0.05 m convex radius (rounded edges).</li><li>ccd -&gt; EMotionQuality_LinearCast.</li><li>Snapshots use SaveState/RestoreState: restore expects the same set of bodies as when the snapshot was taken.</li></ul></details>
+  <details><summary>physx/pgs: how the shared settings map</summary><ul><li>PGS solver (the PhysX default).</li><li>physx-js-webidl 2.9.1, single-threaded CPU dispatcher.</li><li>solverIterations -&gt; setSolverIterationCounts(minPositionIters = solverIterations, minVelocityIters = 1).</li><li>substeps -&gt; simulate/fetchResults called `substeps` times with dt / substeps.</li><li>Combine rules map to PxCombineMode on every material; PhysX uses the higher-priority mode of the pair.</li><li>Cylinders are cooked as 24-sided convex meshes.</li><li>ccd -&gt; speculative CCD (eENABLE_SPECULATIVE_CCD); swept CCD needs a custom filter shader.</li><li>allowSleep false -&gt; sleep threshold 0 on every dynamic body.</li><li>Max angular velocity raised from 100 to 1000 rad/s.</li><li>No snapshot: PhysX has no full simulation-state serialization.</li></ul></details>
+  <details><summary>physx/tgs: how the shared settings map</summary><ul><li>TGS solver.</li><li>physx-js-webidl 2.9.1, single-threaded CPU dispatcher.</li><li>solverIterations -&gt; setSolverIterationCounts(minPositionIters = solverIterations, minVelocityIters = 1).</li><li>substeps -&gt; simulate/fetchResults called `substeps` times with dt / substeps.</li><li>Combine rules map to PxCombineMode on every material; PhysX uses the higher-priority mode of the pair.</li><li>Cylinders are cooked as 24-sided convex meshes.</li><li>ccd -&gt; speculative CCD (eENABLE_SPECULATIVE_CCD); swept CCD needs a custom filter shader.</li><li>allowSleep false -&gt; sleep threshold 0 on every dynamic body.</li><li>Max angular velocity raised from 100 to 1000 rad/s.</li><li>No snapshot: PhysX has no full simulation-state serialization.</li></ul></details>
+  <details><summary>physx/tgs-det: how the shared settings map</summary><ul><li>TGS solver with eENABLE_ENHANCED_DETERMINISM.</li><li>physx-js-webidl 2.9.1, single-threaded CPU dispatcher.</li><li>solverIterations -&gt; setSolverIterationCounts(minPositionIters = solverIterations, minVelocityIters = 1).</li><li>substeps -&gt; simulate/fetchResults called `substeps` times with dt / substeps.</li><li>Combine rules map to PxCombineMode on every material; PhysX uses the higher-priority mode of the pair.</li><li>Cylinders are cooked as 24-sided convex meshes.</li><li>ccd -&gt; speculative CCD (eENABLE_SPECULATIVE_CCD); swept CCD needs a custom filter shader.</li><li>allowSleep false -&gt; sleep threshold 0 on every dynamic body.</li><li>Max angular velocity raised from 100 to 1000 rad/s.</li><li>No snapshot: PhysX has no full simulation-state serialization.</li></ul></details>
+  <details><summary>rapier/compat: how the shared settings map</summary><ul><li>Default WASM build.</li><li>solverIterations -&gt; IntegrationParameters.numSolverIterations.</li><li>substeps -&gt; step() calls world.step() `substeps` times with dt / substeps.</li><li>Combine rules are set on every collider; Rapier picks the larger rule of the pair, so equal rules give the shared rule.</li><li>Raycasts see the broad phase as of the last step.</li></ul></details>
+  <details><summary>rapier/deterministic: how the shared settings map</summary><ul><li>enhanced-determinism build: IEEE-754 software maths, bit-exact across platforms, slower.</li><li>solverIterations -&gt; IntegrationParameters.numSolverIterations.</li><li>substeps -&gt; step() calls world.step() `substeps` times with dt / substeps.</li><li>Combine rules are set on every collider; Rapier picks the larger rule of the pair, so equal rules give the shared rule.</li><li>Raycasts see the broad phase as of the last step.</li></ul></details>
+  <details><summary>rapier/simd: how the shared settings map</summary><ul><li>WASM SIMD build. Not bit-exact across platforms.</li><li>solverIterations -&gt; IntegrationParameters.numSolverIterations.</li><li>substeps -&gt; step() calls world.step() `substeps` times with dt / substeps.</li><li>Combine rules are set on every collider; Rapier picks the larger rule of the pair, so equal rules give the shared rule.</li><li>Raycasts see the broad phase as of the last step.</li></ul></details>
 
   <h2 id="unknown">Not measured yet</h2>
   <div class="cards">
     <div class="card warn">
       <h3>Other machines</h3>
       <ul>
-        <li>The golden files come from one Windows x64 PC. Run <code>pnpm determinism</code> on macOS, Linux, ARM or another CPU and read the <code>golden</code> column.</li>
-        <li>This is the only test of the promise made by <code>rapier/deterministic</code>.</li>
+        <li>Run <code>pnpm determinism</code> on macOS, Linux, ARM or another CPU and read the <code>golden</code> column.</li>
+        <li>This is the only test of a promise to give the same result on every machine.</li>
       </ul>
     </div>
     <div class="card warn">
       <h3>Browsers</h3>
       <ul>
-        <li>All numbers come from Node 24. Browsers use the same WebAssembly engine family, but timings and results there have not been measured.</li>
+        <li>All numbers come from Node. Browsers use the same kind of WebAssembly engine, but timings there have not been measured.</li>
         <li>The viewer (<code>pnpm dev</code>) shows only a live step time.</li>
       </ul>
     </div>
     <div class="card warn">
       <h3>Open questions</h3>
       <ul>
-        <li>Why Jolt has steps of 30–94 ms on <code>pyramid</code> and <code>pile</code>.</li>
-        <li>Save and restore for PhysX and Ammo (needed for rollback networking).</li>
+        <li>Multithreaded builds of Box3D and PhysX, and other thread counts for Jolt.</li>
+        <li>Save and restore for PhysX, Ammo, Havok and Box3D (needed for rollback networking).</li>
         <li>Engines with sleeping bodies turned on, as most games use them.</li>
       </ul>
     </div>
   </div>
 
   <h2 id="rerun">Running it again</h2>
-  <p>Both commands write a JSON and a Markdown report to <code>results/</code>. These reports are not committed; the golden files are.</p>
+  <p>The benchmark and determinism commands write reports to <code>results/</code>. <code>pnpm report --update</code> copies the newest ones to <code>docs/data/</code> and rebuilds this page.</p>
   <figure>
-<pre>pnpm bench                              # every engine on every scene, 3 runs each
-pnpm bench --engine rapier,physx --fixture pile --runs 5
+<pre>pnpm bench --out results/bench.json     # every engine on every scene, 3 runs each
 pnpm determinism                        # every check; exits with code 1 on a must-match failure
-pnpm determinism --update-golden        # record new golden files from this machine</pre>
-    <figcaption>Options are listed in the README: <code>--count</code>, <code>--seed</code>, <code>--steps</code>, <code>--warmup</code>, <code>--every</code>.</figcaption>
+pnpm report --update                    # copy the results to docs/data and rebuild this page</pre>
+    <figcaption>Options are listed in the README: <code>--engine</code>, <code>--fixture</code>, <code>--count</code>, <code>--seed</code>, <code>--steps</code>, <code>--runs</code>.</figcaption>
   </figure>
 
   <details>
     <summary>Full benchmark table</summary>
-    <pre>Fixture          Engine                Load ms  Build ms  Median   p95     p99     max     Readback
-pyramid          rapier/compat           78.6     3.67    1.586   3.030   3.573   4.898   0.025
-pyramid          rapier/simd             68.5     3.42    0.612   0.869   1.061   1.778   0.019
-pyramid          rapier/deterministic    62.1     2.46    1.172   2.580   3.370   3.881   0.021
-pyramid          jolt/wasm             1899.1    11.58    1.555   5.694  63.909  94.001   0.079
-pyramid          physx/pgs              403.6     3.10    0.700   1.538   6.597  17.979   0.096
-pyramid          physx/tgs              191.2     3.02    0.625   1.120   1.252   3.263   0.082
-pyramid          physx/tgs-det          218.3     2.72    1.122   2.277   5.856  49.409   0.073
-pyramid          ammo/wasm               77.2     2.28    0.881   1.725   2.572  12.463   0.065
-inverted-pyramid rapier/compat           73.0     3.07    1.424   2.207   2.869   5.335   0.023
-inverted-pyramid rapier/simd             72.7     3.42    0.565   1.121   1.477   3.352   0.021
-inverted-pyramid rapier/deterministic    84.0     2.92    1.498   2.378   2.833   4.553   0.025
-inverted-pyramid jolt/wasm              763.8     3.23    1.445   2.597   3.913   7.426   0.085
-inverted-pyramid physx/pgs              225.8     5.39    0.714   1.808   4.004   6.280   0.097
-inverted-pyramid physx/tgs              292.1     2.25    0.772   1.497   2.744   6.109   0.090
-inverted-pyramid physx/tgs-det          228.8     3.46    1.129   1.697   2.393   4.237   0.097
-inverted-pyramid ammo/wasm               75.4     2.22    0.837   1.412   1.961   3.730   0.066
-pile             rapier/compat           79.4    13.27    7.002  10.197  11.858  13.377   0.106
-pile             rapier/simd             63.5     9.33    2.795   4.961   5.595   6.265   0.092
-pile             rapier/deterministic    69.7    15.19    5.745   7.852  10.193  11.405   0.094
-pile             jolt/wasm             1305.9    37.90    8.253  18.167  30.269  65.370   0.414
-pile             physx/pgs              209.8    55.43    3.949   5.784   6.724  10.544   0.273
-pile             physx/tgs              183.4    38.53    4.289   5.688   6.242   7.969   0.275
-pile             physx/tgs-det          171.9    41.01    5.001   6.392   7.211   7.717   0.258
-pile             ammo/wasm               55.7    17.73    8.587  11.563  20.038  31.384   0.262
-dominoes         rapier/compat           68.4     4.61    1.171   2.063   4.814  13.770   0.036
-dominoes         rapier/simd            114.3     7.86    0.528   0.882   1.421   5.813   0.036
-dominoes         rapier/deterministic    78.0     2.74    0.742   1.380   1.593   2.798   0.020
-dominoes         jolt/wasm              540.4     3.48    0.516   0.947   1.147   2.076   0.043
-dominoes         physx/pgs              182.0     2.74    0.241   0.447   0.523   0.992   0.049
-dominoes         physx/tgs              173.9     1.99    0.305   0.572   0.707   0.955   0.047
-dominoes         physx/tgs-det          181.0     2.39    0.517   0.735   0.862   1.291   0.046
-dominoes         ammo/wasm               43.1     1.97    0.396   0.586   0.849   1.507   0.025
+    <pre>Fixture          Engine                 Load ms  Build ms  Median    p95     p99     max   Readback
+pyramid          ammo/wasm                51.3      2.20   0.720   0.966   1.117   1.868    0.030
+pyramid          box3d/wasm               40.4      2.67   0.609   1.026   1.212   1.614    0.023
+pyramid          havok/wasm               24.7      2.12   0.384   0.678   1.175   3.560    0.058
+pyramid          jolt/wasm               488.3      3.25   1.093   1.726   2.441   4.077    0.047
+pyramid          jolt/wasm-mt           3241.1      4.59   0.466   0.809   1.723   4.486    0.076
+pyramid          physx/pgs               164.9      2.98   0.456   0.841   1.146   2.813    0.053
+pyramid          physx/tgs               346.2      2.35   0.612   1.235   2.357  11.630    0.058
+pyramid          physx/tgs-det           184.3      1.87   1.049   2.010   3.790   5.496    0.062
+pyramid          rapier/compat            61.2      4.37   1.323   2.436   3.151   3.883    0.020
+pyramid          rapier/deterministic     63.8      2.43   1.561   2.746   2.981   3.340    0.021
+pyramid          rapier/simd              67.8      2.42   0.620   1.089   1.415   2.060    0.020
+inverted-pyramid ammo/wasm                45.6      1.92   0.621   0.983   1.129   1.551    0.038
+inverted-pyramid box3d/wasm               48.0      2.11   0.530   0.801   0.951   1.194    0.021
+inverted-pyramid havok/wasm               26.0      2.06   0.337   0.522   0.700   1.958    0.057
+inverted-pyramid jolt/wasm               605.4      3.25   1.026   1.558   1.861   2.334    0.045
+inverted-pyramid jolt/wasm-mt           3621.7      4.27   0.436   0.568   0.642   0.801    0.081
+inverted-pyramid physx/pgs               168.4      3.16   0.407   0.754   0.828   1.423    0.052
+inverted-pyramid physx/tgs               190.3      2.91   0.549   0.949   1.108   1.444    0.058
+inverted-pyramid physx/tgs-det           204.4      2.24   0.691   1.189   1.283   1.421    0.053
+inverted-pyramid rapier/compat            65.6      2.83   1.067   1.642   2.104   2.351    0.019
+inverted-pyramid rapier/deterministic     59.0      3.12   1.228   2.229   2.747   3.187    0.021
+inverted-pyramid rapier/simd              66.7      2.46   0.463   0.631   0.790   1.323    0.018
+pile             ammo/wasm                41.8     23.94   8.508  17.527  23.119  31.520    0.251
+pile             box3d/wasm               34.8     18.79   2.318   4.341   4.972   5.713    0.104
+pile             havok/wasm               27.4     32.47   2.611   3.766   4.652   8.752    0.335
+pile             jolt/wasm               545.7     12.00   4.945   8.465  10.961  12.498    0.281
+pile             jolt/wasm-mt           2949.4     11.39   1.391   1.671   1.821   2.184    0.305
+pile             physx/pgs               149.7     31.61   2.998   3.921   4.381   5.011    0.235
+pile             physx/tgs               144.8     32.78   3.301   4.232   4.673   5.439    0.235
+pile             physx/tgs-det           146.7     34.55   4.253   5.505   6.329   7.053    0.237
+pile             rapier/compat            77.2     11.16   6.141   9.215  10.968  12.198    0.098
+pile             rapier/deterministic     76.6     17.68   6.734  10.687  13.750  21.201    0.109
+pile             rapier/simd              70.8     13.50   3.283   6.594   7.991   8.725    0.096
+dominoes         ammo/wasm                42.3      1.82   0.384   0.507   0.622   2.104    0.024
+dominoes         box3d/wasm               36.7      2.97   0.350   0.491   0.576   0.857    0.021
+dominoes         havok/wasm               25.8      1.86   0.278   0.366   0.465   1.668    0.050
+dominoes         jolt/wasm               522.8      2.93   0.454   0.632   0.762   1.194    0.039
+dominoes         jolt/wasm-mt           2811.1      2.98   0.210   0.307   0.363   0.539    0.057
+dominoes         physx/pgs               149.1      2.50   0.207   0.272   0.364   0.612    0.045
+dominoes         physx/tgs               144.4      2.12   0.263   0.414   0.560   1.043    0.046
+dominoes         physx/tgs-det           155.1      2.04   0.505   0.618   0.802   1.365    0.046
+dominoes         rapier/compat            56.9      2.34   0.616   0.850   1.206   1.814    0.017
+dominoes         rapier/deterministic     54.5      2.66   0.644   0.849   1.085   1.837    0.017
+dominoes         rapier/simd              61.2      2.38   0.288   0.450   0.507   0.706    0.017
 
-All times in ms. Medians over 3 runs; step times after 60 warm-up steps. All 3 runs agreed on the final state for every row.</pre>
+All times in ms. Medians over 3 runs; step times after 60 warm-up steps.</pre>
   </details>
 
   <h2 id="sources">Sources</h2>
   <ul>
-    <li><code>pnpm bench</code> (all engines, all fixtures, 3 runs) → <code>results/bench-phase2.md</code></li>
-    <li><code>pnpm determinism</code> (all engines, all fixtures) → <code>results/determinism-win32-x64.md</code></li>
-    <li><code>results/golden/**</code>: reference fingerprints; compared between builds for the Rapier and PhysX findings</li>
+    <li><a href="data/bench.json">data/bench.json</a>: <code>pnpm bench</code>, 11 builds, 4 scenes, 3 runs, 2026-12-06T15:53:36.318Z</li>
+    <li><a href="data/determinism.json">data/determinism.json</a>: <code>pnpm determinism</code>, 2026-12-06T15:59:38.399Z</li>
+    <li><code>results/golden/**</code>: reference fingerprints; compared between builds for the identical-build finding</li>
     <li><code>src/bench/benchmark.ts</code>, <code>src/determinism/determinism.ts</code>: what is timed and compared</li>
-    <li><code>src/fixtures/*.ts</code>: the test scenes</li>
+    <li><code>src/engines/*/</code>: one adapter per engine; <code>src/fixtures/*.ts</code>: the test scenes</li>
   </ul>
-  <footer>Measured 2026-12-05 on <code>main</code> of <code>physics-eval</code>; page written at <code>80c1e80</code>. Source and README: <a href="https://github.com/directivegames/physics-eval">github.com/directivegames/physics-eval</a>.</footer>
+  <footer>Generated 2026-12-06 by <code>src/report/build.ts</code>. Source and README: <a href="https://github.com/directivegames/physics-eval">github.com/directivegames/physics-eval</a>.</footer>
 </main>
 
 <script>

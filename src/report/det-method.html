@@ -1,0 +1,48 @@
+  <h2 id="det-method">How the determinism checks work</h2>
+  <p>An engine is deterministic when the same input always gives exactly the same output, down to the last bit. Lockstep and rollback networking need this: every player runs the physics, and all of them must agree.</p>
+  <p>The check runs a reference copy of the scene and saves a fingerprint (hash) of every body's position, rotation and speed every 30 steps. Then it runs the scene in other ways and compares the fingerprints.</p>
+  <figure>
+    <div class="wide"><svg viewBox="0 0 960 380" role="img" aria-label="The reference run in child process 1 is compared with five other runs: same process, snapshot and restore, shuffled insertion order, a new process, and golden files from another machine">
+      <rect class="box-dash" x="16" y="16" width="584" height="268" rx="10"/>
+      <text class="lab" x="32" y="272">CHILD PROCESS 1</text>
+
+      <rect class="box-accent" x="40" y="140" width="200" height="64" rx="8"/>
+      <text class="t" x="140" y="168" text-anchor="middle">Reference run</text>
+      <text class="s" x="140" y="188" text-anchor="middle">hash every 30 steps</text>
+
+      <rect class="box-accent" x="360" y="52" width="220" height="64" rx="8"/>
+      <text class="t" x="470" y="80" text-anchor="middle">same-process</text>
+      <text class="s" x="470" y="100" text-anchor="middle">a second world, same order</text>
+
+      <rect class="box-accent" x="360" y="132" width="220" height="64" rx="8"/>
+      <text class="t" x="470" y="160" text-anchor="middle">snapshot-restore</text>
+      <text class="s" x="470" y="180" text-anchor="middle">save halfway, restore, replay</text>
+
+      <rect class="box-warn" x="360" y="212" width="220" height="64" rx="8"/>
+      <text class="t" x="470" y="240" text-anchor="middle">insertion-order</text>
+      <text class="s" x="470" y="260" text-anchor="middle">same bodies, shuffled order</text>
+
+      <rect class="box-accent" x="700" y="132" width="240" height="64" rx="8"/>
+      <text class="t" x="820" y="160" text-anchor="middle">fresh-process</text>
+      <text class="s" x="820" y="180" text-anchor="middle">child process 2, same order</text>
+
+      <rect class="box-c1" x="700" y="300" width="240" height="64" rx="8"/>
+      <text class="t" x="820" y="328" text-anchor="middle">golden</text>
+      <text class="s" x="820" y="348" text-anchor="middle">hashes saved in results/golden</text>
+
+      <path class="a" d="M244,160 C300,160 300,84 356,84"/>
+      <path class="a" d="M244,172 C300,172 300,164 356,164"/>
+      <path class="a" d="M244,184 C300,184 300,244 356,244"/>
+      <path class="a" d="M140,136 V30 H670 Q680,30 680,40 V154 Q680,164 690,164 H696"/>
+      <path class="a" d="M140,208 C140,332 400,332 696,332"/>
+    </svg></div>
+    <div class="legend">
+      <span><i style="border-color:var(--accent);background:var(--accent-soft)"></i>must match</span>
+      <span><i style="border-color:var(--warn);background:var(--warn-soft)"></i>expected to differ; the size of the difference is reported</span>
+      <span><i style="border-color:var(--c1);background:var(--c1-soft)"></i>cross-machine check; must match only for builds that promise it</span>
+    </div>
+    <figcaption>Five comparisons against one reference run. When fingerprints differ, the report gives the first step that differs and the largest position difference at the end of the run.</figcaption>
+  </figure>
+
+  <p>"Golden" files are saved fingerprints from one reference run, committed to the repo under <code>results/golden/</code>. Every later run compares its fingerprints with them. On another machine this shows whether machines agree; on the same machine it shows whether a code or engine update changed the results. The run that writes them (the first run, or <code>--update-golden</code>) has nothing to compare with, so it reports the check as skipped.</p>
+

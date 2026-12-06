@@ -1,0 +1,222 @@
+# physics-eval
+
+Compare the performance and determinism of WASM physics engines through one TypeScript interface.
+The engines are Rapier, Jolt, PhysX and Ammo (Bullet).
+The same data-only scenes (fixtures) run on each engine.
+A three.js viewer shows them side by side, so you can see how the engines behave differently.
+
+## Engines
+
+| Key | Package | Engine version | Snapshot | Notes |
+|---|---|---|:-:|---|
+| `rapier/compat` | `@dimforge/rapier3d-compat` 0.21 | 0.21.0 | yes | Default build |
+| `rapier/simd` | `@dimforge/rapier3d-simd-compat` 0.21 | 0.21.0 | yes | WASM SIMD |
+| `rapier/deterministic` | `@dimforge/rapier3d-deterministic-compat` 0.21 | 0.21.0 | yes | Claims cross-platform determinism |
+| `jolt/wasm` | `jolt-physics` 1.1 (`wasm-compat`) | 1.1.2 | yes | |
+| `physx/pgs` | `physx-js-webidl` 2.9 | PhysX 5.12.0 | no | PGS solver |
+| `physx/tgs` | same | PhysX 5.12.0 | no | TGS solver |
+| `physx/tgs-det` | same | PhysX 5.12.0 | no | TGS + `eENABLE_ENHANCED_DETERMINISM` |
+| `ammo/wasm` | `ammojs-typed` 1.1 (WASM build) | 1.1.0 | no | Bullet 2.x |
+
+Each engine is loaded with a dynamic import, so a run downloads and compiles only the engines it asks for.
+
+## Quick start
+
+Requires Node 24 (tested on 24.22) and pnpm.
+
+```powershell
+pnpm install
+```
+
+```powershell
+pnpm dev
+```
+
+`pnpm dev` starts the viewer at http://localhost:5199.
+Use the panel to change the engine, fixture, body count, seed and speed, or to pause, step once and reset.
+The URL also accepts `?engine=jolt/wasm&fixture=pile&count=500&seed=1`.
+The HUD shows the mean step time over the last 60 steps.
+
+```powershell
+pnpm bench --engine all --fixture pile
+```
+
+```powershell
+pnpm determinism --engine rapier,physx --fixture pyramid
+```
+
+```powershell
+pnpm test
+```
+
+```powershell
+pnpm typecheck
+```
+
+`--engine` takes a comma list of full keys (`physx/tgs`), family names (`rapier` means every `rapier/*` build) or `all`.
+`--fixture` takes a comma list of fixture ids or `all`.
+
+### `pnpm bench`
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--engine` | `all` | Engines to run |
+| `--fixture` | `all` | Fixtures to run |
+| `--count N` | per fixture | Scene size (see [Fixtures](#fixtures)) |
+| `--seed N` | 1 | Seed for the fixture's PRNG |
+| `--runs N` | 3 | Runs per engine and fixture; the report shows medians |
+| `--warmup N` | 60 | Steps before timing starts |
+| `--steps N` | per fixture | Steps per run |
+| `--out path` | `results/bench-<platform>-<arch>-<time>.json` | Report path; a `.md` file is written next to it |
+
+Each engine and fixture pair runs in its own Node process.
+The report gives the load time (WASM compile and init), the build time, step-time median, p95, p99 and max, the readback time, and whether all runs ended on the same state hash.
+
+### `pnpm determinism`
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--engine` | `all` | Engines to check |
+| `--fixture` | `all` | Fixtures to check |
+| `--count N` | per fixture | Scene size |
+| `--seed N` | 1 | Seed |
+| `--steps N` | per fixture | Steps per run |
+| `--every N` | 30 | Hash the state every N steps |
+| `--update-golden` | off | Write the golden files from this host instead of comparing with them |
+
+The report is written to `results/determinism-<platform>-<arch>.md`.
+The command exits with code 1 when a check that must match diverges (see below).
+
+## Determinism checks
+
+The state is the position, rotation and velocity of every body.
+A hash of its raw float bits is taken every `--every` steps.
+When two hashes differ, the report gives the first step that differs and the largest position error at that step.
+
+| Check | What it compares | Must match? |
+|---|---|---|
+| `same-process` | Two runs in one process | yes |
+| `fresh-process` | A run in a new Node process against the first run | yes |
+| `snapshot-restore` | A run restored from a snapshot taken halfway, against the reference | yes, when the engine supports snapshots |
+| `insertion-order` | The same bodies added in a shuffled order | no (informational) |
+| `golden` | Hashes stored in `results/golden/` | yes, only for engines that claim cross-platform determinism |
+
+The golden files are the cross-platform check.
+They are committed, and the current ones were recorded on Windows x64 with Node 24.
+To compare another platform, run `pnpm determinism` on it and read the `golden` column.
+After a fixture or engine change, run `pnpm determinism --update-golden` and commit the new files.
+Golden files are keyed by fixture, count, seed and step count: `results/golden/<engine>/<fixture>-c<count>-s<seed>-n<steps>.json`.
+
+## Fixtures
+
+All fixtures are data only.
+They are built from a seeded PRNG (mulberry32), and use only + − × ÷ and `sqrt`, so a scene is bit-identical on every platform.
+
+| Id | Default count | Steps | What it tests |
+|---|--:|--:|---|
+| `pyramid` | 20 (rows) | 900 | A box pyramid stays stable, then a heavy ball hits it at step 360 (CCD, stacking, a body added mid-run) |
+| `inverted-pyramid` | 20 (rows) | 600 | An upside-down pyramid that must collapse (contact-rich, chaotic) |
+| `pile` | 1000 (bodies) | 600 | Boxes, spheres, capsules, cylinders and convex hulls dropped into a walled pit (broadphase, mixed shapes) |
+| `dominoes` | 200 | 2300 | A line of dominoes; the first one starts leaning (long chain of contacts) |
+
+A fixture can also script events at a given step: impulse, set velocity, kinematic target, add a body and remove a body.
+
+## Results
+
+Windows 11, Intel i9-12900H, Node 24.22.1, 2026-12-05.
+Median step time in ms over 3 runs, after 60 warm-up steps.
+Rerun `pnpm bench` for current numbers; the full report has p95, p99, max, load and build times.
+
+| Engine | pyramid (211) | inverted-pyramid (211) | pile (1005) | dominoes (201) | Load ms (pile) |
+|---|--:|--:|--:|--:|--:|
+| `rapier/compat` | 1.59 | 1.42 | 7.00 | 1.17 | 79 |
+| `rapier/simd` | 0.61 | 0.57 | **2.80** | 0.53 | 64 |
+| `rapier/deterministic` | 1.17 | 1.50 | 5.75 | 0.74 | 70 |
+| `jolt/wasm` | 1.56 | 1.45 | 8.25 | 0.52 | 1306 |
+| `physx/pgs` | 0.70 | 0.71 | 3.95 | **0.24** | 210 |
+| `physx/tgs` | 0.63 | 0.77 | 4.29 | 0.31 | 183 |
+| `physx/tgs-det` | 1.12 | 1.13 | 5.00 | 0.52 | 172 |
+| `ammo/wasm` | 0.88 | 0.84 | 8.59 | 0.40 | 56 |
+
+Determinism on the same host:
+
+- `same-process` and `fresh-process` match for every engine and fixture.
+- `snapshot-restore` matches for Rapier and Jolt. PhysX and Ammo have no snapshot support here.
+- `insertion-order` diverges for every engine within 30–60 steps, `physx/tgs-det` included.
+- `golden` has been recorded on Windows x64 only. It has not yet been compared on another platform.
+
+Jolt's pyramid run had step-time spikes (p99 64 ms, max 94 ms) that have not been investigated.
+
+## Layout
+
+```text
+src/
+  core/          Interface (types.ts), PRNG, hashing, stats, fixture types, Simulation runner, shape volumes
+  engines/       One adapter per engine, and registry.ts (keys, labels, loaders)
+  fixtures/      The scenes, and index.ts (the fixture list)
+  bench/         Benchmark runner and CLI
+  determinism/   Determinism checks and CLI
+  node/          Child-process runner (one engine per process)
+  viz/           three.js viewer
+tests/           QUnit conformance tests, run against every engine
+results/         Reports (git-ignored) and golden hashes (committed)
+```
+
+## The interface
+
+`src/core/types.ts` defines `PhysicsEngine` (creates worlds and reports its capabilities) and `PhysicsWorld`.
+These rules keep the comparison fair:
+
+- **Flat arrays across the WASM boundary.**
+  `readTransforms` writes 7 floats per body (position, quaternion xyzw).
+  `readVelocities` writes 6 floats per body (linear, angular).
+  `raycastBatch` takes 6 floats per ray and writes 2 per hit (body id, distance).
+  Each engine pays the same crossing cost.
+- **Dense body ids.** Ids are assigned in insertion order and never reused. A removed body's slot stays empty.
+- **Shapes.** Box, sphere, capsule, cylinder, convex hull and triangle mesh. Capsules and cylinders run along Y.
+- **World settings.** Gravity, `dt`, solver iterations, substeps, sleep, and the friction and restitution combine rules.
+  Defaults: `dt` 1/60, 4 iterations, 1 substep, sleep off, friction `average`, restitution `max`.
+  Sleep is off by default so that idle bodies do not make an engine look faster.
+- **Optional `snapshot` and `restore`.** Engines without them report it in their capabilities, and the snapshot check is skipped.
+
+`Simulation` (`src/core/simulation.ts`) builds a fixture on a world, plays its scripted events, maps ids when the insertion order is shuffled, and takes snapshots.
+
+## Engine notes
+
+- **Rapier.** Substeps are run as several steps of `dt / substeps`. Combine rules are set per collider.
+- **Jolt.**
+  Friction always combines as the geometric mean; the combine setting is ignored.
+  The temp allocator is a fixed 10 MB, so the contact constraint limit is 10240. A larger value runs out of memory.
+  Load time is 0.5–1.9 s, much longer than the other engines.
+- **PhysX.**
+  The npm build targets only the web and web workers.
+  In Node, `src/engines/physx/load.ts` makes it look like a web worker during init, and passes the WASM bytes directly.
+  Each shape needs simulation filter data, or bodies fall through the ground.
+  Cylinders are cooked as 24-sided convex meshes.
+  Raycasts take the nearest of the touch hits.
+  All three variants share one PhysX module per process.
+- **Ammo.**
+  Mass is computed as density × shape volume.
+  Bullet multiplies friction and restitution, so for any rule but `multiply` the adapter sets √value per body, and a pair combines as the geometric mean. That equals `average` and `max` only when both values are equal; restitution `max` against a 0-restitution body gives 0.
+  Convex hulls keep Bullet's collision margin.
+
+Differences in behaviour show in the viewer.
+Example: in `inverted-pyramid`, Rapier leaves 68–95 of 210 boxes fallen, while the other engines leave about 208.
+
+## Adding an engine
+
+1. Write `src/engines/<name>/<name>.ts`, a `createXEngine(module, ...)` that returns a `PhysicsEngine`.
+   Put the loader in `load.ts` if the module needs special loading in Node or the browser.
+2. Add one entry per build to `ENGINES` in `src/engines/registry.ts`.
+3. Run `pnpm test`. The conformance tests run against every registered engine.
+4. Run `pnpm determinism --engine <name> --update-golden` and commit the golden files.
+
+If the engine needs a `.wasm` URL in the browser, import it with Vite's `?url` suffix, as the PhysX and Ammo loaders do.
+
+## Adding a fixture
+
+1. Write `src/fixtures/<name>.ts`, exporting a `Fixture` (`id`, `description`, `focus`, `defaults`, `build`).
+   `build` returns the world settings, bodies, scripted events, step count and camera.
+   Use the `Rng` passed in for anything random, and no trigonometry, so the scene stays bit-identical across platforms.
+2. Add it to `FIXTURES` in `src/fixtures/index.ts`.
+3. Run `pnpm determinism --fixture <name> --update-golden` and commit the golden files.

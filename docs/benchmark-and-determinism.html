@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics engine report</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --fg: #1d1d1f; --muted: #66666e; --line: #c9c9cf; --card: #ffffff;
+    --accent: #2f6fdb; --accent-soft: #e4edfc;
+    --good: #1f8a4c; --good-soft: #e2f4ea;
+    --bad: #c8372d; --bad-soft: #fbe6e4;
+    --warn: #b26b00; --warn-soft: #fbf0dc;
+    --c1: #7a4fd0; --c1-soft: #eee7fb;
+    --c2: #0f7f86; --c2-soft: #dcf2f3;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141416; --fg: #ececf0; --muted: #9a9aa4; --line: #3d3d45; --card: #1e1e22;
+      --accent: #6f9dff; --accent-soft: #1d2a45;
+      --good: #4cc483; --good-soft: #17301f;
+      --bad: #ff7a6e; --bad-soft: #3a1c1a;
+      --warn: #f0a83a; --warn-soft: #36290f;
+      --c1: #b292ff; --c1-soft: #2a2040;
+      --c2: #4fc9cf; --c2-soft: #12302f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141416; --fg: #ececf0; --muted: #9a9aa4; --line: #3d3d45; --card: #1e1e22;
+    --accent: #6f9dff; --accent-soft: #1d2a45;
+    --good: #4cc483; --good-soft: #17301f;
+    --bad: #ff7a6e; --bad-soft: #3a1c1a;
+    --warn: #f0a83a; --warn-soft: #36290f;
+    --c1: #b292ff; --c1-soft: #2a2040;
+    --c2: #4fc9cf; --c2-soft: #12302f;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin: 48px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 15px; margin: 0 0 8px; }
+  p { margin: 6px 0 14px; max-width: 72ch; }
+  a { color: var(--accent); }
+  .context { margin: 12px 0 0; padding-left: 22px; font-size: 16px; max-width: 76ch; }
+  .context li { margin: 5px 0; }
+  .scope { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+  code { font-family: var(--mono); font-size: 0.88em; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; word-break: break-word; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 18px 0 0; font-size: 14px; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .theme { position: fixed; top: 12px; right: 12px; font: 12px system-ui, sans-serif; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; cursor: pointer; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
+
+  figure { margin: 14px 0 6px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  svg { display: block; width: 100%; height: auto; }
+  .wide { overflow-x: auto; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid; margin-right: 5px; vertical-align: -2px; }
+
+  .box { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+  .box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+  .box-warn { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.4; }
+  .box-c1 { fill: var(--c1-soft); stroke: var(--c1); stroke-width: 1.4; }
+  .box-dash { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .t { fill: var(--fg); font-size: 14px; font-weight: 600; }
+  .s { fill: var(--muted); font-size: 12px; }
+  .lab { fill: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+  .a { fill: none; stroke: var(--muted); stroke-width: 1.5; marker-end: url(#arr); }
+  .mk { fill: var(--muted); }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .rng { stroke: var(--warn); stroke-width: 3; stroke-linecap: round; }
+  .rng-end { fill: var(--warn); }
+  .grid-minor { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+  .budget { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .whisk { stroke: var(--muted); stroke-width: 1.4; }
+  .iqr { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+  .p99 { stroke: var(--fg); stroke-width: 2; }
+  .med { fill: var(--accent); stroke: var(--card); stroke-width: 1.5; }
+  .mx { fill: var(--card); stroke: var(--muted); stroke-width: 1.4; }
+  .mx-bad { fill: var(--bad); stroke: var(--bad); stroke-width: 1.4; }
+  .num-good { fill: var(--good); font-weight: 700; }
+  .num-bad { fill: var(--bad); font-weight: 700; }
+  .num-good-text { color: var(--good); font-weight: 700; }
+  .al { fill: var(--fg); font-size: 12px; paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+  .al-bad { fill: var(--bad); font-weight: 600; }
+  .m { font-family: var(--mono); }
+  :root { --e1:#c77700; --e2:#8a4fd0; --e3:#1f8a4c; --e4:#6f9e1f; --e5:#0f7f86; --e6:#2f6fdb; --e7:#1d3f8f; --e8:#0a95b8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --e1:#f0a83a; --e2:#b88cff; --e3:#4cc483; --e4:#a6d96a; --e5:#4fc9cf; --e6:#6f9dff; --e7:#a9bfff; --e8:#5fd0ee; } }
+  :root[data-theme="dark"] { --e1:#f0a83a; --e2:#b88cff; --e3:#4cc483; --e4:#a6d96a; --e5:#4fc9cf; --e6:#6f9dff; --e7:#a9bfff; --e8:#5fd0ee; }
+  .legend .med { fill: var(--muted); } .legend .iqr { fill: var(--card); stroke: var(--muted); } .legend .mx { stroke: var(--muted); }
+  .lbl { font-weight: 600; }
+  .num-best { fill: var(--fg); font-weight: 800; }
+  .lbl.ec1 { fill: var(--e1); } .med.ec1 { fill: var(--e1); } .p99.ec1, .whisk.ec1, .mx.ec1 { stroke: var(--e1); } .iqr.ec1 { stroke: var(--e1); fill: color-mix(in srgb, var(--e1) 20%, var(--card)); }
+  .lbl.ec2 { fill: var(--e2); } .med.ec2 { fill: var(--e2); } .p99.ec2, .whisk.ec2, .mx.ec2 { stroke: var(--e2); } .iqr.ec2 { stroke: var(--e2); fill: color-mix(in srgb, var(--e2) 20%, var(--card)); }
+  .lbl.ec3 { fill: var(--e3); } .med.ec3 { fill: var(--e3); } .p99.ec3, .whisk.ec3, .mx.ec3 { stroke: var(--e3); } .iqr.ec3 { stroke: var(--e3); fill: color-mix(in srgb, var(--e3) 20%, var(--card)); }
+  .lbl.ec4 { fill: var(--e4); } .med.ec4 { fill: var(--e4); } .p99.ec4, .whisk.ec4, .mx.ec4 { stroke: var(--e4); } .iqr.ec4 { stroke: var(--e4); fill: color-mix(in srgb, var(--e4) 20%, var(--card)); }
+  .lbl.ec5 { fill: var(--e5); } .med.ec5 { fill: var(--e5); } .p99.ec5, .whisk.ec5, .mx.ec5 { stroke: var(--e5); } .iqr.ec5 { stroke: var(--e5); fill: color-mix(in srgb, var(--e5) 20%, var(--card)); }
+  .lbl.ec6 { fill: var(--e6); } .med.ec6 { fill: var(--e6); } .p99.ec6, .whisk.ec6, .mx.ec6 { stroke: var(--e6); } .iqr.ec6 { stroke: var(--e6); fill: color-mix(in srgb, var(--e6) 20%, var(--card)); }
+  .lbl.ec7 { fill: var(--e7); } .med.ec7 { fill: var(--e7); } .p99.ec7, .whisk.ec7, .mx.ec7 { stroke: var(--e7); } .iqr.ec7 { stroke: var(--e7); fill: color-mix(in srgb, var(--e7) 20%, var(--card)); }
+  .lbl.ec8 { fill: var(--e8); } .med.ec8 { fill: var(--e8); } .p99.ec8, .whisk.ec8, .mx.ec8 { stroke: var(--e8); } .iqr.ec8 { stroke: var(--e8); fill: color-mix(in srgb, var(--e8) 20%, var(--card)); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 14px; }
+  .card.good { border-top: 3px solid var(--good); }
+  .card.bad { border-top: 3px solid var(--bad); }
+  .card.warn { border-top: 3px solid var(--warn); }
+  .card ul { margin: 0; padding-left: 18px; }
+  .card li { margin: 4px 0; }
+
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+  .stage { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; position: relative; font-size: 14px; }
+  .stage:not(:last-child)::after { content: "→"; position: absolute; right: -18px; top: 12px; color: var(--muted); font-size: 18px; }
+  .stage .when { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+
+  .scroll { overflow-x: auto; }
+  .matrix code { white-space: nowrap; word-break: normal; }
+  .matrix { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .matrix th, .matrix td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+  .matrix th:first-child, .matrix td:first-child { text-align: left; }
+  .matrix thead th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .matrix tfoot td { font-size: 12px; color: var(--muted); border-bottom: 0; text-align: left; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; }
+  .dot.on { background: var(--good); }
+  .dot.off { border: 1.5px solid var(--line); }
+  .dot.bad { background: var(--bad); }
+  .num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .best { color: var(--good); font-weight: 700; }
+  .worst { color: var(--bad); font-weight: 700; }
+  .barcell { width: 40%; text-align: left !important; }
+  .bar { display: block; height: 10px; width: var(--v); min-width: 2px; border-radius: 3px; background: var(--accent); }
+  .bar.bad { background: var(--bad); } .bar.warn { background: var(--warn); } .bar.good { background: var(--good); }
+
+  details { margin: 10px 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  summary { cursor: pointer; font-weight: 600; }
+  pre { font-family: var(--mono); font-size: 12px; overflow-x: auto; margin: 8px 0 0; }
+
+  @media (max-width: 760px) {
+    .cards, .flow { grid-template-columns: 1fr; }
+    .stage:not(:last-child)::after { content: "↓"; right: auto; left: 14px; top: auto; bottom: -22px; }
+    .wide svg { min-width: 720px; }
+  }
+</style>
+</head>
+<body>
+<button class="theme" type="button" id="theme" aria-label="Switch colour theme">auto</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
+  </defs>
+</svg>
+
+<main>
+  <h1>Physics engine report</h1>
+  <ul class="context">
+    <li>This page compares four physics engines that run in the browser and in Node as WebAssembly: Rapier, Jolt, PhysX and Ammo (Bullet). Eight builds in all.</li>
+    <li>Every engine runs the same four test scenes through one shared interface, so the numbers measure the engine and not the glue code.</li>
+    <li>Speed: Rapier's SIMD build is the fastest on the big scene, 2.8 ms per step for 1005 bodies. Ammo and Jolt are the slowest, about 3 times slower.</li>
+    <li>Repeatability: every engine gives exactly the same result when the same scene is run again, in the same process or in a new one.</li>
+    <li>No engine gives the same result when the same bodies are added in a different order. Every peer of a networked game must add bodies in the same order.</li>
+    <li>Whether results match across different machines is not known yet: the reference results were recorded on one Windows PC only.</li>
+  </ul>
+  <p class="scope">Windows 11, Intel i9-12900H (20 threads), Node 24.22.1, measured 2026-12-05. Repo <code>physics-eval</code> at <code>80c1e80</code>.</p>
+
+  <nav>
+    <a href="#engines">Engine builds</a>
+    <a href="#scenes">Test scenes</a>
+    <a href="#bench-method">How the benchmark runs</a>
+    <a href="#step-time">Step time by scene</a>
+    <a href="#startup">Load and build time</a>
+    <a href="#det-method">How the determinism checks work</a>
+    <a href="#det-results">Determinism results</a>
+    <a href="#order">Drift after a change of insertion order</a>
+    <a href="#unknown">Not measured yet</a>
+    <a href="#rerun">Running it again</a>
+    <a href="#sources">Sources</a>
+  </nav>
+
+  <h2 id="engines">Engine builds</h2>
+  <p>Some engines ship more than one build. Each build is tested as its own engine.</p>
+  <div class="scroll">
+    <table class="matrix">
+      <thead><tr><th>Key</th><th>Engine</th><th>Version</th><th>What is different</th><th>Can save and restore state</th></tr></thead>
+      <tbody>
+        <tr><td><code>rapier/compat</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Default build</td><td><span class="dot on"></span></td></tr>
+        <tr><td><code>rapier/simd</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Uses the CPU's vector instructions (SIMD)</td><td><span class="dot on"></span></td></tr>
+        <tr><td><code>rapier/deterministic</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Promises the same result on every machine</td><td><span class="dot on"></span></td></tr>
+        <tr><td><code>jolt/wasm</code></td><td>Jolt</td><td>1.1.2</td><td style="text-align:left">Default build</td><td><span class="dot on"></span></td></tr>
+        <tr><td><code>physx/pgs</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">PGS solver (older, simpler)</td><td><span class="dot off"></span></td></tr>
+        <tr><td><code>physx/tgs</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">TGS solver (newer, steadier stacks)</td><td><span class="dot off"></span></td></tr>
+        <tr><td><code>physx/tgs-det</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">TGS with the "enhanced determinism" flag</td><td><span class="dot off"></span></td></tr>
+        <tr><td><code>ammo/wasm</code></td><td>Ammo (Bullet 2)</td><td>1.1.0</td><td style="text-align:left">Default build</td><td><span class="dot off"></span></td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5"><span class="dot on"></span> yes · <span class="dot off"></span> not available in this build. Only <code>rapier/deterministic</code> claims to give the same result on every machine.</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h2 id="scenes">Test scenes</h2>
+  <p>Each scene stresses something different. All scenes use 60 steps per second, 4 solver iterations, and no sleeping bodies, so idle bodies cost the same in every engine.</p>
+  <div class="scroll">
+    <table class="matrix">
+      <thead><tr><th>Scene</th><th class="num">Bodies</th><th class="num">Steps</th><th style="text-align:left">What happens</th><th style="text-align:left">What it stresses</th></tr></thead>
+      <tbody>
+        <tr><td><code>pyramid</code></td><td class="num">211</td><td class="num">900</td><td style="text-align:left">A pyramid of 210 boxes stands still. At step 360 a heavy ball is added and hits it.</td><td style="text-align:left">Stable stacks, fast objects, a body added during the run</td></tr>
+        <tr><td><code>inverted-pyramid</code></td><td class="num">211</td><td class="num">600</td><td style="text-align:left">The same pyramid upside down. It falls over.</td><td style="text-align:left">Many contacts changing at once</td></tr>
+        <tr><td><code>pile</code></td><td class="num">1005</td><td class="num">600</td><td style="text-align:left">1000 boxes, balls, capsules, cylinders and rock shapes drop into a walled pit.</td><td style="text-align:left">Many bodies, every shape type</td></tr>
+        <tr><td><code>dominoes</code></td><td class="num">201</td><td class="num">2300</td><td style="text-align:left">A line of 200 dominoes. The first one starts leaning.</td><td style="text-align:left">A long chain of contacts in order</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">Body counts include the ground (and the pit walls for <code>pile</code>). Default sizes, seed 1.</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h2 id="bench-method">How the benchmark runs</h2>
+  <p>Each engine and scene pair runs in its own Node process, so one engine cannot slow down another. The scene is built and run 3 times, and the report shows the middle value.</p>
+  <div class="flow">
+    <div class="stage"><div class="when">Load</div><h3>Start the engine</h3>Download, compile and start the WebAssembly module. Once per process.</div>
+    <div class="stage"><div class="when">Build</div><h3>Create the scene</h3>Make a world and add every body.</div>
+    <div class="stage"><div class="when">Warm up</div><h3>60 steps, not timed</h3>Lets the JavaScript compiler and the first contacts settle.</div>
+    <div class="stage"><div class="when">Measure</div><h3>Time every step</h3>One step, then read back every position and rotation, timed apart.</div>
+    <div class="stage"><div class="when">Check</div><h3>Hash the end state</h3>All 3 runs must end in the same state ("runs agree").</div>
+  </div>
+  <p style="margin-top:14px">"Step time" is the time of one physics step of 1/60 s. A game at 60 frames per second has 16.7 ms for everything in a frame, so physics should take only part of that.</p>
+
+  <h2 id="step-time">Step time by scene</h2>
+  <p>Each row shows how long one step takes for one engine on one scene: the typical step, the slow ones, and the slowest. The scale is logarithmic, so each grid line is 10 times the one before, and the small scenes and the big one fit on one chart.</p>
+  <figure>
+    <div class="wide"><svg viewBox="0 0 960 926" role="img" aria-label="Step time of 8 engine builds on 4 scenes, log scale from 0.1 to 100 ms. For each engine: median, 95th percentile, 99th percentile and slowest step. Jolt, PhysX TGS-det and PhysX PGS go over the 16.7 ms frame on pyramid; Jolt and Ammo go over it on pile.">
+      <line class="grid" x1="185.0" y1="14" x2="185.0" y2="892"/>
+      <text class="s" x="185.0" y="910" text-anchor="middle">0.1</text>
+      <line class="grid-minor" x1="248.2" y1="14" x2="248.2" y2="892"/>
+      <text class="s" x="248.2" y="910" text-anchor="middle">0.2</text>
+      <line class="grid-minor" x1="331.8" y1="14" x2="331.8" y2="892"/>
+      <text class="s" x="331.8" y="910" text-anchor="middle">0.5</text>
+      <line class="grid" x1="395.0" y1="14" x2="395.0" y2="892"/>
+      <text class="s" x="395.0" y="910" text-anchor="middle">1</text>
+      <line class="grid-minor" x1="458.2" y1="14" x2="458.2" y2="892"/>
+      <text class="s" x="458.2" y="910" text-anchor="middle">2</text>
+      <line class="grid-minor" x1="541.8" y1="14" x2="541.8" y2="892"/>
+      <text class="s" x="541.8" y="910" text-anchor="middle">5</text>
+      <line class="grid" x1="605.0" y1="14" x2="605.0" y2="892"/>
+      <text class="s" x="605.0" y="910" text-anchor="middle">10</text>
+      <line class="grid-minor" x1="668.2" y1="14" x2="668.2" y2="892"/>
+      <text class="s" x="668.2" y="910" text-anchor="middle">20</text>
+      <line class="grid-minor" x1="751.8" y1="14" x2="751.8" y2="892"/>
+      <text class="s" x="751.8" y="910" text-anchor="middle">50</text>
+      <line class="grid" x1="815.0" y1="14" x2="815.0" y2="892"/>
+      <text class="s" x="815.0" y="910" text-anchor="middle">100 ms</text>
+      <line class="budget" x1="651.6" y1="14" x2="651.6" y2="892"/>
+      <text class="al al-bad" x="651.6" y="922" text-anchor="middle">16.7 ms = one frame at 60 fps</text>
+      <text class="t" x="10" y="32">pyramid</text>
+      <text class="s" x="88" y="32">211 bodies</text>
+      <text class="s" x="950" y="32" text-anchor="end">median · slowest</text>
+      <text class="s m lbl ec1" x="173" y="55" text-anchor="end">ammo/wasm</text>
+      <line class="whisk ec1" x1="444.7" y1="51" x2="625.1" y2="51"/>
+      <rect class="iqr ec1" x="383.4" y="46" width="61.3" height="10" rx="2"/>
+      <line class="p99 ec1" x1="481.2" y1="44" x2="481.2" y2="58"/>
+      <circle class="mx ec1" cx="625.1" cy="51" r="3.5"/>
+      <circle class="med ec1" cx="383.4" cy="51" r="4.5"/>
+      <text class="s" x="890" y="55" text-anchor="end">0.88</text>
+      <text class="s" x="898" y="55" text-anchor="middle">·</text>
+      <text class="s" x="950" y="55" text-anchor="end">12.5</text>
+      <text class="s m lbl ec2" x="173" y="77" text-anchor="end">jolt/wasm</text>
+      <line class="whisk ec2" x1="553.6" y1="73" x2="809.4" y2="73"/>
+      <rect class="iqr ec2" x="435.3" y="68" width="118.4" height="10" rx="2"/>
+      <line class="p99 ec2" x1="774.2" y1="66" x2="774.2" y2="80"/>
+      <circle class="mx-bad" cx="809.4" cy="73" r="3.5"/>
+      <circle class="med ec2" cx="435.3" cy="73" r="4.5"/>
+      <text class="s" x="890" y="77" text-anchor="end">1.55</text>
+      <text class="s" x="898" y="77" text-anchor="middle">·</text>
+      <text class="s num-bad" x="950" y="77" text-anchor="end">94.0</text>
+      <text class="s m lbl ec3" x="173" y="99" text-anchor="end">physx/pgs</text>
+      <line class="whisk ec3" x1="434.3" y1="95" x2="658.5" y2="95"/>
+      <rect class="iqr ec3" x="362.5" y="90" width="71.8" height="10" rx="2"/>
+      <line class="p99 ec3" x1="567.1" y1="88" x2="567.1" y2="102"/>
+      <circle class="mx-bad" cx="658.5" cy="95" r="3.5"/>
+      <circle class="med ec3" cx="362.5" cy="95" r="4.5"/>
+      <text class="s" x="890" y="99" text-anchor="end">0.70</text>
+      <text class="s" x="898" y="99" text-anchor="middle">·</text>
+      <text class="s num-bad" x="950" y="99" text-anchor="end">18.0</text>
+      <text class="s m lbl ec4" x="173" y="121" text-anchor="end">physx/tgs</text>
+      <line class="whisk ec4" x1="405.3" y1="117" x2="502.9" y2="117"/>
+      <rect class="iqr ec4" x="352.1" y="112" width="53.2" height="10" rx="2"/>
+      <line class="p99 ec4" x1="415.5" y1="110" x2="415.5" y2="124"/>
+      <circle class="mx ec4" cx="502.9" cy="117" r="3.5"/>
+      <circle class="med ec4" cx="352.1" cy="117" r="4.5"/>
+      <text class="s" x="890" y="121" text-anchor="end">0.62</text>
+      <text class="s" x="898" y="121" text-anchor="middle">·</text>
+      <text class="s" x="950" y="121" text-anchor="end">3.3</text>
+      <text class="s m lbl ec5" x="173" y="143" text-anchor="end">physx/tgs-det</text>
+      <line class="whisk ec5" x1="470.0" y1="139" x2="750.7" y2="139"/>
+      <rect class="iqr ec5" x="405.5" y="134" width="64.5" height="10" rx="2"/>
+      <line class="p99 ec5" x1="556.2" y1="132" x2="556.2" y2="146"/>
+      <circle class="mx-bad" cx="750.7" cy="139" r="3.5"/>
+      <circle class="med ec5" cx="405.5" cy="139" r="4.5"/>
+      <text class="s" x="890" y="143" text-anchor="end">1.12</text>
+      <text class="s" x="898" y="143" text-anchor="middle">·</text>
+      <text class="s num-bad" x="950" y="143" text-anchor="end">49.4</text>
+      <text class="s m lbl ec6" x="173" y="165" text-anchor="end">rapier/compat</text>
+      <line class="whisk ec6" x1="496.1" y1="161" x2="539.9" y2="161"/>
+      <rect class="iqr ec6" x="437.1" y="156" width="59.0" height="10" rx="2"/>
+      <line class="p99 ec6" x1="511.1" y1="154" x2="511.1" y2="168"/>
+      <circle class="mx ec6" cx="539.9" cy="161" r="3.5"/>
+      <circle class="med ec6" cx="437.1" cy="161" r="4.5"/>
+      <text class="s" x="890" y="165" text-anchor="end">1.59</text>
+      <text class="s" x="898" y="165" text-anchor="middle">·</text>
+      <text class="s" x="950" y="165" text-anchor="end">4.9</text>
+      <text class="s m lbl ec7" x="173" y="187" text-anchor="end">rapier/deterministic</text>
+      <line class="whisk ec7" x1="481.4" y1="183" x2="518.7" y2="183"/>
+      <rect class="iqr ec7" x="409.5" y="178" width="72.0" height="10" rx="2"/>
+      <line class="p99 ec7" x1="505.8" y1="176" x2="505.8" y2="190"/>
+      <circle class="mx ec7" cx="518.7" cy="183" r="3.5"/>
+      <circle class="med ec7" cx="409.5" cy="183" r="4.5"/>
+      <text class="s" x="890" y="187" text-anchor="end">1.17</text>
+      <text class="s" x="898" y="187" text-anchor="middle">·</text>
+      <text class="s" x="950" y="187" text-anchor="end">3.9</text>
+      <text class="s m lbl ec8" x="173" y="209" text-anchor="end">rapier/simd</text>
+      <line class="whisk ec8" x1="382.2" y1="205" x2="447.5" y2="205"/>
+      <rect class="iqr ec8" x="350.2" y="200" width="32.0" height="10" rx="2"/>
+      <line class="p99 ec8" x1="400.4" y1="198" x2="400.4" y2="212"/>
+      <circle class="mx ec8" cx="447.5" cy="205" r="3.5"/>
+      <circle class="med ec8" cx="350.2" cy="205" r="4.5"/>
+      <text class="s num-best" x="890" y="209" text-anchor="end">0.61</text>
+      <text class="s" x="898" y="209" text-anchor="middle">·</text>
+      <text class="s" x="950" y="209" text-anchor="end">1.8</text>
+      <text class="t" x="10" y="256">inverted-pyramid</text>
+      <text class="s" x="172" y="256">211 bodies</text>
+      <text class="s" x="950" y="256" text-anchor="end">median · slowest</text>
+      <text class="s m lbl ec1" x="173" y="279" text-anchor="end">ammo/wasm</text>
+      <line class="whisk ec1" x1="426.5" y1="275" x2="515.1" y2="275"/>
+      <rect class="iqr ec1" x="378.8" y="270" width="47.7" height="10" rx="2"/>
+      <line class="p99 ec1" x1="456.4" y1="268" x2="456.4" y2="282"/>
+      <circle class="mx ec1" cx="515.1" cy="275" r="3.5"/>
+      <circle class="med ec1" cx="378.8" cy="275" r="4.5"/>
+      <text class="s" x="890" y="279" text-anchor="end">0.84</text>
+      <text class="s" x="898" y="279" text-anchor="middle">·</text>
+      <text class="s" x="950" y="279" text-anchor="end">3.7</text>
+      <text class="s m lbl ec2" x="173" y="301" text-anchor="end">jolt/wasm</text>
+      <line class="whisk ec2" x1="482.0" y1="297" x2="577.9" y2="297"/>
+      <rect class="iqr ec2" x="428.6" y="292" width="53.5" height="10" rx="2"/>
+      <line class="p99 ec2" x1="519.4" y1="290" x2="519.4" y2="304"/>
+      <circle class="mx ec2" cx="577.9" cy="297" r="3.5"/>
+      <circle class="med ec2" cx="428.6" cy="297" r="4.5"/>
+      <text class="s" x="890" y="301" text-anchor="end">1.45</text>
+      <text class="s" x="898" y="301" text-anchor="middle">·</text>
+      <text class="s" x="950" y="301" text-anchor="end">7.4</text>
+      <text class="s m lbl ec3" x="173" y="323" text-anchor="end">physx/pgs</text>
+      <line class="whisk ec3" x1="449.0" y1="319" x2="562.6" y2="319"/>
+      <rect class="iqr ec3" x="364.3" y="314" width="84.7" height="10" rx="2"/>
+      <line class="p99 ec3" x1="521.5" y1="312" x2="521.5" y2="326"/>
+      <circle class="mx ec3" cx="562.6" cy="319" r="3.5"/>
+      <circle class="med ec3" cx="364.3" cy="319" r="4.5"/>
+      <text class="s" x="890" y="323" text-anchor="end">0.71</text>
+      <text class="s" x="898" y="323" text-anchor="middle">·</text>
+      <text class="s" x="950" y="323" text-anchor="end">6.3</text>
+      <text class="s m lbl ec4" x="173" y="345" text-anchor="end">physx/tgs</text>
+      <line class="whisk ec4" x1="431.8" y1="341" x2="560.1" y2="341"/>
+      <rect class="iqr ec4" x="371.4" y="336" width="60.4" height="10" rx="2"/>
+      <line class="p99 ec4" x1="487.1" y1="334" x2="487.1" y2="348"/>
+      <circle class="mx ec4" cx="560.1" cy="341" r="3.5"/>
+      <circle class="med ec4" cx="371.4" cy="341" r="4.5"/>
+      <text class="s" x="890" y="345" text-anchor="end">0.77</text>
+      <text class="s" x="898" y="345" text-anchor="middle">·</text>
+      <text class="s" x="950" y="345" text-anchor="end">6.1</text>
+      <text class="s m lbl ec5" x="173" y="367" text-anchor="end">physx/tgs-det</text>
+      <line class="whisk ec5" x1="443.2" y1="363" x2="526.7" y2="363"/>
+      <rect class="iqr ec5" x="406.1" y="358" width="37.2" height="10" rx="2"/>
+      <line class="p99 ec5" x1="474.6" y1="356" x2="474.6" y2="370"/>
+      <circle class="mx ec5" cx="526.7" cy="363" r="3.5"/>
+      <circle class="med ec5" cx="406.1" cy="363" r="4.5"/>
+      <text class="s" x="890" y="367" text-anchor="end">1.13</text>
+      <text class="s" x="898" y="367" text-anchor="middle">·</text>
+      <text class="s" x="950" y="367" text-anchor="end">4.2</text>
+      <text class="s m lbl ec6" x="173" y="389" text-anchor="end">rapier/compat</text>
+      <line class="whisk ec6" x1="467.2" y1="385" x2="547.7" y2="385"/>
+      <rect class="iqr ec6" x="427.2" y="380" width="40.0" height="10" rx="2"/>
+      <line class="p99 ec6" x1="491.1" y1="378" x2="491.1" y2="392"/>
+      <circle class="mx ec6" cx="547.7" cy="385" r="3.5"/>
+      <circle class="med ec6" cx="427.2" cy="385" r="4.5"/>
+      <text class="s" x="890" y="389" text-anchor="end">1.42</text>
+      <text class="s" x="898" y="389" text-anchor="middle">·</text>
+      <text class="s" x="950" y="389" text-anchor="end">5.3</text>
+      <text class="s m lbl ec7" x="173" y="411" text-anchor="end">rapier/deterministic</text>
+      <line class="whisk ec7" x1="474.0" y1="407" x2="533.2" y2="407"/>
+      <rect class="iqr ec7" x="431.9" y="402" width="42.1" height="10" rx="2"/>
+      <line class="p99 ec7" x1="490.0" y1="400" x2="490.0" y2="414"/>
+      <circle class="mx ec7" cx="533.2" cy="407" r="3.5"/>
+      <circle class="med ec7" cx="431.9" cy="407" r="4.5"/>
+      <text class="s" x="890" y="411" text-anchor="end">1.50</text>
+      <text class="s" x="898" y="411" text-anchor="middle">·</text>
+      <text class="s" x="950" y="411" text-anchor="end">4.6</text>
+      <text class="s m lbl ec8" x="173" y="433" text-anchor="end">rapier/simd</text>
+      <line class="whisk ec8" x1="405.4" y1="429" x2="505.3" y2="429"/>
+      <rect class="iqr ec8" x="342.9" y="424" width="62.5" height="10" rx="2"/>
+      <line class="p99 ec8" x1="430.6" y1="422" x2="430.6" y2="436"/>
+      <circle class="mx ec8" cx="505.3" cy="429" r="3.5"/>
+      <circle class="med ec8" cx="342.9" cy="429" r="4.5"/>
+      <text class="s num-best" x="890" y="433" text-anchor="end">0.56</text>
+      <text class="s" x="898" y="433" text-anchor="middle">·</text>
+      <text class="s" x="950" y="433" text-anchor="end">3.4</text>
+      <text class="t" x="10" y="480">pile</text>
+      <text class="s" x="60" y="480">1005 bodies</text>
+      <text class="s" x="950" y="480" text-anchor="end">median · slowest</text>
+      <text class="s m lbl ec1" x="173" y="503" text-anchor="end">ammo/wasm</text>
+      <line class="whisk ec1" x1="618.2" y1="499" x2="709.3" y2="499"/>
+      <rect class="iqr ec1" x="591.1" y="494" width="27.1" height="10" rx="2"/>
+      <line class="p99 ec1" x1="668.4" y1="492" x2="668.4" y2="506"/>
+      <circle class="mx-bad" cx="709.3" cy="499" r="3.5"/>
+      <circle class="med ec1" cx="591.1" cy="499" r="4.5"/>
+      <text class="s" x="890" y="503" text-anchor="end">8.59</text>
+      <text class="s" x="898" y="503" text-anchor="middle">·</text>
+      <text class="s num-bad" x="950" y="503" text-anchor="end">31.4</text>
+      <text class="s m lbl ec2" x="173" y="525" text-anchor="end">jolt/wasm</text>
+      <line class="whisk ec2" x1="659.4" y1="521" x2="776.2" y2="521"/>
+      <rect class="iqr ec2" x="587.5" y="516" width="72.0" height="10" rx="2"/>
+      <line class="p99 ec2" x1="706.0" y1="514" x2="706.0" y2="528"/>
+      <circle class="mx-bad" cx="776.2" cy="521" r="3.5"/>
+      <circle class="med ec2" cx="587.5" cy="521" r="4.5"/>
+      <text class="s" x="890" y="525" text-anchor="end">8.25</text>
+      <text class="s" x="898" y="525" text-anchor="middle">·</text>
+      <text class="s num-bad" x="950" y="525" text-anchor="end">65.4</text>
+      <text class="s m lbl ec3" x="173" y="547" text-anchor="end">physx/pgs</text>
+      <line class="whisk ec3" x1="555.1" y1="543" x2="609.8" y2="543"/>
+      <rect class="iqr ec3" x="520.3" y="538" width="34.8" height="10" rx="2"/>
+      <line class="p99 ec3" x1="568.8" y1="536" x2="568.8" y2="550"/>
+      <circle class="mx ec3" cx="609.8" cy="543" r="3.5"/>
+      <circle class="med ec3" cx="520.3" cy="543" r="4.5"/>
+      <text class="s" x="890" y="547" text-anchor="end">3.95</text>
+      <text class="s" x="898" y="547" text-anchor="middle">·</text>
+      <text class="s" x="950" y="547" text-anchor="end">10.5</text>
+      <text class="s m lbl ec4" x="173" y="569" text-anchor="end">physx/tgs</text>
+      <line class="whisk ec4" x1="553.5" y1="565" x2="584.3" y2="565"/>
+      <rect class="iqr ec4" x="527.8" y="560" width="25.7" height="10" rx="2"/>
+      <line class="p99 ec4" x1="562.0" y1="558" x2="562.0" y2="572"/>
+      <circle class="mx ec4" cx="584.3" cy="565" r="3.5"/>
+      <circle class="med ec4" cx="527.8" cy="565" r="4.5"/>
+      <text class="s" x="890" y="569" text-anchor="end">4.29</text>
+      <text class="s" x="898" y="569" text-anchor="middle">·</text>
+      <text class="s" x="950" y="569" text-anchor="end">8.0</text>
+      <text class="s m lbl ec5" x="173" y="591" text-anchor="end">physx/tgs-det</text>
+      <line class="whisk ec5" x1="564.2" y1="587" x2="581.4" y2="587"/>
+      <rect class="iqr ec5" x="541.8" y="582" width="22.4" height="10" rx="2"/>
+      <line class="p99 ec5" x1="575.2" y1="580" x2="575.2" y2="594"/>
+      <circle class="mx ec5" cx="581.4" cy="587" r="3.5"/>
+      <circle class="med ec5" cx="541.8" cy="587" r="4.5"/>
+      <text class="s" x="890" y="591" text-anchor="end">5.00</text>
+      <text class="s" x="898" y="591" text-anchor="middle">·</text>
+      <text class="s" x="950" y="591" text-anchor="end">7.7</text>
+      <text class="s m lbl ec6" x="173" y="613" text-anchor="end">rapier/compat</text>
+      <line class="whisk ec6" x1="606.8" y1="609" x2="631.5" y2="609"/>
+      <rect class="iqr ec6" x="572.5" y="604" width="34.3" height="10" rx="2"/>
+      <line class="p99 ec6" x1="620.5" y1="602" x2="620.5" y2="616"/>
+      <circle class="mx ec6" cx="631.5" cy="609" r="3.5"/>
+      <circle class="med ec6" cx="572.5" cy="609" r="4.5"/>
+      <text class="s" x="890" y="613" text-anchor="end">7.00</text>
+      <text class="s" x="898" y="613" text-anchor="middle">·</text>
+      <text class="s" x="950" y="613" text-anchor="end">13.4</text>
+      <text class="s m lbl ec7" x="173" y="635" text-anchor="end">rapier/deterministic</text>
+      <line class="whisk ec7" x1="582.9" y1="631" x2="617.0" y2="631"/>
+      <rect class="iqr ec7" x="554.5" y="626" width="28.5" height="10" rx="2"/>
+      <line class="p99 ec7" x1="606.7" y1="624" x2="606.7" y2="638"/>
+      <circle class="mx ec7" cx="617.0" cy="631" r="3.5"/>
+      <circle class="med ec7" cx="554.5" cy="631" r="4.5"/>
+      <text class="s" x="890" y="635" text-anchor="end">5.75</text>
+      <text class="s" x="898" y="635" text-anchor="middle">·</text>
+      <text class="s" x="950" y="635" text-anchor="end">11.4</text>
+      <text class="s m lbl ec8" x="173" y="657" text-anchor="end">rapier/simd</text>
+      <line class="whisk ec8" x1="541.1" y1="653" x2="562.4" y2="653"/>
+      <rect class="iqr ec8" x="488.7" y="648" width="52.3" height="10" rx="2"/>
+      <line class="p99 ec8" x1="552.0" y1="646" x2="552.0" y2="660"/>
+      <circle class="mx ec8" cx="562.4" cy="653" r="3.5"/>
+      <circle class="med ec8" cx="488.7" cy="653" r="4.5"/>
+      <text class="s num-best" x="890" y="657" text-anchor="end">2.79</text>
+      <text class="s" x="898" y="657" text-anchor="middle">·</text>
+      <text class="s" x="950" y="657" text-anchor="end">6.3</text>
+      <text class="t" x="10" y="704">dominoes</text>
+      <text class="s" x="97" y="704">201 bodies</text>
+      <text class="s" x="950" y="704" text-anchor="end">median · slowest</text>
+      <text class="s m lbl ec1" x="173" y="727" text-anchor="end">ammo/wasm</text>
+      <line class="whisk ec1" x1="346.3" y1="723" x2="432.4" y2="723"/>
+      <rect class="iqr ec1" x="310.5" y="718" width="35.7" height="10" rx="2"/>
+      <line class="p99 ec1" x1="380.1" y1="716" x2="380.1" y2="730"/>
+      <circle class="mx ec1" cx="432.4" cy="723" r="3.5"/>
+      <circle class="med ec1" cx="310.5" cy="723" r="4.5"/>
+      <text class="s" x="890" y="727" text-anchor="end">0.40</text>
+      <text class="s" x="898" y="727" text-anchor="middle">·</text>
+      <text class="s" x="950" y="727" text-anchor="end">1.5</text>
+      <text class="s m lbl ec2" x="173" y="749" text-anchor="end">jolt/wasm</text>
+      <line class="whisk ec2" x1="390.0" y1="745" x2="461.6" y2="745"/>
+      <rect class="iqr ec2" x="334.7" y="740" width="55.4" height="10" rx="2"/>
+      <line class="p99 ec2" x1="407.5" y1="738" x2="407.5" y2="752"/>
+      <circle class="mx ec2" cx="461.6" cy="745" r="3.5"/>
+      <circle class="med ec2" cx="334.7" cy="745" r="4.5"/>
+      <text class="s" x="890" y="749" text-anchor="end">0.52</text>
+      <text class="s" x="898" y="749" text-anchor="middle">·</text>
+      <text class="s" x="950" y="749" text-anchor="end">2.1</text>
+      <text class="s m lbl ec3" x="173" y="771" text-anchor="end">physx/pgs</text>
+      <line class="whisk ec3" x1="321.6" y1="767" x2="394.3" y2="767"/>
+      <rect class="iqr ec3" x="265.2" y="762" width="56.3" height="10" rx="2"/>
+      <line class="p99 ec3" x1="335.9" y1="760" x2="335.9" y2="774"/>
+      <circle class="mx ec3" cx="394.3" cy="767" r="3.5"/>
+      <circle class="med ec3" cx="265.2" cy="767" r="4.5"/>
+      <text class="s num-best" x="890" y="771" text-anchor="end">0.24</text>
+      <text class="s" x="898" y="771" text-anchor="middle">·</text>
+      <text class="s" x="950" y="771" text-anchor="end">1.0</text>
+      <text class="s m lbl ec4" x="173" y="793" text-anchor="end">physx/tgs</text>
+      <line class="whisk ec4" x1="344.1" y1="789" x2="390.8" y2="789"/>
+      <rect class="iqr ec4" x="286.7" y="784" width="57.4" height="10" rx="2"/>
+      <line class="p99 ec4" x1="363.4" y1="782" x2="363.4" y2="796"/>
+      <circle class="mx ec4" cx="390.8" cy="789" r="3.5"/>
+      <circle class="med ec4" cx="286.7" cy="789" r="4.5"/>
+      <text class="s" x="890" y="793" text-anchor="end">0.30</text>
+      <text class="s" x="898" y="793" text-anchor="middle">·</text>
+      <text class="s" x="950" y="793" text-anchor="end">1.0</text>
+      <text class="s m lbl ec5" x="173" y="815" text-anchor="end">physx/tgs-det</text>
+      <line class="whisk ec5" x1="366.9" y1="811" x2="418.3" y2="811"/>
+      <rect class="iqr ec5" x="334.8" y="806" width="32.1" height="10" rx="2"/>
+      <line class="p99 ec5" x1="381.5" y1="804" x2="381.5" y2="818"/>
+      <circle class="mx ec5" cx="418.3" cy="811" r="3.5"/>
+      <circle class="med ec5" cx="334.8" cy="811" r="4.5"/>
+      <text class="s" x="890" y="815" text-anchor="end">0.52</text>
+      <text class="s" x="898" y="815" text-anchor="middle">·</text>
+      <text class="s" x="950" y="815" text-anchor="end">1.3</text>
+      <text class="s m lbl ec6" x="173" y="837" text-anchor="end">rapier/compat</text>
+      <line class="whisk ec6" x1="461.0" y1="833" x2="634.2" y2="833"/>
+      <rect class="iqr ec6" x="409.4" y="828" width="51.6" height="10" rx="2"/>
+      <line class="p99 ec6" x1="538.3" y1="826" x2="538.3" y2="840"/>
+      <circle class="mx ec6" cx="634.2" cy="833" r="3.5"/>
+      <circle class="med ec6" cx="409.4" cy="833" r="4.5"/>
+      <text class="s" x="890" y="837" text-anchor="end">1.17</text>
+      <text class="s" x="898" y="837" text-anchor="middle">·</text>
+      <text class="s" x="950" y="837" text-anchor="end">13.8</text>
+      <text class="s m lbl ec7" x="173" y="859" text-anchor="end">rapier/deterministic</text>
+      <line class="whisk ec7" x1="424.4" y1="855" x2="488.8" y2="855"/>
+      <rect class="iqr ec7" x="367.8" y="850" width="56.6" height="10" rx="2"/>
+      <line class="p99 ec7" x1="437.5" y1="848" x2="437.5" y2="862"/>
+      <circle class="mx ec7" cx="488.8" cy="855" r="3.5"/>
+      <circle class="med ec7" cx="367.8" cy="855" r="4.5"/>
+      <text class="s" x="890" y="859" text-anchor="end">0.74</text>
+      <text class="s" x="898" y="859" text-anchor="middle">·</text>
+      <text class="s" x="950" y="859" text-anchor="end">2.8</text>
+      <text class="s m lbl ec8" x="173" y="881" text-anchor="end">rapier/simd</text>
+      <line class="whisk ec8" x1="383.5" y1="877" x2="555.5" y2="877"/>
+      <rect class="iqr ec8" x="336.8" y="872" width="46.8" height="10" rx="2"/>
+      <line class="p99 ec8" x1="427.0" y1="870" x2="427.0" y2="884"/>
+      <circle class="mx ec8" cx="555.5" cy="877" r="3.5"/>
+      <circle class="med ec8" cx="336.8" cy="877" r="4.5"/>
+      <text class="s" x="890" y="881" text-anchor="end">0.53</text>
+      <text class="s" x="898" y="881" text-anchor="middle">·</text>
+      <text class="s" x="950" y="881" text-anchor="end">5.8</text>
+    </svg></div>
+    <div class="legend">
+      <span><svg width="14" height="12" style="display:inline;margin-right:5px;vertical-align:-1px;width:14px"><circle class="med" cx="7" cy="6" r="4.5"/></svg>median step</span>
+      <span><svg width="24" height="12" style="display:inline;margin-right:5px;vertical-align:-1px;width:24px"><rect class="iqr" x="1" y="1" width="22" height="10" rx="2"/></svg>median to p95 (95% of steps are faster than its right end)</span>
+      <span><svg width="10" height="14" style="display:inline;margin-right:5px;vertical-align:-2px;width:10px"><line class="p99" x1="5" y1="0" x2="5" y2="14"/></svg>p99</span>
+      <span><svg width="24" height="12" style="display:inline;margin-right:5px;vertical-align:-1px;width:24px"><line class="whisk" x1="0" y1="6" x2="18" y2="6"/><circle class="mx" cx="18" cy="6" r="3.5"/></svg>slowest step</span>
+      <span><svg width="12" height="12" style="display:inline;margin-right:5px;vertical-align:-1px;width:12px"><circle class="mx-bad" cx="6" cy="6" r="3.5"/></svg>slowest step longer than one frame</span>
+      <span><b>bold</b> median: fastest on the scene</span>
+    </div>
+    <figcaption>Step time of every engine on every scene, one colour per engine, rows sorted by name. Medians over 3 runs, after 60 warm-up steps; the full numbers are in the table at the end of the page.</figcaption>
+  </figure>
+  <p>Rapier SIMD has the fastest median on three scenes, PhysX PGS on <code>dominoes</code>. On <code>pile</code>, the only big scene, the engines differ by up to 3 times: 2.8 ms for Rapier SIMD, about 8.5 ms for Jolt and Ammo. Ammo is fast on the small scenes but the slowest on <code>pile</code>, so its cost grows faster with the number of bodies. The PhysX "enhanced determinism" flag costs 17–80% more than plain TGS and did not make results more repeatable (see <a href="#order">insertion order</a>).</p>
+  <p>Single slow steps show up as a stutter in a game. Jolt has them on two scenes, and often enough to move the p99: 64 ms on <code>pyramid</code> and 30 ms on <code>pile</code>, with slowest steps of 94 and 65 ms. Their cause has not been investigated. A lone slowest step, such as PhysX TGS-det's 49 ms on <code>pyramid</code>, can also be a pause of Node's garbage collector, so treat it as a hint, not a finding.</p>
+
+  <h2 id="startup">Load and build time</h2>
+  <p>Load time is paid once, when the page or server starts. Jolt takes 0.5–1.9 s to start; Rapier and Ammo take less than 0.12 s.</p>
+  <figure>
+    <div class="wide"><svg viewBox="0 0 960 330" role="img" aria-label="Range of load times per engine over four processes. Jolt 540 to 1899 ms, PhysX PGS 182 to 404 ms, PhysX TGS 174 to 292 ms, PhysX TGS deterministic 172 to 229 ms, Rapier SIMD 64 to 114 ms, Rapier deterministic 62 to 84 ms, Rapier default 68 to 79 ms, Ammo 43 to 77 ms">
+      <!-- x: 0 ms at 200, 2000 ms at 900 → 0.35 units per ms -->
+      <line class="grid" x1="200" y1="20" x2="200" y2="290"/>
+      <line class="grid" x1="375" y1="20" x2="375" y2="290"/>
+      <line class="grid" x1="550" y1="20" x2="550" y2="290"/>
+      <line class="grid" x1="725" y1="20" x2="725" y2="290"/>
+      <line class="grid" x1="900" y1="20" x2="900" y2="290"/>
+      <text class="s" x="200" y="312" text-anchor="middle">0 ms</text>
+      <text class="s" x="375" y="312" text-anchor="middle">500</text>
+      <text class="s" x="550" y="312" text-anchor="middle">1000</text>
+      <text class="s" x="725" y="312" text-anchor="middle">1500</text>
+      <text class="s" x="900" y="312" text-anchor="middle">2000</text>
+
+      <text class="s" x="190" y="44" text-anchor="end">jolt/wasm</text>
+      <line class="rng" x1="389" y1="40" x2="865" y2="40"/><circle class="rng-end" cx="389" cy="40" r="4"/><circle class="rng-end" cx="865" cy="40" r="4"/>
+      <text class="s" x="875" y="44">540–1899</text>
+
+      <text class="s" x="190" y="78" text-anchor="end">physx/pgs</text>
+      <line class="rng" x1="264" y1="74" x2="341" y2="74"/><circle class="rng-end" cx="264" cy="74" r="4"/><circle class="rng-end" cx="341" cy="74" r="4"/>
+      <text class="s" x="352" y="78">182–404</text>
+
+      <text class="s" x="190" y="112" text-anchor="end">physx/tgs</text>
+      <line class="rng" x1="261" y1="108" x2="302" y2="108"/><circle class="rng-end" cx="261" cy="108" r="4"/><circle class="rng-end" cx="302" cy="108" r="4"/>
+      <text class="s" x="313" y="112">174–292</text>
+
+      <text class="s" x="190" y="146" text-anchor="end">physx/tgs-det</text>
+      <line class="rng" x1="260" y1="142" x2="280" y2="142"/><circle class="rng-end" cx="260" cy="142" r="4"/><circle class="rng-end" cx="280" cy="142" r="4"/>
+      <text class="s" x="291" y="146">172–229</text>
+
+      <text class="s" x="190" y="180" text-anchor="end">rapier/simd</text>
+      <line class="rng" x1="222" y1="176" x2="240" y2="176"/><circle class="rng-end" cx="222" cy="176" r="4"/><circle class="rng-end" cx="240" cy="176" r="4"/>
+      <text class="s" x="251" y="180">64–114</text>
+
+      <text class="s" x="190" y="214" text-anchor="end">rapier/deterministic</text>
+      <line class="rng" x1="222" y1="210" x2="229" y2="210"/><circle class="rng-end" cx="222" cy="210" r="4"/><circle class="rng-end" cx="229" cy="210" r="4"/>
+      <text class="s" x="240" y="214">62–84</text>
+
+      <text class="s" x="190" y="248" text-anchor="end">rapier/compat</text>
+      <line class="rng" x1="224" y1="244" x2="228" y2="244"/><circle class="rng-end" cx="224" cy="244" r="4"/><circle class="rng-end" cx="228" cy="244" r="4"/>
+      <text class="s" x="239" y="248">68–79</text>
+
+      <text class="s" x="190" y="282" text-anchor="end">ammo/wasm</text>
+      <line class="rng" x1="215" y1="278" x2="227" y2="278"/><circle class="rng-end" cx="215" cy="278" r="4"/><circle class="rng-end" cx="227" cy="278" r="4"/>
+      <text class="s" x="238" y="282">43–77</text>
+    </svg></div>
+    <div class="legend"><span><i style="border-color:var(--warn);background:var(--warn)"></i>shortest to longest load over 4 processes (one per scene)</span></div>
+    <figcaption>Time to load and start each engine in a new Node process. Load time changes a lot between processes, so it is shown as a range.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="scroll">
+      <table class="matrix">
+        <thead><tr><th>Engine</th><th class="num">build ms</th><th class="barcell"></th><th class="num">read back ms</th></tr></thead>
+        <tbody>
+          <tr><td><code>physx/pgs</code></td><td class="num">55.4</td><td class="barcell"><span class="bar bad" style="--v:100%"></span></td><td class="num">0.27</td></tr>
+          <tr><td><code>physx/tgs-det</code></td><td class="num">41.0</td><td class="barcell"><span class="bar" style="--v:74.0%"></span></td><td class="num">0.26</td></tr>
+          <tr><td><code>physx/tgs</code></td><td class="num">38.5</td><td class="barcell"><span class="bar" style="--v:69.5%"></span></td><td class="num">0.28</td></tr>
+          <tr><td><code>jolt/wasm</code></td><td class="num">37.9</td><td class="barcell"><span class="bar" style="--v:68.4%"></span></td><td class="num">0.41</td></tr>
+          <tr><td><code>ammo/wasm</code></td><td class="num">17.7</td><td class="barcell"><span class="bar" style="--v:32.0%"></span></td><td class="num">0.26</td></tr>
+          <tr><td><code>rapier/deterministic</code></td><td class="num">15.2</td><td class="barcell"><span class="bar" style="--v:27.4%"></span></td><td class="num">0.09</td></tr>
+          <tr><td><code>rapier/compat</code></td><td class="num">13.3</td><td class="barcell"><span class="bar" style="--v:23.9%"></span></td><td class="num">0.11</td></tr>
+          <tr><td><code>rapier/simd</code></td><td class="num">9.3</td><td class="barcell"><span class="bar good" style="--v:16.8%"></span></td><td class="num">0.09</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">"Build": create the world and add 1005 bodies (includes making the rock shapes). "Read back": copy every position and rotation out of the engine after a step (median).</td></tr></tfoot>
+      </table>
+    </div>
+    <figcaption>Build and read-back time on <code>pile</code>, slowest build first. Rapier is the cheapest on both.</figcaption>
+  </figure>
+
+  <h2 id="det-method">How the determinism checks work</h2>
+  <p>An engine is deterministic when the same input always gives exactly the same output, down to the last bit. Lockstep and rollback networking need this: every player runs the physics, and all of them must agree.</p>
+  <p>The check runs a reference copy of the scene and saves a fingerprint (hash) of every body's position, rotation and speed every 30 steps. Then it runs the scene in other ways and compares the fingerprints.</p>
+  <figure>
+    <div class="wide"><svg viewBox="0 0 960 380" role="img" aria-label="The reference run in child process 1 is compared with five other runs: same process, snapshot and restore, shuffled insertion order, a new process, and golden files from another machine">
+      <rect class="box-dash" x="16" y="16" width="584" height="268" rx="10"/>
+      <text class="lab" x="32" y="272">CHILD PROCESS 1</text>
+
+      <rect class="box-accent" x="40" y="140" width="200" height="64" rx="8"/>
+      <text class="t" x="140" y="168" text-anchor="middle">Reference run</text>
+      <text class="s" x="140" y="188" text-anchor="middle">hash every 30 steps</text>
+
+      <rect class="box-accent" x="360" y="52" width="220" height="64" rx="8"/>
+      <text class="t" x="470" y="80" text-anchor="middle">same-process</text>
+      <text class="s" x="470" y="100" text-anchor="middle">a second world, same order</text>
+
+      <rect class="box-accent" x="360" y="132" width="220" height="64" rx="8"/>
+      <text class="t" x="470" y="160" text-anchor="middle">snapshot-restore</text>
+      <text class="s" x="470" y="180" text-anchor="middle">save halfway, restore, replay</text>
+
+      <rect class="box-warn" x="360" y="212" width="220" height="64" rx="8"/>
+      <text class="t" x="470" y="240" text-anchor="middle">insertion-order</text>
+      <text class="s" x="470" y="260" text-anchor="middle">same bodies, shuffled order</text>
+
+      <rect class="box-accent" x="700" y="132" width="240" height="64" rx="8"/>
+      <text class="t" x="820" y="160" text-anchor="middle">fresh-process</text>
+      <text class="s" x="820" y="180" text-anchor="middle">child process 2, same order</text>
+
+      <rect class="box-c1" x="700" y="300" width="240" height="64" rx="8"/>
+      <text class="t" x="820" y="328" text-anchor="middle">golden</text>
+      <text class="s" x="820" y="348" text-anchor="middle">hashes saved in results/golden</text>
+
+      <path class="a" d="M244,160 C300,160 300,84 356,84"/>
+      <path class="a" d="M244,172 C300,172 300,164 356,164"/>
+      <path class="a" d="M244,184 C300,184 300,244 356,244"/>
+      <path class="a" d="M140,136 V30 H670 Q680,30 680,40 V154 Q680,164 690,164 H696"/>
+      <path class="a" d="M140,208 C140,332 400,332 696,332"/>
+    </svg></div>
+    <div class="legend">
+      <span><i style="border-color:var(--accent);background:var(--accent-soft)"></i>must match</span>
+      <span><i style="border-color:var(--warn);background:var(--warn-soft)"></i>expected to differ; the size of the difference is reported</span>
+      <span><i style="border-color:var(--c1);background:var(--c1-soft)"></i>cross-machine check; must match only for builds that promise it</span>
+    </div>
+    <figcaption>Five comparisons against one reference run. When fingerprints differ, the report gives the first step that differs and the largest position difference at the end of the run.</figcaption>
+  </figure>
+
+  <p>"Golden" files are saved fingerprints from one reference run, committed to the repo under <code>results/golden/</code>. Every later run compares its fingerprints with them. On another machine this shows whether machines agree; on the same machine it shows whether a code or engine update changed the results. The run that writes them (the first run, or <code>--update-golden</code>) has nothing to compare with, so it reports the check as skipped.</p>
+
+  <h2 id="det-results">Determinism results</h2>
+  <p>The results were the same on all four scenes. Every engine repeats itself exactly on this machine.</p>
+  <figure>
+    <div class="scroll">
+      <table class="matrix">
+        <thead><tr><th>Engine</th><th>same-process</th><th>fresh-process</th><th>snapshot-restore</th><th>insertion-order</th><th>golden</th></tr></thead>
+        <tbody>
+          <tr><td><code>rapier/compat</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
+          <tr><td><code>rapier/simd</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
+          <tr><td><code>rapier/deterministic</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
+          <tr><td><code>jolt/wasm</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
+          <tr><td><code>physx/pgs</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
+          <tr><td><code>physx/tgs</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
+          <tr><td><code>physx/tgs-det</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
+          <tr><td><code>ammo/wasm</code></td><td><span class="dot on"></span></td><td><span class="dot on"></span></td><td><span class="dot off"></span></td><td><span class="dot bad"></span></td><td><span class="dot off"></span></td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="6"><span class="dot on"></span> bit-identical · <span class="dot bad"></span> diverged · <span class="dot off"></span> not tested: no snapshot support, or this run wrote the golden files</td></tr></tfoot>
+      </table>
+    </div>
+    <figcaption>Result of each check, the same on all four scenes. Snapshot and restore works for Rapier and Jolt; the PhysX and Ammo builds here have no snapshot.</figcaption>
+  </figure>
+  <p>One more finding from the golden files: <code>rapier/compat</code> and <code>rapier/deterministic</code> give bit-identical fingerprints on every scene on this machine. The deterministic build only matters on other machines, which has not been tested yet. The PhysX "enhanced determinism" flag does change the results: <code>physx/tgs</code> and <code>physx/tgs-det</code> differ.</p>
+
+  <h2 id="order">Drift after a change of insertion order</h2>
+  <p>Adding the same bodies in a different order changes the order in which the solver handles contacts, so the results drift apart. Every engine differed at the first fingerprint, step 30, except PhysX TGS on <code>dominoes</code> (step 60).</p>
+  <figure>
+    <div class="scroll">
+      <table class="matrix">
+        <thead><tr><th>Engine</th><th class="num">pyramid m</th><th class="num">inverted-pyramid m</th><th class="num">pile m</th><th class="num">dominoes m</th></tr></thead>
+        <tbody>
+          <tr><td><code>physx/tgs-det</code></td><td class="num worst">63.5</td><td class="num worst">211</td><td class="num">2.32</td><td class="num">0.041</td></tr>
+          <tr><td><code>physx/tgs</code></td><td class="num worst">63.5</td><td class="num">105</td><td class="num">2.05</td><td class="num">0.044</td></tr>
+          <tr><td><code>jolt/wasm</code></td><td class="num">22.8</td><td class="num">50.9</td><td class="num">2.23</td><td class="num best">0.008</td></tr>
+          <tr><td><code>physx/pgs</code></td><td class="num">28.8</td><td class="num">31.8</td><td class="num worst">2.50</td><td class="num">0.015</td></tr>
+          <tr><td><code>ammo/wasm</code></td><td class="num best">13.6</td><td class="num">27.9</td><td class="num">2.29</td><td class="num">0.111</td></tr>
+          <tr><td><code>rapier/compat</code></td><td class="num">14.7</td><td class="num">21.8</td><td class="num">2.19</td><td class="num">0.114</td></tr>
+          <tr><td><code>rapier/deterministic</code></td><td class="num">14.7</td><td class="num">21.8</td><td class="num">2.19</td><td class="num">0.114</td></tr>
+          <tr><td><code>rapier/simd</code></td><td class="num">21.0</td><td class="num best">16.4</td><td class="num best">2.01</td><td class="num worst">0.172</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="5">Largest distance between the same body in the two runs, at the last step, in metres. <span class="best">Green</span>: smallest in the scene. <span class="worst">Red</span>: largest.</td></tr></tfoot>
+      </table>
+    </div>
+    <figcaption>Position drift after a shuffled insertion order, sorted by <code>inverted-pyramid</code>. In the falling scenes a tiny difference grows until boxes land metres apart.</figcaption>
+  </figure>
+  <p>The size of the drift says more about the scene than the engine: scenes that collapse turn any small difference into a big one, while the <code>pile</code> settles in a pit and the dominoes fall in a line. For a networked game the rule is simple: every peer must create bodies in the same order, whichever engine it uses.</p>
+
+  <h2 id="unknown">Not measured yet</h2>
+  <div class="cards">
+    <div class="card warn">
+      <h3>Other machines</h3>
+      <ul>
+        <li>The golden files come from one Windows x64 PC. Run <code>pnpm determinism</code> on macOS, Linux, ARM or another CPU and read the <code>golden</code> column.</li>
+        <li>This is the only test of the promise made by <code>rapier/deterministic</code>.</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3>Browsers</h3>
+      <ul>
+        <li>All numbers come from Node 24. Browsers use the same WebAssembly engine family, but timings and results there have not been measured.</li>
+        <li>The viewer (<code>pnpm dev</code>) shows only a live step time.</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3>Open questions</h3>
+      <ul>
+        <li>Why Jolt has steps of 30–94 ms on <code>pyramid</code> and <code>pile</code>.</li>
+        <li>Save and restore for PhysX and Ammo (needed for rollback networking).</li>
+        <li>Engines with sleeping bodies turned on, as most games use them.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="rerun">Running it again</h2>
+  <p>Both commands write a JSON and a Markdown report to <code>results/</code>. These reports are not committed; the golden files are.</p>
+  <figure>
+<pre>pnpm bench                              # every engine on every scene, 3 runs each
+pnpm bench --engine rapier,physx --fixture pile --runs 5
+pnpm determinism                        # every check; exits with code 1 on a must-match failure
+pnpm determinism --update-golden        # record new golden files from this machine</pre>
+    <figcaption>Options are listed in the README: <code>--count</code>, <code>--seed</code>, <code>--steps</code>, <code>--warmup</code>, <code>--every</code>.</figcaption>
+  </figure>
+
+  <details>
+    <summary>Full benchmark table</summary>
+    <pre>Fixture          Engine                Load ms  Build ms  Median   p95     p99     max     Readback
+pyramid          rapier/compat           78.6     3.67    1.586   3.030   3.573   4.898   0.025
+pyramid          rapier/simd             68.5     3.42    0.612   0.869   1.061   1.778   0.019
+pyramid          rapier/deterministic    62.1     2.46    1.172   2.580   3.370   3.881   0.021
+pyramid          jolt/wasm             1899.1    11.58    1.555   5.694  63.909  94.001   0.079
+pyramid          physx/pgs              403.6     3.10    0.700   1.538   6.597  17.979   0.096
+pyramid          physx/tgs              191.2     3.02    0.625   1.120   1.252   3.263   0.082
+pyramid          physx/tgs-det          218.3     2.72    1.122   2.277   5.856  49.409   0.073
+pyramid          ammo/wasm               77.2     2.28    0.881   1.725   2.572  12.463   0.065
+inverted-pyramid rapier/compat           73.0     3.07    1.424   2.207   2.869   5.335   0.023
+inverted-pyramid rapier/simd             72.7     3.42    0.565   1.121   1.477   3.352   0.021
+inverted-pyramid rapier/deterministic    84.0     2.92    1.498   2.378   2.833   4.553   0.025
+inverted-pyramid jolt/wasm              763.8     3.23    1.445   2.597   3.913   7.426   0.085
+inverted-pyramid physx/pgs              225.8     5.39    0.714   1.808   4.004   6.280   0.097
+inverted-pyramid physx/tgs              292.1     2.25    0.772   1.497   2.744   6.109   0.090
+inverted-pyramid physx/tgs-det          228.8     3.46    1.129   1.697   2.393   4.237   0.097
+inverted-pyramid ammo/wasm               75.4     2.22    0.837   1.412   1.961   3.730   0.066
+pile             rapier/compat           79.4    13.27    7.002  10.197  11.858  13.377   0.106
+pile             rapier/simd             63.5     9.33    2.795   4.961   5.595   6.265   0.092
+pile             rapier/deterministic    69.7    15.19    5.745   7.852  10.193  11.405   0.094
+pile             jolt/wasm             1305.9    37.90    8.253  18.167  30.269  65.370   0.414
+pile             physx/pgs              209.8    55.43    3.949   5.784   6.724  10.544   0.273
+pile             physx/tgs              183.4    38.53    4.289   5.688   6.242   7.969   0.275
+pile             physx/tgs-det          171.9    41.01    5.001   6.392   7.211   7.717   0.258
+pile             ammo/wasm               55.7    17.73    8.587  11.563  20.038  31.384   0.262
+dominoes         rapier/compat           68.4     4.61    1.171   2.063   4.814  13.770   0.036
+dominoes         rapier/simd            114.3     7.86    0.528   0.882   1.421   5.813   0.036
+dominoes         rapier/deterministic    78.0     2.74    0.742   1.380   1.593   2.798   0.020
+dominoes         jolt/wasm              540.4     3.48    0.516   0.947   1.147   2.076   0.043
+dominoes         physx/pgs              182.0     2.74    0.241   0.447   0.523   0.992   0.049
+dominoes         physx/tgs              173.9     1.99    0.305   0.572   0.707   0.955   0.047
+dominoes         physx/tgs-det          181.0     2.39    0.517   0.735   0.862   1.291   0.046
+dominoes         ammo/wasm               43.1     1.97    0.396   0.586   0.849   1.507   0.025
+
+All times in ms. Medians over 3 runs; step times after 60 warm-up steps. All 3 runs agreed on the final state for every row.</pre>
+  </details>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li><code>pnpm bench</code> (all engines, all fixtures, 3 runs) → <code>results/bench-phase2.md</code></li>
+    <li><code>pnpm determinism</code> (all engines, all fixtures) → <code>results/determinism-win32-x64.md</code></li>
+    <li><code>results/golden/**</code>: reference fingerprints; compared between builds for the Rapier and PhysX findings</li>
+    <li><code>src/bench/benchmark.ts</code>, <code>src/determinism/determinism.ts</code>: what is timed and compared</li>
+    <li><code>src/fixtures/*.ts</code>: the test scenes</li>
+  </ul>
+  <footer>Measured 2026-12-05 on <code>main</code> of <code>physics-eval</code>; page written at <code>80c1e80</code>. See also <a href="../README.md">README.md</a>.</footer>
+</main>
+
+<script>
+  (function () {
+    var order = ['auto', 'light', 'dark'];
+    var button = document.getElementById('theme');
+    function apply(mode) {
+      if (mode === 'auto') { document.documentElement.removeAttribute('data-theme'); }
+      else { document.documentElement.setAttribute('data-theme', mode); }
+      button.textContent = mode;
+    }
+    var saved = 'auto';
+    try { saved = localStorage.getItem('theme') || 'auto'; } catch (e) {}
+    apply(saved);
+    button.addEventListener('click', function () {
+      var next = order[(order.indexOf(button.textContent) + 1) % order.length];
+      apply(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

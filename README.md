@@ -91,7 +91,7 @@ The command exits with code 1 when a check that must match diverges (see below).
 
 The state is the position, rotation and velocity of every body.
 A hash of its raw float bits is taken every `--every` steps.
-When two hashes differ, the report gives the first step that differs and the largest position error at that step.
+When two hashes differ, the report gives the first step that differs and the largest position difference at the last step.
 
 | Check | What it compares | Must match? |
 |---|---|---|
@@ -122,6 +122,9 @@ They are built from a seeded PRNG (mulberry32), and use only + − × ÷ and `sq
 A fixture can also script events at a given step: impulse, set velocity, kinematic target, add a body and remove a body.
 
 ## Results
+
+An explainer with charts: [docs/benchmark-and-determinism.html](docs/benchmark-and-determinism.html).
+
 
 Windows 11, Intel i9-12900H, Node 24.22.1, 2026-12-05.
 Median step time in ms over 3 runs, after 60 warm-up steps.

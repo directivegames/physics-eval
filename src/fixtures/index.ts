@@ -1,11 +1,11 @@
 import type { Fixture, FixtureParams, FixtureScene } from '../core/fixture.ts';
 import { dominoes } from './dominoes.ts';
 import { invertedPyramid } from './invertedPyramid.ts';
-import { pile } from './pile.ts';
+import { convexPile, pile, pile10k } from './pile.ts';
 import { pyramid } from './pyramid.ts';
 
 /** Every fixture. Add one by writing a `Fixture` and listing it here. */
-export const FIXTURES: readonly Fixture[] = [pyramid, invertedPyramid, pile, dominoes];
+export const FIXTURES: readonly Fixture[] = [pyramid, invertedPyramid, pile, convexPile, pile10k, dominoes];
 
 export function fixture(id: string): Fixture {
   const found = FIXTURES.find((f) => f.id === id);

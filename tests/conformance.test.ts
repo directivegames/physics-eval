@@ -40,7 +40,9 @@ const selected = new Set(resolveEngineKeys(process.env['ENGINE'] ?? 'all'));
 for (const entry of ENGINES.filter((e) => selected.has(e.key))) {
   QUnit.module(`conformance: ${entry.key}`, (hooks) => {
     let engine: PhysicsEngine;
-    hooks.before(async () => {
+    hooks.before(async (assert) => {
+      // Loading can pass QUnit's 3 s default: jolt/wasm-mt takes about 4 s on an Apple M1 Max.
+      assert.timeout(30_000);
       engine = await loadEngine(entry.key);
     });
 

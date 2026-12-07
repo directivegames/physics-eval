@@ -1,4 +1,5 @@
 {
+  "machine": "12th-gen-intel-core-i9-12900h-win32",
   "host": {
     "platform": "win32",
     "arch": "x64",
@@ -6,7 +7,7 @@
     "cores": 20,
     "runtime": "node v24.22.1"
   },
-  "date": "2026-12-07T00:34:25.784Z",
+  "date": "2026-12-07T01:52:10.219Z",
   "results": [
     {
       "engine": "rapier/compat",
@@ -7447,7 +7448,1859 @@
         }
       ],
       "runsAgree": true
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": true,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript (TypeScript), no WebAssembly. Single-threaded.",
+          "solverIterations -> settings.solver.velocityIterations; positionIterations stays at its default (2), as for Jolt.",
+          "substeps -> step() calls updateWorld `substeps` times with dt / substeps.",
+          "frictionCombine and restitutionCombine -> the combine mode of every body, so every pair uses the shared rule.",
+          "Box, cylinder and convex shapes keep crashcat's default convex radius (rounded edges), as for Jolt.",
+          "ccd -> MotionQuality.LINEAR_CAST.",
+          "Snapshots are the whole world as JSON (the world is a plain object); restore replaces it."
+        ]
+      },
+      "fixture": "pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "bodies": 211,
+      "steps": 900,
+      "warmup": 60,
+      "loadMs": 59.329800000000006,
+      "runs": [
+        {
+          "buildMs": 5.995100000000008,
+          "step": {
+            "count": 840,
+            "mean": 1.7591514285714276,
+            "median": 1.5951000000000022,
+            "p95": 2.884400000000028,
+            "p99": 7.5499999999999545,
+            "min": 0.8637999999998556,
+            "max": 17.162000000000035,
+            "total": 1477.6871999999992
+          },
+          "readback": {
+            "count": 840,
+            "mean": 0.004682023809524237,
+            "median": 0.0036000000000058208,
+            "p95": 0.006799999999998363,
+            "p99": 0.016100000000051296,
+            "min": 0.0027000000000043656,
+            "max": 0.23889999999994416,
+            "total": 3.932900000000359
+          },
+          "finalHash": "05520f9394d672"
+        },
+        {
+          "buildMs": 2.703800000000001,
+          "step": {
+            "count": 840,
+            "mean": 1.4656258333333259,
+            "median": 1.5268000000000939,
+            "p95": 2.2775000000001455,
+            "p99": 2.882000000000062,
+            "min": 0.7877000000003136,
+            "max": 11.057800000000043,
+            "total": 1231.1256999999937
+          },
+          "readback": {
+            "count": 840,
+            "mean": 0.003888095238105615,
+            "median": 0.0031999999996514816,
+            "p95": 0.005999999999858119,
+            "p99": 0.008100000000013097,
+            "min": 0.0024999999995998223,
+            "max": 0.23759999999992942,
+            "total": 3.2660000000087166
+          },
+          "finalHash": "08ffa63ab5cf5b"
+        },
+        {
+          "buildMs": 1.3490999999999076,
+          "step": {
+            "count": 840,
+            "mean": 1.4797722619047666,
+            "median": 1.4972999999999956,
+            "p95": 2.386800000000221,
+            "p99": 2.8981999999996333,
+            "min": 0.8977000000004409,
+            "max": 3.940599999999904,
+            "total": 1243.008700000004
+          },
+          "readback": {
+            "count": 840,
+            "mean": 0.003628095238082096,
+            "median": 0.003200000000106229,
+            "p95": 0.006199999999807915,
+            "p99": 0.007900000000518048,
+            "min": 0.002399999999852298,
+            "max": 0.027000000000043656,
+            "total": 3.047599999988961
+          },
+          "finalHash": "1018442ed58350"
+        }
+      ],
+      "runsAgree": false
+    },
+    {
+      "engine": "cannon/js",
+      "engineVersion": "0.20.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex"
+        ],
+        "snapshot": false,
+        "ccd": false,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript, no WebAssembly. Single-threaded.",
+          "Broad phase: SAPBroadphase (sweep and prune). The default NaiveBroadphase tests every pair and is far too slow for the piles.",
+          "solverIterations -> world.solver.iterations (Gauss-Seidel).",
+          "substeps -> step() calls world.step `substeps` times with dt / substeps.",
+          "Combine rules: one ContactMaterial per pair of materials, with the friction and restitution the shared rule gives. Without it cannon-es multiplies the two values.",
+          "Mass is density times the shape volume. cannon-es works out inertia from the bounding box of the body, not from the exact shape.",
+          "Capsules are a cylinder and two spheres in one body. Cylinders are 24-sided polyhedra (CANNON.Cylinder).",
+          "Convex hulls: three.js ConvexHull finds the faces that CANNON.ConvexPolyhedron needs.",
+          "Damping uses cannon-es's own formula, v *= (1 - damping)^dt; the scenes use none.",
+          "No continuous collision detection, no save and restore. Triangle meshes collide only with spheres and planes, so they are left out."
+        ]
+      },
+      "fixture": "pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "bodies": 211,
+      "steps": 900,
+      "warmup": 60,
+      "loadMs": 124.93,
+      "runs": [
+        {
+          "buildMs": 7.388800000000003,
+          "step": {
+            "count": 840,
+            "mean": 5.2035513095237995,
+            "median": 5.359300000000076,
+            "p95": 8.068700000000035,
+            "p99": 10.197299999999814,
+            "min": 1.7612000000003718,
+            "max": 16.565300000000207,
+            "total": 4370.983099999991
+          },
+          "readback": {
+            "count": 840,
+            "mean": 0.005912857142863275,
+            "median": 0.005000000000109139,
+            "p95": 0.008299999999962893,
+            "p99": 0.027299999999740976,
+            "min": 0.002100000000154978,
+            "max": 0.2836000000002059,
+            "total": 4.966800000005151
+          },
+          "finalHash": "01ab4f7fd757bc"
+        },
+        {
+          "buildMs": 2.0712000000003172,
+          "step": {
+            "count": 840,
+            "mean": 5.226688809523808,
+            "median": 5.248999999999796,
+            "p95": 7.891200000000026,
+            "p99": 9.971400000000358,
+            "min": 1.7316000000000713,
+            "max": 11.727499999999964,
+            "total": 4390.418599999999
+          },
+          "readback": {
+            "count": 840,
+            "mean": 0.0056689285714171655,
+            "median": 0.005400000000008731,
+            "p95": 0.008400000000619912,
+            "p99": 0.011099999999714782,
+            "min": 0.002899999999499414,
+            "max": 0.05469999999968422,
+            "total": 4.761899999990419
+          },
+          "finalHash": "01ab4f7fd757bc"
+        },
+        {
+          "buildMs": 1.7851000000009662,
+          "step": {
+            "count": 840,
+            "mean": 5.281839523809575,
+            "median": 4.853399999999965,
+            "p95": 8.53650000000016,
+            "p99": 10.567999999999302,
+            "min": 1.6129000000000815,
+            "max": 13.41740000000027,
+            "total": 4436.745200000043
+          },
+          "readback": {
+            "count": 840,
+            "mean": 0.005455357142857662,
+            "median": 0.005199999999604188,
+            "p95": 0.008099999999103602,
+            "p99": 0.010800000000017462,
+            "min": 0.002999999998792191,
+            "max": 0.04039999999986321,
+            "total": 4.582500000000437
+          },
+          "finalHash": "01ab4f7fd757bc"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": false,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 5,
+        "settingsNotes": [
+          "box3d.js/mt: pthreads build of Box3D, workerCount 5 (the caller and 4 threads). Needs SharedArrayBuffer (cross-origin isolation in a browser).",
+          "solverIterations -> the subStepCount of b3World_Step. Box3D solves with substeps (soft step), not iterations.",
+          "substeps -> step() calls b3World_Step `substeps` times with dt / substeps.",
+          "Friction combines as the geometric mean and restitution as the max: the JS bindings cannot change it. For equal frictions this equals average, min and max.",
+          "Cylinders are 24-sided convex hulls (b3CreateCylinder).",
+          "ccd -> isBullet (continuous collision against moving bodies too). Continuous against static bodies is on for every body.",
+          "Box3D can record and replay a world, but not save and restore its state, so snapshot is off."
+        ]
+      },
+      "fixture": "pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "bodies": 211,
+      "steps": 900,
+      "warmup": 60,
+      "loadMs": 589.1700000000001,
+      "runs": [
+        {
+          "buildMs": 10.052900000000022,
+          "step": {
+            "count": 840,
+            "mean": 0.44815892857142936,
+            "median": 0.4313999999999396,
+            "p95": 0.6224999999999454,
+            "p99": 1.0038999999999305,
+            "min": 0.29700000000002547,
+            "max": 1.244199999999978,
+            "total": 376.45350000000064
+          },
+          "readback": {
+            "count": 840,
+            "mean": 0.04284714285714293,
+            "median": 0.0362999999999829,
+            "p95": 0.06520000000000437,
+            "p99": 0.07760000000007494,
+            "min": 0.03309999999987667,
+            "max": 0.2681999999999789,
+            "total": 35.99160000000006
+          },
+          "finalHash": "064163d564d72d"
+        },
+        {
+          "buildMs": 2.659900000000107,
+          "step": {
+            "count": 840,
+            "mean": 0.4482102380952429,
+            "median": 0.4388000000001284,
+            "p95": 0.6270999999999276,
+            "p99": 0.7639000000001488,
+            "min": 0.29419999999981883,
+            "max": 0.8650000000000091,
+            "total": 376.49660000000404
+          },
+          "readback": {
+            "count": 840,
+            "mean": 0.044245238095233966,
+            "median": 0.03700000000003456,
+            "p95": 0.06739999999990687,
+            "p99": 0.08080000000018117,
+            "min": 0.03440000000000509,
+            "max": 0.2699000000000069,
+            "total": 37.16599999999653
+          },
+          "finalHash": "064163d564d72d"
+        },
+        {
+          "buildMs": 2.0498000000000047,
+          "step": {
+            "count": 840,
+            "mean": 0.4432063095238074,
+            "median": 0.44270000000005894,
+            "p95": 0.6142999999999574,
+            "p99": 0.7362000000000535,
+            "min": 0.29330000000004475,
+            "max": 0.9807000000000698,
+            "total": 372.2932999999982
+          },
+          "readback": {
+            "count": 840,
+            "mean": 0.04348511904761706,
+            "median": 0.03689999999983229,
+            "p95": 0.06799999999998363,
+            "p99": 0.07400000000006912,
+            "min": 0.03440000000000509,
+            "max": 0.24699999999984357,
+            "total": 36.52749999999833
+          },
+          "finalHash": "064163d564d72d"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": true,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript (TypeScript), no WebAssembly. Single-threaded.",
+          "solverIterations -> settings.solver.velocityIterations; positionIterations stays at its default (2), as for Jolt.",
+          "substeps -> step() calls updateWorld `substeps` times with dt / substeps.",
+          "frictionCombine and restitutionCombine -> the combine mode of every body, so every pair uses the shared rule.",
+          "Box, cylinder and convex shapes keep crashcat's default convex radius (rounded edges), as for Jolt.",
+          "ccd -> MotionQuality.LINEAR_CAST.",
+          "Snapshots are the whole world as JSON (the world is a plain object); restore replaces it."
+        ]
+      },
+      "fixture": "inverted-pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "bodies": 211,
+      "steps": 600,
+      "warmup": 60,
+      "loadMs": 60.745900000000006,
+      "runs": [
+        {
+          "buildMs": 7.848800000000011,
+          "step": {
+            "count": 540,
+            "mean": 1.772085925925924,
+            "median": 1.6441999999999553,
+            "p95": 2.7287000000000035,
+            "p99": 4.333199999999806,
+            "min": 1.186200000000099,
+            "max": 6.708300000000008,
+            "total": 956.926399999999
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.005803703703702678,
+            "median": 0.004900000000020555,
+            "p95": 0.008900000000039654,
+            "p99": 0.01290000000017244,
+            "min": 0.003500000000030923,
+            "max": 0.06779999999980646,
+            "total": 3.133999999999446
+          },
+          "finalHash": "0f38e2199dd478"
+        },
+        {
+          "buildMs": 2.9977000000001226,
+          "step": {
+            "count": 540,
+            "mean": 1.4889903703703646,
+            "median": 1.4434999999998581,
+            "p95": 2.0172999999999774,
+            "p99": 3.0207000000000335,
+            "min": 0.9735999999998057,
+            "max": 3.931999999999789,
+            "total": 804.0547999999969
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.004405000000000807,
+            "median": 0.0038999999999305146,
+            "p95": 0.0072999999999865395,
+            "p99": 0.010000000000218279,
+            "min": 0.0027000000000043656,
+            "max": 0.01239999999961583,
+            "total": 2.3787000000004355
+          },
+          "finalHash": "0f38e2199dd478"
+        },
+        {
+          "buildMs": 1.4304999999999382,
+          "step": {
+            "count": 540,
+            "mean": 1.414889814814809,
+            "median": 1.3836999999998625,
+            "p95": 1.875699999999597,
+            "p99": 2.215299999999843,
+            "min": 0.9904000000001361,
+            "max": 3.038300000000163,
+            "total": 764.0404999999969
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.0041237037037052246,
+            "median": 0.0036000000000058208,
+            "p95": 0.006899999999859574,
+            "p99": 0.009199999999964348,
+            "min": 0.0027000000000043656,
+            "max": 0.014300000000275759,
+            "total": 2.2268000000008215
+          },
+          "finalHash": "0f38e2199dd478"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "cannon/js",
+      "engineVersion": "0.20.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex"
+        ],
+        "snapshot": false,
+        "ccd": false,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript, no WebAssembly. Single-threaded.",
+          "Broad phase: SAPBroadphase (sweep and prune). The default NaiveBroadphase tests every pair and is far too slow for the piles.",
+          "solverIterations -> world.solver.iterations (Gauss-Seidel).",
+          "substeps -> step() calls world.step `substeps` times with dt / substeps.",
+          "Combine rules: one ContactMaterial per pair of materials, with the friction and restitution the shared rule gives. Without it cannon-es multiplies the two values.",
+          "Mass is density times the shape volume. cannon-es works out inertia from the bounding box of the body, not from the exact shape.",
+          "Capsules are a cylinder and two spheres in one body. Cylinders are 24-sided polyhedra (CANNON.Cylinder).",
+          "Convex hulls: three.js ConvexHull finds the faces that CANNON.ConvexPolyhedron needs.",
+          "Damping uses cannon-es's own formula, v *= (1 - damping)^dt; the scenes use none.",
+          "No continuous collision detection, no save and restore. Triangle meshes collide only with spheres and planes, so they are left out."
+        ]
+      },
+      "fixture": "inverted-pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "bodies": 211,
+      "steps": 600,
+      "warmup": 60,
+      "loadMs": 131.7673,
+      "runs": [
+        {
+          "buildMs": 6.9666,
+          "step": {
+            "count": 540,
+            "mean": 4.294290370370369,
+            "median": 4.681599999999889,
+            "p95": 6.133100000000013,
+            "p99": 7.101400000000012,
+            "min": 0.8797000000000708,
+            "max": 11.379300000000057,
+            "total": 2318.9167999999995
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.005487777777776896,
+            "median": 0.005200000000058935,
+            "p95": 0.0078000000003157766,
+            "p99": 0.009999999999763531,
+            "min": 0.002299999999991087,
+            "max": 0.06589999999994234,
+            "total": 2.963399999999524
+          },
+          "finalHash": "156ff633fd50a4"
+        },
+        {
+          "buildMs": 2.4097999999999047,
+          "step": {
+            "count": 540,
+            "mean": 4.164557592592607,
+            "median": 4.657099999999446,
+            "p95": 5.812400000000707,
+            "p99": 7.353500000000167,
+            "min": 0.9044999999996435,
+            "max": 8.312400000000707,
+            "total": 2248.861100000008
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.004729259259251092,
+            "median": 0.00430000000005748,
+            "p95": 0.0065999999997075065,
+            "p99": 0.012400000000070577,
+            "min": 0.0022000000003572495,
+            "max": 0.0672999999997046,
+            "total": 2.55379999999559
+          },
+          "finalHash": "156ff633fd50a4"
+        },
+        {
+          "buildMs": 1.5387999999993554,
+          "step": {
+            "count": 540,
+            "mean": 4.002688148148164,
+            "median": 4.484400000000278,
+            "p95": 5.516399999999521,
+            "p99": 6.674200000000383,
+            "min": 0.8321999999998297,
+            "max": 8.633599999999205,
+            "total": 2161.4516000000085
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.004579629629619443,
+            "median": 0.004200000000309956,
+            "p95": 0.006499999999505235,
+            "p99": 0.009099999999307329,
+            "min": 0.0020000000004074536,
+            "max": 0.037599999999656575,
+            "total": 2.4729999999944994
+          },
+          "finalHash": "156ff633fd50a4"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": false,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 5,
+        "settingsNotes": [
+          "box3d.js/mt: pthreads build of Box3D, workerCount 5 (the caller and 4 threads). Needs SharedArrayBuffer (cross-origin isolation in a browser).",
+          "solverIterations -> the subStepCount of b3World_Step. Box3D solves with substeps (soft step), not iterations.",
+          "substeps -> step() calls b3World_Step `substeps` times with dt / substeps.",
+          "Friction combines as the geometric mean and restitution as the max: the JS bindings cannot change it. For equal frictions this equals average, min and max.",
+          "Cylinders are 24-sided convex hulls (b3CreateCylinder).",
+          "ccd -> isBullet (continuous collision against moving bodies too). Continuous against static bodies is on for every body.",
+          "Box3D can record and replay a world, but not save and restore its state, so snapshot is off."
+        ]
+      },
+      "fixture": "inverted-pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "bodies": 211,
+      "steps": 600,
+      "warmup": 60,
+      "loadMs": 572.4264999999999,
+      "runs": [
+        {
+          "buildMs": 8.655499999999961,
+          "step": {
+            "count": 540,
+            "mean": 0.4272101851851832,
+            "median": 0.4014000000000806,
+            "p95": 0.58400000000006,
+            "p99": 0.776299999999992,
+            "min": 0.32380000000000564,
+            "max": 1.5488000000000284,
+            "total": 230.69349999999895
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.04352777777777777,
+            "median": 0.03700000000003456,
+            "p95": 0.06180000000006203,
+            "p99": 0.07479999999998199,
+            "min": 0.03339999999991505,
+            "max": 0.5135999999999967,
+            "total": 23.504999999999995
+          },
+          "finalHash": "0110214f1cad58"
+        },
+        {
+          "buildMs": 2.515899999999988,
+          "step": {
+            "count": 540,
+            "mean": 0.4518216666666692,
+            "median": 0.45289999999999964,
+            "p95": 0.5913999999997941,
+            "p99": 0.6833000000001448,
+            "min": 0.3226999999999407,
+            "max": 0.9882000000000062,
+            "total": 243.98370000000136
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.04143888888888901,
+            "median": 0.03490000000010696,
+            "p95": 0.06379999999990105,
+            "p99": 0.08580000000006294,
+            "min": 0.03260000000000218,
+            "max": 0.2496000000001004,
+            "total": 22.377000000000066
+          },
+          "finalHash": "0110214f1cad58"
+        },
+        {
+          "buildMs": 1.9493999999999687,
+          "step": {
+            "count": 540,
+            "mean": 0.42551333333332997,
+            "median": 0.41279999999983374,
+            "p95": 0.5789999999999509,
+            "p99": 0.6504999999999654,
+            "min": 0.3246999999998934,
+            "max": 0.8299999999999272,
+            "total": 229.77719999999817
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.038551666666667525,
+            "median": 0.03449999999997999,
+            "p95": 0.06100000000014916,
+            "p99": 0.06660000000010768,
+            "min": 0.03260000000000218,
+            "max": 0.31179999999994834,
+            "total": 20.817900000000463
+          },
+          "finalHash": "0110214f1cad58"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": true,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript (TypeScript), no WebAssembly. Single-threaded.",
+          "solverIterations -> settings.solver.velocityIterations; positionIterations stays at its default (2), as for Jolt.",
+          "substeps -> step() calls updateWorld `substeps` times with dt / substeps.",
+          "frictionCombine and restitutionCombine -> the combine mode of every body, so every pair uses the shared rule.",
+          "Box, cylinder and convex shapes keep crashcat's default convex radius (rounded edges), as for Jolt.",
+          "ccd -> MotionQuality.LINEAR_CAST.",
+          "Snapshots are the whole world as JSON (the world is a plain object); restore replaces it."
+        ]
+      },
+      "fixture": "pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "bodies": 1005,
+      "steps": 600,
+      "warmup": 60,
+      "loadMs": 58.706199999999995,
+      "runs": [
+        {
+          "buildMs": 35.55679999999998,
+          "step": {
+            "count": 540,
+            "mean": 13.024597962962972,
+            "median": 12.71599999999944,
+            "p95": 16.026299999999992,
+            "p99": 17.86349999999993,
+            "min": 10.31389999999999,
+            "max": 18.628600000000006,
+            "total": 7033.282900000005
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.030044259259248866,
+            "median": 0.028500000000349246,
+            "p95": 0.039399999999659485,
+            "p99": 0.0511000000005879,
+            "min": 0.023000000000138243,
+            "max": 0.14699999999993452,
+            "total": 16.223899999994387
+          },
+          "finalHash": "03a8668f313d3a"
+        },
+        {
+          "buildMs": 24.732700000000477,
+          "step": {
+            "count": 540,
+            "mean": 12.443425740740782,
+            "median": 12.1903999999995,
+            "p95": 14.732100000001083,
+            "p99": 16.163499999999658,
+            "min": 9.590699999999742,
+            "max": 20.403800000000047,
+            "total": 6719.449900000022
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.03546444444441813,
+            "median": 0.03349999999954889,
+            "p95": 0.044799999999668216,
+            "p99": 0.0805000000000291,
+            "min": 0.02479999999923166,
+            "max": 0.25610000000051514,
+            "total": 19.150799999985793
+          },
+          "finalHash": "03a8668f313d3a"
+        },
+        {
+          "buildMs": 15.742699999998877,
+          "step": {
+            "count": 540,
+            "mean": 12.627259259259262,
+            "median": 12.3104000000003,
+            "p95": 15.122199999999793,
+            "p99": 17.583300000000236,
+            "min": 9.95390000000043,
+            "max": 20.008700000000317,
+            "total": 6818.720000000001
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.03525518518512467,
+            "median": 0.034299999999348074,
+            "p95": 0.04160000000047148,
+            "p99": 0.052999999999883585,
+            "min": 0.027300000001559965,
+            "max": 0.20499999999810825,
+            "total": 19.03779999996732
+          },
+          "finalHash": "03a8668f313d3a"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "cannon/js",
+      "engineVersion": "0.20.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex"
+        ],
+        "snapshot": false,
+        "ccd": false,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript, no WebAssembly. Single-threaded.",
+          "Broad phase: SAPBroadphase (sweep and prune). The default NaiveBroadphase tests every pair and is far too slow for the piles.",
+          "solverIterations -> world.solver.iterations (Gauss-Seidel).",
+          "substeps -> step() calls world.step `substeps` times with dt / substeps.",
+          "Combine rules: one ContactMaterial per pair of materials, with the friction and restitution the shared rule gives. Without it cannon-es multiplies the two values.",
+          "Mass is density times the shape volume. cannon-es works out inertia from the bounding box of the body, not from the exact shape.",
+          "Capsules are a cylinder and two spheres in one body. Cylinders are 24-sided polyhedra (CANNON.Cylinder).",
+          "Convex hulls: three.js ConvexHull finds the faces that CANNON.ConvexPolyhedron needs.",
+          "Damping uses cannon-es's own formula, v *= (1 - damping)^dt; the scenes use none.",
+          "No continuous collision detection, no save and restore. Triangle meshes collide only with spheres and planes, so they are left out."
+        ]
+      },
+      "fixture": "pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "bodies": 1005,
+      "steps": 600,
+      "warmup": 60,
+      "loadMs": 129.8524,
+      "runs": [
+        {
+          "buildMs": 61.77970000000002,
+          "step": {
+            "count": 540,
+            "mean": 139.03151759259268,
+            "median": 138.5350999999937,
+            "p95": 183.91389999999956,
+            "p99": 283.1310000000012,
+            "min": 70.7493999999997,
+            "max": 308.2005999999965,
+            "total": 75077.01950000004
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.042120555555474885,
+            "median": 0.04029999999329448,
+            "p95": 0.057200000002922025,
+            "p99": 0.07090000000607688,
+            "min": 0.03020000000105938,
+            "max": 0.13360000000011496,
+            "total": 22.745099999956437
+          },
+          "finalHash": "1ee04cf823bf32"
+        },
+        {
+          "buildMs": 24.872100000007777,
+          "step": {
+            "count": 540,
+            "mean": 142.03141777777776,
+            "median": 138.88839999999618,
+            "p95": 193.1025999999838,
+            "p99": 277.71650000000955,
+            "min": 67.9210999999923,
+            "max": 301.4934999999823,
+            "total": 76696.9656
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.04491055555524697,
+            "median": 0.04150000000663567,
+            "p95": 0.0707000000111293,
+            "p99": 0.10919999999168795,
+            "min": 0.02779999999620486,
+            "max": 0.18769999999494758,
+            "total": 24.251699999833363
+          },
+          "finalHash": "1ee04cf823bf32"
+        },
+        {
+          "buildMs": 25.366399999998976,
+          "step": {
+            "count": 540,
+            "mean": 140.00678055555613,
+            "median": 137.72930000000633,
+            "p95": 188.01919999998063,
+            "p99": 270.17379999998957,
+            "min": 80.34219999998459,
+            "max": 407.91070000000764,
+            "total": 75603.66150000031
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.04651999999963057,
+            "median": 0.043199999985517934,
+            "p95": 0.07140000001527369,
+            "p99": 0.11419999998179264,
+            "min": 0.027800000010756776,
+            "max": 0.35349999999743886,
+            "total": 25.12079999980051
+          },
+          "finalHash": "1ee04cf823bf32"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": false,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 5,
+        "settingsNotes": [
+          "box3d.js/mt: pthreads build of Box3D, workerCount 5 (the caller and 4 threads). Needs SharedArrayBuffer (cross-origin isolation in a browser).",
+          "solverIterations -> the subStepCount of b3World_Step. Box3D solves with substeps (soft step), not iterations.",
+          "substeps -> step() calls b3World_Step `substeps` times with dt / substeps.",
+          "Friction combines as the geometric mean and restitution as the max: the JS bindings cannot change it. For equal frictions this equals average, min and max.",
+          "Cylinders are 24-sided convex hulls (b3CreateCylinder).",
+          "ccd -> isBullet (continuous collision against moving bodies too). Continuous against static bodies is on for every body.",
+          "Box3D can record and replay a world, but not save and restore its state, so snapshot is off."
+        ]
+      },
+      "fixture": "pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "bodies": 1005,
+      "steps": 600,
+      "warmup": 60,
+      "loadMs": 529.2349,
+      "runs": [
+        {
+          "buildMs": 30.176900000000046,
+          "step": {
+            "count": 540,
+            "mean": 1.003056851851851,
+            "median": 0.9126999999999725,
+            "p95": 1.4769000000000005,
+            "p99": 1.77150000000006,
+            "min": 0.7498000000000502,
+            "max": 1.8776000000000295,
+            "total": 541.6506999999996
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.17132981481481505,
+            "median": 0.16219999999998436,
+            "p95": 0.27500000000009095,
+            "p99": 0.3161000000000058,
+            "min": 0.15560000000004948,
+            "max": 0.39589999999998327,
+            "total": 92.51810000000012
+          },
+          "finalHash": "1407a52969534a"
+        },
+        {
+          "buildMs": 16.817200000000184,
+          "step": {
+            "count": 540,
+            "mean": 1.0284727777777738,
+            "median": 0.9685000000001764,
+            "p95": 1.4616000000000895,
+            "p99": 1.5926999999999225,
+            "min": 0.7627999999999702,
+            "max": 1.8903999999999996,
+            "total": 555.3752999999979
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.18624407407407564,
+            "median": 0.16380000000003747,
+            "p95": 0.3025000000000091,
+            "p99": 0.3183999999998832,
+            "min": 0.15610000000015134,
+            "max": 0.3868999999999687,
+            "total": 100.57180000000085
+          },
+          "finalHash": "1407a52969534a"
+        },
+        {
+          "buildMs": 17.400500000000193,
+          "step": {
+            "count": 540,
+            "mean": 1.0536407407407355,
+            "median": 0.9560999999998785,
+            "p95": 1.557299999999941,
+            "p99": 1.737999999999829,
+            "min": 0.7607000000002699,
+            "max": 1.8130000000001019,
+            "total": 568.9659999999972
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.18183962962963068,
+            "median": 0.1631999999999607,
+            "p95": 0.29160000000001673,
+            "p99": 0.3205000000002656,
+            "min": 0.15599999999994907,
+            "max": 0.37030000000004293,
+            "total": 98.19340000000057
+          },
+          "finalHash": "1407a52969534a"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": true,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript (TypeScript), no WebAssembly. Single-threaded.",
+          "solverIterations -> settings.solver.velocityIterations; positionIterations stays at its default (2), as for Jolt.",
+          "substeps -> step() calls updateWorld `substeps` times with dt / substeps.",
+          "frictionCombine and restitutionCombine -> the combine mode of every body, so every pair uses the shared rule.",
+          "Box, cylinder and convex shapes keep crashcat's default convex radius (rounded edges), as for Jolt.",
+          "ccd -> MotionQuality.LINEAR_CAST.",
+          "Snapshots are the whole world as JSON (the world is a plain object); restore replaces it."
+        ]
+      },
+      "fixture": "convex-pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "bodies": 1005,
+      "steps": 600,
+      "warmup": 60,
+      "loadMs": 66.3983,
+      "runs": [
+        {
+          "buildMs": 181.99530000000001,
+          "step": {
+            "count": 540,
+            "mean": 12.426773148148188,
+            "median": 11.470400000000154,
+            "p95": 19.119900000000143,
+            "p99": 21.582000000000107,
+            "min": 8.9367000000002,
+            "max": 27.86869999999999,
+            "total": 6710.457500000021
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.045117962962950744,
+            "median": 0.04220000000077562,
+            "p95": 0.06280000000060681,
+            "p99": 0.0864000000001397,
+            "min": 0.0342000000000553,
+            "max": 0.17360000000007858,
+            "total": 24.3636999999934
+          },
+          "finalHash": "149ae934923124"
+        },
+        {
+          "buildMs": 100.93289999999979,
+          "step": {
+            "count": 540,
+            "mean": 13.171618518518537,
+            "median": 12.441399999999703,
+            "p95": 18.54280000000108,
+            "p99": 19.652399999999034,
+            "min": 9.143599999999424,
+            "max": 26.10529999999926,
+            "total": 7112.67400000001
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.06073203703699956,
+            "median": 0.058699999999589636,
+            "p95": 0.09299999999893771,
+            "p99": 0.129399999999805,
+            "min": 0.03780000000006112,
+            "max": 0.299300000000585,
+            "total": 32.79529999997976
+          },
+          "finalHash": "149ae934923124"
+        },
+        {
+          "buildMs": 97.07539999999972,
+          "step": {
+            "count": 540,
+            "mean": 12.945684999999985,
+            "median": 12.212100000000646,
+            "p95": 19.012700000001132,
+            "p99": 20.6775000000016,
+            "min": 8.647600000000239,
+            "max": 21.986300000000483,
+            "total": 6990.669899999992
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.06053518518516554,
+            "median": 0.05969999999797437,
+            "p95": 0.07940000000235159,
+            "p99": 0.10819999999876018,
+            "min": 0.0385999999998603,
+            "max": 0.2213000000010652,
+            "total": 32.68899999998939
+          },
+          "finalHash": "149ae934923124"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "cannon/js",
+      "engineVersion": "0.20.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex"
+        ],
+        "snapshot": false,
+        "ccd": false,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript, no WebAssembly. Single-threaded.",
+          "Broad phase: SAPBroadphase (sweep and prune). The default NaiveBroadphase tests every pair and is far too slow for the piles.",
+          "solverIterations -> world.solver.iterations (Gauss-Seidel).",
+          "substeps -> step() calls world.step `substeps` times with dt / substeps.",
+          "Combine rules: one ContactMaterial per pair of materials, with the friction and restitution the shared rule gives. Without it cannon-es multiplies the two values.",
+          "Mass is density times the shape volume. cannon-es works out inertia from the bounding box of the body, not from the exact shape.",
+          "Capsules are a cylinder and two spheres in one body. Cylinders are 24-sided polyhedra (CANNON.Cylinder).",
+          "Convex hulls: three.js ConvexHull finds the faces that CANNON.ConvexPolyhedron needs.",
+          "Damping uses cannon-es's own formula, v *= (1 - damping)^dt; the scenes use none.",
+          "No continuous collision detection, no save and restore. Triangle meshes collide only with spheres and planes, so they are left out."
+        ]
+      },
+      "fixture": "convex-pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "bodies": 1005,
+      "steps": 600,
+      "warmup": 60,
+      "loadMs": 137.0127,
+      "runs": [],
+      "runsAgree": false,
+      "tooSlow": {
+        "budgetSeconds": 180,
+        "step": 104,
+        "msPerStep": 1731.338210576923
+      }
+    },
+    {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": false,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 5,
+        "settingsNotes": [
+          "box3d.js/mt: pthreads build of Box3D, workerCount 5 (the caller and 4 threads). Needs SharedArrayBuffer (cross-origin isolation in a browser).",
+          "solverIterations -> the subStepCount of b3World_Step. Box3D solves with substeps (soft step), not iterations.",
+          "substeps -> step() calls b3World_Step `substeps` times with dt / substeps.",
+          "Friction combines as the geometric mean and restitution as the max: the JS bindings cannot change it. For equal frictions this equals average, min and max.",
+          "Cylinders are 24-sided convex hulls (b3CreateCylinder).",
+          "ccd -> isBullet (continuous collision against moving bodies too). Continuous against static bodies is on for every body.",
+          "Box3D can record and replay a world, but not save and restore its state, so snapshot is off."
+        ]
+      },
+      "fixture": "convex-pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "bodies": 1005,
+      "steps": 600,
+      "warmup": 60,
+      "loadMs": 610.5156000000001,
+      "runs": [
+        {
+          "buildMs": 67.53840000000002,
+          "step": {
+            "count": 540,
+            "mean": 1.2295381481481484,
+            "median": 0.8933999999999287,
+            "p95": 3.6965000000000146,
+            "p99": 5.419599999999946,
+            "min": 0.6865999999999985,
+            "max": 6.6983000000000175,
+            "total": 663.9506000000001
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.1805257407407436,
+            "median": 0.1596999999999298,
+            "p95": 0.2863999999999578,
+            "p99": 0.3383000000001175,
+            "min": 0.14760000000001128,
+            "max": 0.4901999999999589,
+            "total": 97.48390000000154
+          },
+          "finalHash": "08ce36c8d8684d"
+        },
+        {
+          "buildMs": 30.454099999999926,
+          "step": {
+            "count": 540,
+            "mean": 1.2191492592592656,
+            "median": 0.917699999999968,
+            "p95": 3.6042999999999665,
+            "p99": 5.1749999999999545,
+            "min": 0.705199999999877,
+            "max": 6.696100000000115,
+            "total": 658.3406000000034
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.18538796296295795,
+            "median": 0.15830000000005384,
+            "p95": 0.28920000000016444,
+            "p99": 0.3108999999999469,
+            "min": 0.14899999999988722,
+            "max": 0.43209999999999127,
+            "total": 100.1094999999973
+          },
+          "finalHash": "08ce36c8d8684d"
+        },
+        {
+          "buildMs": 28.63149999999996,
+          "step": {
+            "count": 540,
+            "mean": 1.1370555555555568,
+            "median": 0.8321999999998297,
+            "p95": 3.480199999999968,
+            "p99": 4.826200000000426,
+            "min": 0.6936000000000604,
+            "max": 6.143399999999929,
+            "total": 614.0100000000007
+          },
+          "readback": {
+            "count": 540,
+            "mean": 0.1673390740740758,
+            "median": 0.15390000000024884,
+            "p95": 0.2442999999998392,
+            "p99": 0.2775000000001455,
+            "min": 0.1485000000002401,
+            "max": 0.4272000000000844,
+            "total": 90.36310000000094
+          },
+          "finalHash": "08ce36c8d8684d"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": true,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript (TypeScript), no WebAssembly. Single-threaded.",
+          "solverIterations -> settings.solver.velocityIterations; positionIterations stays at its default (2), as for Jolt.",
+          "substeps -> step() calls updateWorld `substeps` times with dt / substeps.",
+          "frictionCombine and restitutionCombine -> the combine mode of every body, so every pair uses the shared rule.",
+          "Box, cylinder and convex shapes keep crashcat's default convex radius (rounded edges), as for Jolt.",
+          "ccd -> MotionQuality.LINEAR_CAST.",
+          "Snapshots are the whole world as JSON (the world is a plain object); restore replaces it."
+        ]
+      },
+      "fixture": "pile-10k",
+      "params": {
+        "count": 10000,
+        "seed": 1
+      },
+      "bodies": 10005,
+      "steps": 300,
+      "warmup": 60,
+      "loadMs": 59.32220000000001,
+      "runs": [
+        {
+          "buildMs": 161.63520000000003,
+          "step": {
+            "count": 240,
+            "mean": 244.06520999999978,
+            "median": 236.717899999996,
+            "p95": 298.4928,
+            "p99": 419.0679000000009,
+            "min": 194.1853000000001,
+            "max": 521.8838000000014,
+            "total": 58575.65039999995
+          },
+          "readback": {
+            "count": 240,
+            "mean": 0.5827112500000908,
+            "median": 0.5385999999998603,
+            "p95": 0.8830999999991036,
+            "p99": 1.13799999999992,
+            "min": 0.36440000000220607,
+            "max": 1.1693999999988591,
+            "total": 139.8507000000218
+          },
+          "finalHash": "15774761b92e4b"
+        },
+        {
+          "buildMs": 212.94659999999567,
+          "step": {
+            "count": 240,
+            "mean": 260.77927333333304,
+            "median": 255.87309999999707,
+            "p95": 328.4290999999939,
+            "p99": 455.83159999999043,
+            "min": 154.52040000000852,
+            "max": 479.8000999999931,
+            "total": 62587.025599999935
+          },
+          "readback": {
+            "count": 240,
+            "mean": 0.5309008333329378,
+            "median": 0.4750999999960186,
+            "p95": 0.7978000000002794,
+            "p99": 0.887300000002142,
+            "min": 0.3548000000009779,
+            "max": 0.9695999999967171,
+            "total": 127.41619999990507
+          },
+          "finalHash": "15774761b92e4b"
+        },
+        {
+          "buildMs": 93.08769999997457,
+          "step": {
+            "count": 240,
+            "mean": 400.6918429166664,
+            "median": 321.8545999999915,
+            "p95": 1166.2461999999941,
+            "p99": 1638.426700000011,
+            "min": 147.52900000000955,
+            "max": 1911.9326999999757,
+            "total": 96166.04229999994
+          },
+          "readback": {
+            "count": 240,
+            "mean": 0.7211345833345452,
+            "median": 0.578799999988405,
+            "p95": 1.253100000001723,
+            "p99": 3.4261999999871477,
+            "min": 0.30119999998714775,
+            "max": 7.648199999995995,
+            "total": 173.07230000029085
+          },
+          "finalHash": "15774761b92e4b"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": false,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 5,
+        "settingsNotes": [
+          "box3d.js/mt: pthreads build of Box3D, workerCount 5 (the caller and 4 threads). Needs SharedArrayBuffer (cross-origin isolation in a browser).",
+          "solverIterations -> the subStepCount of b3World_Step. Box3D solves with substeps (soft step), not iterations.",
+          "substeps -> step() calls b3World_Step `substeps` times with dt / substeps.",
+          "Friction combines as the geometric mean and restitution as the max: the JS bindings cannot change it. For equal frictions this equals average, min and max.",
+          "Cylinders are 24-sided convex hulls (b3CreateCylinder).",
+          "ccd -> isBullet (continuous collision against moving bodies too). Continuous against static bodies is on for every body.",
+          "Box3D can record and replay a world, but not save and restore its state, so snapshot is off."
+        ]
+      },
+      "fixture": "pile-10k",
+      "params": {
+        "count": 10000,
+        "seed": 1
+      },
+      "bodies": 10005,
+      "steps": 300,
+      "warmup": 60,
+      "loadMs": 534.8348,
+      "runs": [
+        {
+          "buildMs": 185.79780000000005,
+          "step": {
+            "count": 240,
+            "mean": 14.044545416666674,
+            "median": 13.16720000000032,
+            "p95": 19.309299999999894,
+            "p99": 21.783500000000004,
+            "min": 10.31840000000011,
+            "max": 21.859899999999925,
+            "total": 3370.690900000002
+          },
+          "readback": {
+            "count": 240,
+            "mean": 1.859074583333316,
+            "median": 1.6100999999998749,
+            "p95": 3.136200000000372,
+            "p99": 3.362699999999677,
+            "min": 1.5743999999999687,
+            "max": 3.4465000000000146,
+            "total": 446.1778999999958
+          },
+          "finalHash": "08cac9dbc556cb"
+        },
+        {
+          "buildMs": 138.80109999999968,
+          "step": {
+            "count": 240,
+            "mean": 14.288867499999997,
+            "median": 13.251099999999497,
+            "p95": 19.584200000000237,
+            "p99": 20.855500000000575,
+            "min": 9.783699999999953,
+            "max": 21.560099999999693,
+            "total": 3429.328199999999
+          },
+          "readback": {
+            "count": 240,
+            "mean": 1.8304320833333312,
+            "median": 1.6161000000001877,
+            "p95": 3.1123999999999796,
+            "p99": 3.416900000000169,
+            "min": 1.5609000000004016,
+            "max": 4.082999999999629,
+            "total": 439.3036999999995
+          },
+          "finalHash": "08cac9dbc556cb"
+        },
+        {
+          "buildMs": 152.40430000000015,
+          "step": {
+            "count": 240,
+            "mean": 14.098280416666602,
+            "median": 13.309699999999793,
+            "p95": 18.836499999999432,
+            "p99": 20.922899999999572,
+            "min": 9.762299999998504,
+            "max": 23.67239999999947,
+            "total": 3383.5872999999847
+          },
+          "readback": {
+            "count": 240,
+            "mean": 1.8816870833333648,
+            "median": 1.6046000000005733,
+            "p95": 3.0943000000006577,
+            "p99": 3.209499999999025,
+            "min": 1.5054000000000087,
+            "max": 3.4148000000004686,
+            "total": 451.60490000000755
+          },
+          "finalHash": "08cac9dbc556cb"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": true,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript (TypeScript), no WebAssembly. Single-threaded.",
+          "solverIterations -> settings.solver.velocityIterations; positionIterations stays at its default (2), as for Jolt.",
+          "substeps -> step() calls updateWorld `substeps` times with dt / substeps.",
+          "frictionCombine and restitutionCombine -> the combine mode of every body, so every pair uses the shared rule.",
+          "Box, cylinder and convex shapes keep crashcat's default convex radius (rounded edges), as for Jolt.",
+          "ccd -> MotionQuality.LINEAR_CAST.",
+          "Snapshots are the whole world as JSON (the world is a plain object); restore replaces it."
+        ]
+      },
+      "fixture": "dominoes",
+      "params": {
+        "count": 200,
+        "seed": 1
+      },
+      "bodies": 201,
+      "steps": 2300,
+      "warmup": 60,
+      "loadMs": 56.772099999999995,
+      "runs": [
+        {
+          "buildMs": 8.018900000000002,
+          "step": {
+            "count": 2240,
+            "mean": 0.7233929910714268,
+            "median": 0.6744999999998527,
+            "p95": 1.199899999999957,
+            "p99": 1.8471000000000117,
+            "min": 0.40999999999996817,
+            "max": 3.3496000000000095,
+            "total": 1620.4002999999962
+          },
+          "readback": {
+            "count": 2240,
+            "mean": 0.0037284375000024334,
+            "median": 0.00329999999996744,
+            "p95": 0.006499999999959982,
+            "p99": 0.00940000000002783,
+            "min": 0.0026000000000294676,
+            "max": 0.04889999999988959,
+            "total": 8.35170000000545
+          },
+          "finalHash": "01bb74b3d876ae"
+        },
+        {
+          "buildMs": 4.928000000000111,
+          "step": {
+            "count": 2240,
+            "mean": 0.7327824999999937,
+            "median": 0.6244999999998981,
+            "p95": 1.4281999999998334,
+            "p99": 1.9018999999998414,
+            "min": 0.36580000000003565,
+            "max": 4.602300000000014,
+            "total": 1641.4327999999857
+          },
+          "readback": {
+            "count": 2240,
+            "mean": 0.0038334821428612996,
+            "median": 0.003000000000156433,
+            "p95": 0.006799999999657302,
+            "p99": 0.008299999999962893,
+            "min": 0.0022999999996500264,
+            "max": 0.3257000000003245,
+            "total": 8.587000000009311
+          },
+          "finalHash": "01bb74b3d876ae"
+        },
+        {
+          "buildMs": 2.659900000000107,
+          "step": {
+            "count": 2240,
+            "mean": 1.8016817410714183,
+            "median": 1.0115999999998166,
+            "p95": 5.59900000000016,
+            "p99": 9.542499999999563,
+            "min": 0.39940000000024156,
+            "max": 16.948899999999412,
+            "total": 4035.767099999977
+          },
+          "readback": {
+            "count": 2240,
+            "mean": 0.010486651785710828,
+            "median": 0.006400000000212458,
+            "p95": 0.011000000000422006,
+            "p99": 0.07339999999931024,
+            "min": 0.002300000000104774,
+            "max": 3.2516999999998006,
+            "total": 23.490099999992253
+          },
+          "finalHash": "01bb74b3d876ae"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "cannon/js",
+      "engineVersion": "0.20.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex"
+        ],
+        "snapshot": false,
+        "ccd": false,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 1,
+        "settingsNotes": [
+          "Plain JavaScript, no WebAssembly. Single-threaded.",
+          "Broad phase: SAPBroadphase (sweep and prune). The default NaiveBroadphase tests every pair and is far too slow for the piles.",
+          "solverIterations -> world.solver.iterations (Gauss-Seidel).",
+          "substeps -> step() calls world.step `substeps` times with dt / substeps.",
+          "Combine rules: one ContactMaterial per pair of materials, with the friction and restitution the shared rule gives. Without it cannon-es multiplies the two values.",
+          "Mass is density times the shape volume. cannon-es works out inertia from the bounding box of the body, not from the exact shape.",
+          "Capsules are a cylinder and two spheres in one body. Cylinders are 24-sided polyhedra (CANNON.Cylinder).",
+          "Convex hulls: three.js ConvexHull finds the faces that CANNON.ConvexPolyhedron needs.",
+          "Damping uses cannon-es's own formula, v *= (1 - damping)^dt; the scenes use none.",
+          "No continuous collision detection, no save and restore. Triangle meshes collide only with spheres and planes, so they are left out."
+        ]
+      },
+      "fixture": "dominoes",
+      "params": {
+        "count": 200,
+        "seed": 1
+      },
+      "bodies": 201,
+      "steps": 2300,
+      "warmup": 60,
+      "loadMs": 214.5388,
+      "runs": [
+        {
+          "buildMs": 12.767499999999984,
+          "step": {
+            "count": 2240,
+            "mean": 4.005887142857137,
+            "median": 3.3734000000004016,
+            "p95": 6.699700000000121,
+            "p99": 21.32850000000053,
+            "min": 1.6673000000000684,
+            "max": 73.05719999999974,
+            "total": 8973.187199999988
+          },
+          "readback": {
+            "count": 2240,
+            "mean": 0.006667946428569493,
+            "median": 0.005699999999706051,
+            "p95": 0.010199999999940701,
+            "p99": 0.01389999999992142,
+            "min": 0.0023999999993975507,
+            "max": 0.43400000000019645,
+            "total": 14.936199999995665
+          },
+          "finalHash": "09dceb017603e0"
+        },
+        {
+          "buildMs": 2.804599999999482,
+          "step": {
+            "count": 2240,
+            "mean": 3.0056281696428813,
+            "median": 2.8531999999995605,
+            "p95": 4.560300000001007,
+            "p99": 5.385600000001432,
+            "min": 1.506199999999808,
+            "max": 6.565300000000207,
+            "total": 6732.607100000054
+          },
+          "readback": {
+            "count": 2240,
+            "mean": 0.004350982142835034,
+            "median": 0.004000000000814907,
+            "p95": 0.007700000000113505,
+            "p99": 0.009299999999711872,
+            "min": 0.0022000000026309863,
+            "max": 0.03570000000036089,
+            "total": 9.746199999950477
+          },
+          "finalHash": "09dceb017603e0"
+        },
+        {
+          "buildMs": 1.4104000000006636,
+          "step": {
+            "count": 2240,
+            "mean": 3.4299778571428337,
+            "median": 3.3034000000006927,
+            "p95": 4.999400000000605,
+            "p99": 6.204699999998411,
+            "min": 1.578799999999319,
+            "max": 11.998500000001513,
+            "total": 7683.150399999948
+          },
+          "readback": {
+            "count": 2240,
+            "mean": 0.005445178571424744,
+            "median": 0.004499999999097781,
+            "p95": 0.008699999998498242,
+            "p99": 0.014899999998306157,
+            "min": 0.0024999999986903276,
+            "max": 0.11109999999825959,
+            "total": 12.197199999991426
+          },
+          "finalHash": "09dceb017603e0"
+        }
+      ],
+      "runsAgree": true
+    },
+    {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "capabilities": {
+        "shapes": [
+          "box",
+          "sphere",
+          "capsule",
+          "cylinder",
+          "convex",
+          "trimesh"
+        ],
+        "snapshot": false,
+        "ccd": true,
+        "kinematic": true,
+        "crossPlatformDeterministic": false,
+        "threads": 5,
+        "settingsNotes": [
+          "box3d.js/mt: pthreads build of Box3D, workerCount 5 (the caller and 4 threads). Needs SharedArrayBuffer (cross-origin isolation in a browser).",
+          "solverIterations -> the subStepCount of b3World_Step. Box3D solves with substeps (soft step), not iterations.",
+          "substeps -> step() calls b3World_Step `substeps` times with dt / substeps.",
+          "Friction combines as the geometric mean and restitution as the max: the JS bindings cannot change it. For equal frictions this equals average, min and max.",
+          "Cylinders are 24-sided convex hulls (b3CreateCylinder).",
+          "ccd -> isBullet (continuous collision against moving bodies too). Continuous against static bodies is on for every body.",
+          "Box3D can record and replay a world, but not save and restore its state, so snapshot is off."
+        ]
+      },
+      "fixture": "dominoes",
+      "params": {
+        "count": 200,
+        "seed": 1
+      },
+      "bodies": 201,
+      "steps": 2300,
+      "warmup": 60,
+      "loadMs": 530.8564,
+      "runs": [
+        {
+          "buildMs": 10.582400000000007,
+          "step": {
+            "count": 2240,
+            "mean": 0.25795575892857114,
+            "median": 0.2478000000000975,
+            "p95": 0.36390000000005784,
+            "p99": 0.49240000000008877,
+            "min": 0.14239999999995234,
+            "max": 1.0398000000000138,
+            "total": 577.8208999999994
+          },
+          "readback": {
+            "count": 2240,
+            "mean": 0.04101544642857244,
+            "median": 0.03350000000000364,
+            "p95": 0.06320000000005166,
+            "p99": 0.07939999999985048,
+            "min": 0.03019999999992251,
+            "max": 0.2416000000000622,
+            "total": 91.87460000000226
+          },
+          "finalHash": "0587c77a2eb2f0"
+        },
+        {
+          "buildMs": 2.7323999999998705,
+          "step": {
+            "count": 2240,
+            "mean": 0.28980741071428345,
+            "median": 0.2739000000001397,
+            "p95": 0.42429999999990287,
+            "p99": 0.636299999999892,
+            "min": 0.14640000000008513,
+            "max": 2.7674999999999272,
+            "total": 649.168599999995
+          },
+          "readback": {
+            "count": 2240,
+            "mean": 0.04956026785713975,
+            "median": 0.05160000000000764,
+            "p95": 0.06919999999990978,
+            "p99": 0.12560000000007676,
+            "min": 0.029399999999895954,
+            "max": 0.38140000000021246,
+            "total": 111.01499999999305
+          },
+          "finalHash": "0587c77a2eb2f0"
+        },
+        {
+          "buildMs": 3.0537999999996828,
+          "step": {
+            "count": 2240,
+            "mean": 0.3057360267857161,
+            "median": 0.28239999999959764,
+            "p95": 0.47280000000000655,
+            "p99": 0.76299999999992,
+            "min": 0.17419999999992797,
+            "max": 3.771900000000187,
+            "total": 684.8487000000041
+          },
+          "readback": {
+            "count": 2240,
+            "mean": 0.053219107142856055,
+            "median": 0.05559999999968568,
+            "p95": 0.07209999999986394,
+            "p99": 0.1491000000000895,
+            "min": 0.029500000000098225,
+            "max": 0.8508999999999105,
+            "total": 119.21079999999756
+          },
+          "finalHash": "0587c77a2eb2f0"
+        }
+      ],
+      "runsAgree": true
     }
   ],
-  "machine": "12th-gen-intel-core-i9-12900h-win32"
+  "failures": [
+    {
+      "engine": "cannon/js",
+      "fixture": "pile-10k",
+      "reason": "ran out of JavaScript memory"
+    }
+  ]
 }

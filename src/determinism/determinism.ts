@@ -15,6 +15,8 @@ export interface DeterminismOptions {
   readonly checkpointEvery: number;
   /** Only record the reference trace; skip the in-process checks. */
   readonly traceOnly?: boolean;
+  /** Seconds one run of the scene may take. A run that takes longer stops, and its check is skipped as too slow. */
+  readonly budgetSeconds?: number;
 }
 
 export interface Checkpoint {
@@ -45,6 +47,8 @@ export interface DeterminismResult {
   readonly trace: readonly Checkpoint[];
   readonly finalTransforms: number[];
   readonly comparisons: readonly Comparison[];
+  /** Set when the reference run went over the time budget: nothing else was run or compared. */
+  readonly tooSlow?: string;
 }
 
 interface Run {
@@ -52,9 +56,17 @@ interface Run {
   readonly finalTransforms: Float32Array;
 }
 
+/** Thrown by `play` when a run goes over its time budget. */
+class TooSlowError extends Error {}
+
+/** When the current run must end, as a `performance.now()` time. Set by `runDeterminism` before each run. */
+let deadline = Infinity;
+let budgetSeconds = Infinity;
+
 function play(sim: Simulation, steps: number, every: number, trace: Checkpoint[] = []): Run {
   while (sim.step < steps) {
     sim.advance();
+    if (performance.now() > deadline) throw new TooSlowError(`too slow: step ${sim.step} after ${budgetSeconds} s`);
     if (sim.step % every === 0 || sim.step === steps) trace.push({ step: sim.step, hash: hashFloats(sim.readState()) });
   }
   return { trace, finalTransforms: sim.readTransforms() };
@@ -81,15 +93,51 @@ export async function runDeterminism(options: DeterminismOptions): Promise<Deter
   const steps = options.steps ?? scene.steps;
   const every = options.checkpointEvery;
 
+  budgetSeconds = options.budgetSeconds ?? Infinity;
+  const base = {
+    engine: engine.key,
+    engineVersion: engine.version,
+    crossPlatformDeterministic: engine.capabilities.crossPlatformDeterministic,
+    fixture: options.fixture,
+    params,
+    steps,
+  };
+  // Each run gets the whole budget: the run that builds the scene and every run that checks it.
+  const timed = <T>(run: () => T): T => {
+    deadline = performance.now() + budgetSeconds * 1000;
+    try {
+      return run();
+    } finally {
+      deadline = Infinity;
+    }
+  };
+
+  let reference: Run;
   const referenceSim = new Simulation(engine, scene);
-  const reference = play(referenceSim, steps, every);
-  referenceSim.destroy();
+  try {
+    reference = timed(() => play(referenceSim, steps, every));
+  } catch (err) {
+    if (!(err instanceof TooSlowError)) throw err;
+    const note = err.message;
+    const names = options.traceOnly ? [] : ['same-process', 'snapshot-restore', 'insertion-order'];
+    return { ...base, trace: [], finalTransforms: [], comparisons: names.map((name) => ({ name, status: 'skipped', note })), tooSlow: note };
+  } finally {
+    referenceSim.destroy();
+  }
 
   const comparisons: Comparison[] = [];
+  const check = (name: string, run: () => Comparison): Comparison => {
+    try {
+      return timed(run);
+    } catch (err) {
+      if (!(err instanceof TooSlowError)) throw err;
+      return { name, status: 'skipped', note: err.message };
+    }
+  };
   if (!options.traceOnly) {
-    comparisons.push(sameProcess(engine, scene, steps, every, reference));
-    comparisons.push(snapshotRestore(engine, scene, steps, every, reference));
-    comparisons.push(insertionOrder(engine, scene, steps, every, reference));
+    comparisons.push(check('same-process', () => sameProcess(engine, scene, steps, every, reference)));
+    comparisons.push(check('snapshot-restore', () => snapshotRestore(engine, scene, steps, every, reference)));
+    comparisons.push(check('insertion-order', () => insertionOrder(engine, scene, steps, every, reference)));
   }
 
   return {

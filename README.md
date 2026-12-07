@@ -1,7 +1,7 @@
 # physics-eval
 
-Compare the performance and determinism of WASM physics engines through one TypeScript interface.
-The engines are Rapier, Jolt, PhysX, Ammo (Bullet), Havok and Box3D.
+Compare the performance and determinism of web physics engines (WASM and plain JavaScript) through one TypeScript interface.
+The engines are Rapier, Jolt, PhysX, Ammo (Bullet), Havok, Box3D, crashcat and cannon-es.
 The same data-only scenes (fixtures) run on each engine.
 A three.js viewer shows them side by side, so you can see how the engines behave differently.
 
@@ -20,6 +20,9 @@ A three.js viewer shows them side by side, so you can see how the engines behave
 | `ammo/wasm` | `ammojs-typed` 1.1 (WASM build) | 1.1.0 | no | Bullet 2.x |
 | `havok/wasm` | `@babylonjs/havok` 1.3 | 1.3.14 | no | The build Babylon.js ships; closed source, MIT-licensed binary |
 | `box3d/wasm` | `box3d.js` 0.1 | Box3D 0.1.0 | no | Erin Catto's Box3D, single-threaded build |
+| `box3d/wasm-mt` | same (`box3d.js/mt`) | Box3D 0.1.0 | no | Multithreaded build: 5 threads, the same as `jolt/wasm-mt`; needs `SharedArrayBuffer` |
+| `crashcat/js` | `crashcat` 0.0 | 0.0.5 | yes | Pure TypeScript, modelled on Jolt; snapshot by serializing the world to JSON |
+| `cannon/js` | `cannon-es` 0.20 | 0.20.0 | no | Pure JavaScript; no CCD; capsules are a cylinder and two spheres; no triangle meshes |
 
 Each engine is loaded with a dynamic import, so a run downloads and compiles only the engines it asks for.
 
@@ -63,6 +66,7 @@ pnpm report --update
 `pnpm report --update` copies the newest `results/bench*.json` and `results/determinism-*.json` to `docs/data/machines/<machine>/` and rebuilds the report page, [docs/benchmark-and-determinism.html](docs/benchmark-and-determinism.html), from every machine folder.
 Without `--update` it rebuilds the page from what is already in `docs/data/machines/`.
 `--bench path` and `--determinism path` copy those files instead of the newest ones.
+`--merge` keeps the machine's other results and replaces only the engine and scene pairs in the new files, so a run of a few engines can be added to a full run.
 To test only some engines, set `ENGINE` the same way as `--engine`: `$env:ENGINE='havok,box3d'; pnpm test`.
 
 `--engine` takes a comma list of full keys (`physx/tgs`), family names (`rapier` means every `rapier/*` build) or `all`.
@@ -80,9 +84,11 @@ To test only some engines, set `ENGINE` the same way as `--engine`: `$env:ENGINE
 | `--warmup N` | 60 | Steps before timing starts |
 | `--steps N` | per fixture | Steps per run |
 | `--machine name` | CPU and OS, such as `12th-gen-intel-core-i9-12900h-win32` | Name of the machine's folder in `docs/data/machines/` |
+| `--budget S` | 180 | Seconds one run may take; a run that takes longer stops and is marked too slow |
 | `--out path` | `results/bench-<platform>-<arch>-<time>.json` | Report path; a `.md` file is written next to it |
 
 Each engine and fixture pair runs in its own Node process.
+If the process fails, it is run once more; if it fails again, the pair is recorded under `failures` with a short cause (such as running out of memory), and the report shows it as failed.
 The report gives the load time (WASM compile and init), the build time, step-time median, p95, p99 and max, the readback time, and whether all runs ended on the same state hash.
 
 ### `pnpm determinism`
@@ -96,6 +102,7 @@ The report gives the load time (WASM compile and init), the build time, step-tim
 | `--steps N` | per fixture | Steps per run |
 | `--every N` | 30 | Hash the state every N steps |
 | `--machine name` | CPU and OS | Name of the machine's folder in `docs/data/machines/` |
+| `--budget S` | 180 | Seconds one run may take; a run that takes longer stops, its checks are skipped and no golden file is written |
 | `--update-golden` | off | Write the golden files from this host instead of comparing with them |
 
 The report is written to `results/determinism-<platform>-<arch>.md`.
@@ -223,6 +230,23 @@ These rules keep the comparison fair:
   Cylinders are 24-sided hulls from `b3CreateCylinder(height, radius, yOffset, sides)`; the shape spans `yOffset` to `yOffset + height`.
   `ccd` maps to `isBullet`. Box3D can record and replay a world but not save and restore it.
   The browser uses the `box3d.js/inline` build, because the package does not export its `.wasm` path.
+  `box3d/wasm-mt` loads `box3d.js/mt` (`mt-inline` in the browser) and sets `workerCount` to 5 (`BOX3D_MT_WORKERS`).
+  Box3D counts the calling thread in `workerCount`, so that is the same 5 threads as `jolt/wasm-mt` (4 workers and the caller).
+  The threaded build sometimes stops with "memory access out of bounds" while adding bodies (seen once in about ten runs of `pile`); the retry of a failed process covers it.
+- **crashcat.**
+  Pure TypeScript, so there is no module to load or compile.
+  `solverIterations` maps to the velocity iterations; position iterations keep their default.
+  Combine rules are set per body (`MaterialCombineMode`). `ccd` sets the motion quality to `LINEAR_CAST`.
+  Snapshot and restore serialize the whole world to JSON and read it back.
+  On `pyramid`, a second world in the same process differs from the first after the ball is added (step 420), and so does a restored world; a new process matches. The adapter keeps no state between worlds, so the state that carries over is inside crashcat 0.0.5.
+- **cannon-es.**
+  Pure JavaScript, with the sweep-and-prune broad phase (`SAPBroadphase`) and `GSSolver` iterations.
+  cannon-es multiplies friction and restitution, so the adapter makes one material per friction and restitution pair and a `ContactMaterial` for every pair of materials, with the combined values.
+  Mass is computed as density × shape volume.
+  There is no capsule shape: a capsule is a cylinder and two spheres on one body. Cylinders have 24 sides; convex hulls are built with three's `ConvexHull`.
+  Triangle meshes collide only with spheres and planes, so the adapter does not offer them. There is no CCD and no snapshot.
+  Kinematic targets are reached by setting the velocity for one step.
+  It is slow on large scenes, so its biggest runs stop at the time budget (`--budget`).
 
 Differences in behaviour show in the viewer.
 Example: in `inverted-pyramid`, Rapier leaves 68–95 of 210 boxes fallen, while the other engines leave about 208.

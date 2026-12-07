@@ -13,26 +13,70 @@ export interface Task {
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(here, '..', '..');
 
+/** A child process that ended without a result. `reason` is a short cause for the report. */
+export class ChildFailure extends Error {
+  constructor(
+    message: string,
+    readonly reason: string,
+  ) {
+    super(message);
+  }
+}
+
+/** An engine and scene pair whose child process failed, kept in the results for the report. */
+export interface RunFailure {
+  readonly engine: string;
+  readonly fixture: string;
+  readonly reason: string;
+}
+
+/** A short cause read from what a failed child wrote. */
+function failureReason(code: number | null, output: string): string {
+  if (/heap out of memory|invalid table size|invalid array length/i.test(output)) return 'ran out of JavaScript memory';
+  if (/memory access out of bounds/i.test(output)) return 'WASM memory access out of bounds';
+  const error = output.split(/\r?\n/).find((l) => /^\w*Error\b/.test(l.trim()));
+  return error ? error.trim().slice(0, 160) : `exit code ${code}`;
+}
+
 /** Run a task in a fresh Node process and return its result. */
 export function runInChild<T>(task: Task): Promise<T> {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, ['--import', 'tsx', path.join(here, 'child.ts'), JSON.stringify(task)], {
       cwd: REPO_ROOT,
-      stdio: ['ignore', 'pipe', 'inherit'],
+      stdio: ['ignore', 'pipe', 'pipe'],
     });
     let stdout = '';
+    let stderr = '';
     child.stdout.setEncoding('utf8');
     child.stdout.on('data', (chunk: string) => (stdout += chunk));
+    child.stderr.setEncoding('utf8');
+    child.stderr.on('data', (chunk: string) => {
+      process.stderr.write(chunk);
+      stderr = (stderr + chunk).slice(-16384);
+    });
     child.on('error', reject);
     child.on('close', (code) => {
       const line = stdout.split(/\r?\n/).find((l) => l.startsWith(RESULT_PREFIX));
       if (code !== 0 || !line) {
-        reject(new Error(`Child task failed (exit ${code}): ${JSON.stringify(task)}\n${stdout}`));
+        reject(new ChildFailure(`Child task failed (exit ${code}): ${JSON.stringify(task)}\n${stdout}`, failureReason(code, `${stdout}\n${stderr}`)));
         return;
       }
       resolve(JSON.parse(line.slice(RESULT_PREFIX.length)) as T);
     });
   });
+}
+
+/**
+ * Run a task in a child and try once more if the child fails, since a rare crash in an engine
+ * (threaded WASM builds) should not cost the whole pair. Throws a `ChildFailure` if both tries fail.
+ */
+export async function runInChildWithRetry<T>(task: Task): Promise<T> {
+  try {
+    return await runInChild<T>(task);
+  } catch (err) {
+    process.stderr.write(`  child failed (${err instanceof ChildFailure ? err.reason : String(err)}), trying once more\n`);
+    return runInChild<T>(task);
+  }
 }
 
 export interface HostInfo {

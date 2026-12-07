@@ -20,6 +20,8 @@
     "@dimforge/rapier3d-simd-compat": "^0.21.0",
     "ammojs-typed": "^1.1.0",
     "box3d.js": "^0.1.1",
+    "cannon-es": "^0.20.0",
+    "crashcat": "^0.0.5",
     "jolt-physics": "^1.1.2",
     "lil-gui": "^0.21.0",
     "physx-js-webidl": "^2.9.1",

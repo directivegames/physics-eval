@@ -1,5 +1,5 @@
 /**
- * pnpm determinism [--engine all] [--fixture all] [--count N] [--steps N] [--every 30] [--machine name] [--update-golden]
+ * pnpm determinism [--engine all] [--fixture all] [--count N] [--steps N] [--every 30] [--budget 180] [--machine name] [--update-golden]
  *
  * For each engine x fixture pair:
  * - in a child process: reference run + same-process, snapshot-restore and insertion-order checks;
@@ -16,7 +16,7 @@ import { maxPositionError } from '../core/hash.ts';
 import { TRANSFORM_STRIDE } from '../core/types.ts';
 import { resolveEngineKeys } from '../engines/registry.ts';
 import { resolveFixtureIds } from '../fixtures/index.ts';
-import { hostInfo, machineId, parseArgs, REPO_ROOT, runInChild, type HostInfo } from '../node/spawn.ts';
+import { ChildFailure, hostInfo, machineId, parseArgs, REPO_ROOT, runInChildWithRetry, type HostInfo, type RunFailure } from '../node/spawn.ts';
 import { compareTraces, type Comparison, type DeterminismOptions, type DeterminismResult } from './determinism.ts';
 
 interface Golden {
@@ -40,20 +40,44 @@ const params: Partial<FixtureParams> = {
 const steps = args.has('steps') ? Number(args.get('steps')) : undefined;
 const checkpointEvery = Number(args.get('every') ?? 30);
 const updateGolden = args.has('update-golden');
+/** Seconds one run may take; slower engine and scene pairs are reported as too slow, not compared. */
+const budgetSeconds = Number(args.get('budget') ?? 180);
 const host = hostInfo();
 
 const rows: { result: DeterminismResult; comparisons: Comparison[] }[] = [];
 let failed = false;
+/** Pairs whose child failed twice, such as an engine that runs out of memory on a big scene. */
+const failures: RunFailure[] = [];
+const reasonOf = (err: unknown): string => (err instanceof ChildFailure ? err.reason : String(err));
 
 for (const fixture of fixtures) {
   for (const engine of engines) {
     process.stderr.write(`determinism ${engine} on ${fixture} ...\n`);
-    const options: DeterminismOptions = { engine, fixture, params, checkpointEvery, ...(steps ? { steps } : {}) };
-    const result = await runInChild<DeterminismResult>({ kind: 'determinism', options });
-    const fresh = await runInChild<DeterminismResult>({ kind: 'determinism', options: { ...options, traceOnly: true } });
+    const options: DeterminismOptions = { engine, fixture, params, checkpointEvery, budgetSeconds, ...(steps ? { steps } : {}) };
+    let result: DeterminismResult;
+    try {
+      result = await runInChildWithRetry<DeterminismResult>({ kind: 'determinism', options });
+    } catch (err) {
+      failures.push({ engine, fixture, reason: reasonOf(err) });
+      process.stderr.write(`  FAILED: ${reasonOf(err)}\n`);
+      continue;
+    }
+    if (result.tooSlow) {
+      process.stderr.write(`  ${result.tooSlow}\n`);
+      const skipped = (name: string): Comparison => ({ name, status: 'skipped', note: result.tooSlow });
+      rows.push({ result, comparisons: [...result.comparisons, skipped('fresh-process'), skipped('golden')] });
+      continue;
+    }
+    const fresh = await runInChildWithRetry<DeterminismResult>({ kind: 'determinism', options: { ...options, traceOnly: true } }).catch(
+      (err: unknown) => reasonOf(err),
+    );
     const comparisons = [
       ...result.comparisons,
-      withError(compareTraces('fresh-process', result.trace, fresh.trace), result, fresh.finalTransforms),
+      typeof fresh === 'string'
+        ? { name: 'fresh-process', status: 'skipped' as const, note: `failed: ${fresh}` }
+        : fresh.tooSlow
+          ? { name: 'fresh-process', status: 'skipped' as const, note: fresh.tooSlow }
+          : withError(compareTraces('fresh-process', result.trace, fresh.trace), result, fresh.finalTransforms),
       golden(result),
     ];
     rows.push({ result, comparisons });
@@ -78,7 +102,7 @@ const summary = rows.map(({ result, comparisons }) => ({
 }));
 fs.writeFileSync(
   out.replace(/\.md$/, '.json'),
-  JSON.stringify({ machine: machineId(host, args.get('machine')), host, date: new Date().toISOString(), checkpointEvery, rows: summary }, null, 2),
+  JSON.stringify({ machine: machineId(host, args.get('machine')), host, date: new Date().toISOString(), checkpointEvery, rows: summary, failures }, null, 2),
 );
 process.stdout.write(`Wrote ${path.relative(REPO_ROOT, out)} and .json\n`);
 process.exit(failed ? 1 : 0);
@@ -139,5 +163,6 @@ function toMarkdown(): string {
     const cells = names.map((n) => cell(comparisons.find((c) => c.name === n)));
     lines.push(`| ${result.fixture} | ${result.engine} | ${result.crossPlatformDeterministic ? 'yes' : 'no'} | ${cells.join(' | ')} |`);
   }
+  for (const f of failures) lines.push(`| ${f.fixture} | ${f.engine} | | failed: ${f.reason} | | | | |`);
   return `${lines.join('\n')}\n`;
 }

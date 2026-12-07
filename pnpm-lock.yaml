@@ -26,6 +26,12 @@ importers:
       box3d.js:
         specifier: ^0.1.1
         version: 0.1.1
+      cannon-es:
+        specifier: ^0.20.0
+        version: 0.20.0
+      crashcat:
+        specifier: ^0.0.5
+        version: 0.0.5(three@0.187.0)
       jolt-physics:
         specifier: ^1.1.2
         version: 1.1.2
@@ -488,9 +494,20 @@ packages:
   box3d.js@0.1.1:
     resolution: {integrity: sha512-N3jkFuCpj5WxW3gmJDj/ai9Ticq6bIMMRk/tIJBkeOw4VZviHv6pAQEDFQczRwQQEtIo32Iy6OyhyxPxhzdF6w==}
 
+  cannon-es@0.20.0:
+    resolution: {integrity: sha512-eZhWTZIkFOnMAJOgfXJa9+b3kVlvG+FX4mdkpePev/w/rP5V8NRquGyEozcjPfEoXUlb+p7d9SUcmDSn14prOA==}
+
   commander@12.1.0:
     resolution: {integrity: sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA==}
     engines: {node: '>=18'}
+
+  crashcat@0.0.5:
+    resolution: {integrity: sha512-8BcoWz5sfUxUTCzFlBImHNsWei4Wso18MOHkjeZjgEGCq+SPlbYr65USCCeVsEOTq1GM6Aai/HHvmgfpKw61dQ==}
+    peerDependencies:
+      three: '>=0.182.0'
+    peerDependenciesMeta:
+      three:
+        optional: true
 
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
@@ -603,6 +620,9 @@ packages:
 
   lil-gui@0.21.0:
     resolution: {integrity: sha512-tpvxN7v1GvE/Tv+GRopfOp0W7fVEjF4PltkuX8vOCIfim22rD1ztvfkoEMcv9lzQeuNUSeIrUmUjBwmlW/oUew==}
+
+  mathcat@0.0.13:
+    resolution: {integrity: sha512-d5KhlEP3p6/ACSGpgwSBPCiiubdVXYb95mkK/rfQd5DirqHjMTYpvX5AP3vZXiQGO4y9DomRgSjOYwXW3dhA+w==}
 
   meshoptimizer@1.1.1:
     resolution: {integrity: sha512-oRFNWJRDA/WTrVj7NWvqa5HqE1t9MYDj2VaWirQCzCCrAd2GHrqR/sQezCxiWATPNlKTcRaPRHPJwIRoPBAp5g==}
@@ -949,7 +969,15 @@ snapshots:
 
   box3d.js@0.1.1: {}
 
+  cannon-es@0.20.0: {}
+
   commander@12.1.0: {}
+
+  crashcat@0.0.5(three@0.187.0):
+    dependencies:
+      mathcat: 0.0.13
+    optionalDependencies:
+      three: 0.187.0
 
   detect-libc@2.1.2: {}
 
@@ -1047,6 +1075,8 @@ snapshots:
       lightningcss-win32-x64-msvc: 1.33.0
 
   lil-gui@0.21.0: {}
+
+  mathcat@0.0.13: {}
 
   meshoptimizer@1.1.1: {}
 

@@ -103,6 +103,30 @@ export const ENGINES: readonly EngineEntry[] = [
       return createBox3DEngine(await loadBox3D());
     },
   },
+  {
+    key: 'box3d/wasm-mt',
+    label: 'Box3D (multithreaded)',
+    load: async () => {
+      const [{ loadBox3D }, { createBox3DEngine }] = await Promise.all([import('./box3d/load.ts'), import('./box3d/box3d.ts')]);
+      return createBox3DEngine(await loadBox3D(true), 'wasm-mt');
+    },
+  },
+  {
+    key: 'crashcat/js',
+    label: 'crashcat',
+    load: async () => {
+      const [{ createCrashcatEngine }, pkg] = await Promise.all([import('./crashcat/crashcat.ts'), packageVersion(import('../../node_modules/crashcat/package.json'))]);
+      return createCrashcatEngine(pkg);
+    },
+  },
+  {
+    key: 'cannon/js',
+    label: 'cannon-es',
+    load: async () => {
+      const [{ createCannonEngine }, pkg] = await Promise.all([import('./cannon/cannon.ts'), packageVersion(import('../../node_modules/cannon-es/package.json'))]);
+      return createCannonEngine(pkg);
+    },
+  },
 ];
 
 async function packageVersion(json: Promise<{ default: { version: string } }>): Promise<string> {

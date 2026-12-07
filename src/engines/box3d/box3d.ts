@@ -21,17 +21,25 @@ export type Box3DModule = B3Module;
 /** Sides of the hull that stands in for a cylinder, as for PhysX. */
 const CYLINDER_SIDES = 24;
 
-export function createBox3DEngine(b3: Box3DModule): PhysicsEngine {
+export type Box3DVariant = 'wasm' | 'wasm-mt';
+
+/** Workers for the threaded build. Box3D counts the calling thread as one, so this is 5 threads, as for threaded Jolt. */
+export const BOX3D_MT_WORKERS = 5;
+
+export function createBox3DEngine(b3: Box3DModule, variant: Box3DVariant = 'wasm'): PhysicsEngine {
   const v = b3.b3GetVersion();
+  const workers = variant === 'wasm-mt' ? BOX3D_MT_WORKERS : 0;
   const capabilities: Capabilities = {
     shapes: ['box', 'sphere', 'capsule', 'cylinder', 'convex', 'trimesh'],
     snapshot: false,
     ccd: true,
     kinematic: true,
     crossPlatformDeterministic: false,
-    threads: 1,
+    threads: Math.max(1, workers),
     settingsNotes: [
-      'box3d.js: single-threaded WASM build of Box3D (workerCount 0).',
+      variant === 'wasm-mt'
+        ? `box3d.js/mt: pthreads build of Box3D, workerCount ${workers} (the caller and ${workers - 1} threads). Needs SharedArrayBuffer (cross-origin isolation in a browser).`
+        : 'box3d.js: single-threaded WASM build of Box3D (workerCount 0).',
       'solverIterations -> the subStepCount of b3World_Step. Box3D solves with substeps (soft step), not iterations.',
       'substeps -> step() calls b3World_Step `substeps` times with dt / substeps.',
       'Friction combines as the geometric mean and restitution as the max: the JS bindings cannot change it. ' +
@@ -42,12 +50,12 @@ export function createBox3DEngine(b3: Box3DModule): PhysicsEngine {
     ],
   };
   return {
-    key: 'box3d/wasm',
+    key: `box3d/${variant}`,
     name: 'Box3D',
-    variant: 'wasm',
+    variant,
     version: `${v.major}.${v.minor}.${v.revision}`,
     capabilities,
-    createWorld: (desc) => new Box3DPhysicsWorld(b3, desc),
+    createWorld: (desc) => new Box3DPhysicsWorld(b3, desc, workers),
   };
 }
 
@@ -69,11 +77,12 @@ class Box3DPhysicsWorld implements PhysicsWorld {
   constructor(
     private readonly b3: Box3DModule,
     private readonly desc: WorldDesc,
+    workers: number,
   ) {
     const def = b3.b3DefaultWorldDef();
     def.gravity = [...desc.gravity];
     def.enableSleep = desc.allowSleep;
-    def.workerCount = 0;
+    def.workerCount = workers;
     this.world = b3.b3CreateWorld(def);
   }
 

@@ -1,10 +1,11 @@
 /**
- * pnpm report [--update] [--bench results/bench.json] [--determinism results/determinism-<host>.json]
+ * pnpm report [--update] [--merge] [--bench results/bench.json] [--determinism results/determinism-<host>.json]
  *
  * Builds docs/benchmark-and-determinism.html from docs/data/machines/<machine>/{bench,determinism}.json
  * and the golden files. Each machine that ran the benchmark has its own folder; the page pairs them.
  * `--update` (or an explicit path) first copies the newest results into the folder of the machine
- * that wrote them, so the page can always be rebuilt from what is committed.
+ * that wrote them, so the page can always be rebuilt from what is committed. With `--merge` it keeps
+ * the machine's other results and replaces only the engine and scene pairs of the new run.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,13 +13,15 @@ import type { BenchResult } from '../bench/benchmark.ts';
 import { median } from '../core/stats.ts';
 import type { Capabilities } from '../core/types.ts';
 import type { Comparison } from '../determinism/determinism.ts';
-import { machineId, parseArgs, REPO_ROOT, type HostInfo } from '../node/spawn.ts';
+import { machineId, parseArgs, REPO_ROOT, type HostInfo, type RunFailure } from '../node/spawn.ts';
 
 interface BenchFile {
   readonly machine?: string;
   readonly host: HostInfo;
   readonly date: string;
   readonly results: readonly BenchResult[];
+  /** Pairs whose process failed, such as an engine that ran out of memory. */
+  readonly failures?: readonly RunFailure[];
 }
 interface DeterminismRow {
   readonly engine: string;
@@ -35,6 +38,7 @@ interface DeterminismFile {
   readonly date: string;
   readonly checkpointEvery: number;
   readonly rows: readonly DeterminismRow[];
+  readonly failures?: readonly RunFailure[];
 }
 interface Machine {
   readonly id: string;
@@ -69,9 +73,27 @@ if (args.has('update') || args.has('bench') || args.has('determinism')) {
   if (id !== detId) throw new Error(`${benchFile} is from ${id} but ${detFile} is from ${detId}. Pass --bench and --determinism from one machine.`);
   const dir = path.join(MACHINES_DIR, id);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'bench.json'), JSON.stringify({ ...b, machine: id }, null, 2));
-  fs.writeFileSync(path.join(dir, 'determinism.json'), JSON.stringify({ ...d, machine: id }, null, 2));
-  process.stdout.write(`Copied ${path.relative(REPO_ROOT, benchFile)} and ${path.relative(REPO_ROOT, detFile)} to docs/data/machines/${id}
+  // --merge keeps the machine's other results and replaces only the engine and scene pairs this run has.
+  const merge = args.has('merge') && fs.existsSync(path.join(dir, 'bench.json')) && fs.existsSync(path.join(dir, 'determinism.json'));
+  const key = (x: { engine: string; fixture: string }): string => `${x.engine} ${x.fixture}`;
+  // A pair in the new run (a result or a failure) replaces the old result and failure of that pair.
+  const mergeFile = <T extends { engine: string; fixture: string }>(
+    old: { list: readonly T[]; failures?: readonly RunFailure[] },
+    add: { list: readonly T[]; failures?: readonly RunFailure[] },
+  ): { list: T[]; failures: RunFailure[] } => {
+    const fresh = new Set([...add.list, ...(add.failures ?? [])].map(key));
+    const keep = <U extends { engine: string; fixture: string }>(xs: readonly U[]): U[] => xs.filter((x) => !fresh.has(key(x)));
+    return { list: [...keep(old.list), ...add.list], failures: [...keep(old.failures ?? []), ...(add.failures ?? [])] };
+  };
+  const oldB = merge ? readJson<BenchFile>(path.join(dir, 'bench.json')) : undefined;
+  const oldD = merge ? readJson<DeterminismFile>(path.join(dir, 'determinism.json')) : undefined;
+  const mb = oldB && mergeFile({ list: oldB.results, failures: oldB.failures }, { list: b.results, failures: b.failures });
+  const md = oldD && mergeFile({ list: oldD.rows, failures: oldD.failures }, { list: d.rows, failures: d.failures });
+  const bOut: BenchFile = mb ? { ...b, results: mb.list, failures: mb.failures } : b;
+  const dOut: DeterminismFile = md ? { ...d, rows: md.list, failures: md.failures } : d;
+  fs.writeFileSync(path.join(dir, 'bench.json'), JSON.stringify({ ...bOut, machine: id }, null, 2));
+  fs.writeFileSync(path.join(dir, 'determinism.json'), JSON.stringify({ ...dOut, machine: id }, null, 2));
+  process.stdout.write(`${merge ? 'Merged' : 'Copied'} ${path.relative(REPO_ROOT, benchFile)} and ${path.relative(REPO_ROOT, detFile)} ${merge ? 'into' : 'to'} docs/data/machines/${id}
 `);
 }
 
@@ -113,8 +135,19 @@ const FIXTURE_ORDER = ['pyramid', 'inverted-pyramid', 'pile', 'convex-pile', 'pi
 const allResults = machines.flatMap((m) => m.bench.results);
 const fixtures = [...new Set(allResults.map((r) => r.fixture))].sort((a, b) => FIXTURE_ORDER.indexOf(a) - FIXTURE_ORDER.indexOf(b));
 const engines = [...new Set(allResults.map((r) => r.engine))].sort();
-const result = (fx: string, e: string, m: Machine = primary): BenchResult | undefined =>
+/** Any result, also one that stopped as too slow (it has a load time but no step times). */
+const anyResult = (fx: string, e: string, m: Machine = primary): BenchResult | undefined =>
   m.bench.results.find((r) => r.fixture === fx && r.engine === e);
+/** A finished result, with step times. */
+const result = (fx: string, e: string, m: Machine = primary): BenchResult | undefined => {
+  const r = anyResult(fx, e, m);
+  return r && !r.tooSlow && r.runs.length > 0 ? r : undefined;
+};
+/** Why machine `m` has no result for a pair whose process failed, such as running out of memory. */
+const failure = (fx: string, e: string, m: Machine = primary): RunFailure | undefined =>
+  m.bench.failures?.find((f) => f.fixture === fx && f.engine === e);
+const slowNote = (r: BenchResult): string =>
+  r.tooSlow ? `too slow: stopped at step ${r.tooSlow.step} of ${r.steps} after ${r.tooSlow.budgetSeconds} s, ${ms(r.tooSlow.msPerStep)} ms per step` : '';
 const caps = (e: string): Capabilities => {
   const r = allResults.find((x) => x.engine === e);
   if (!r) throw new Error(`No bench result for ${e}`);
@@ -150,6 +183,8 @@ interface Family {
 const FAMILIES: Record<string, Family> = {
   ammo: { name: 'Ammo (Bullet 2)', language: 'C++', license: 'zlib', source: 'open', friction: 'multiply only', solver: 'iterations' },
   box3d: { name: 'Box3D', language: 'C', license: 'MIT', source: 'open', friction: 'fixed (geometric mean)', solver: 'substeps' },
+  cannon: { name: 'cannon-es', language: 'JavaScript', license: 'MIT', source: 'open', friction: 'settable per material pair', solver: 'iterations' },
+  crashcat: { name: 'crashcat', language: 'TypeScript', license: 'MIT', source: 'open', friction: 'settable', solver: 'velocity steps' },
   havok: { name: 'Havok', language: 'C++', license: 'MIT (binary only)', source: 'closed', friction: 'settable', solver: 'none exposed' },
   jolt: { name: 'Jolt', language: 'C++', license: 'MIT', source: 'open', friction: 'fixed (geometric mean)', solver: 'velocity steps' },
   physx: { name: 'PhysX', language: 'C++', license: 'BSD-3-Clause', source: 'open', friction: 'settable', solver: 'iterations' },
@@ -160,6 +195,9 @@ const family = (e: string): Family => FAMILIES[e.split('/')[0] ?? ''] ?? { name:
 const BUILD_NOTES: Record<string, string> = {
   'ammo/wasm': 'Default build',
   'box3d/wasm': 'Single-threaded build (box3d.js)',
+  'box3d/wasm-mt': 'Multithreaded build (WASM threads)',
+  'cannon/js': 'Plain JavaScript, no WebAssembly',
+  'crashcat/js': 'Plain TypeScript modelled on Jolt, no WebAssembly',
   'havok/wasm': 'The build Babylon.js ships',
   'jolt/wasm': 'Single-threaded build',
   'jolt/wasm-mt': 'Multithreaded build (WASM threads)',
@@ -184,6 +222,9 @@ const SCENES: Record<string, { what: string; stresses: string }> = {
 const COLORS: Record<string, [string, string]> = {
   'ammo/wasm': ['#c77700', '#f0a83a'],
   'box3d/wasm': ['#8c564b', '#d39a8a'],
+  'box3d/wasm-mt': ['#b0795f', '#efc3b0'],
+  'cannon/js': ['#8a7a00', '#d8c440'],
+  'crashcat/js': ['#4d5d6c', '#a3b6c9'],
   'havok/wasm': ['#c2187f', '#ff7fc8'],
   'jolt/wasm': ['#7a3fc7', '#b88cff'],
   'jolt/wasm-mt': ['#a77bd9', '#dcc4ff'],
@@ -227,16 +268,22 @@ const big = engines
 const fastestBig = big[0]!;
 const slowestBig = big[big.length - 1]!;
 const bigBodies = result(biggest, engines[0]!)?.bodies ?? 0;
-const mt = result(biggest, 'jolt/wasm-mt');
-const st = result(biggest, 'jolt/wasm');
-const mtThreads = engines.includes('jolt/wasm-mt') ? caps('jolt/wasm-mt').threads : 0;
+/** Single-threaded and multithreaded builds of one engine. */
+const THREADED: readonly (readonly [string, string])[] = [
+  ['box3d/wasm', 'box3d/wasm-mt'],
+  ['jolt/wasm', 'jolt/wasm-mt'],
+];
 
 const detRows = det.rows;
 const comparison = (e: string, fx: string, name: string): Comparison | undefined =>
   detRows.find((r) => r.engine === e && r.fixture === fx)?.comparisons.find((c) => c.name === name);
 const detEngines = [...new Set(detRows.map((r) => r.engine))].sort();
+/** Engines that matched on every scene this check compared (a scene can be skipped, for example as too slow). */
 const allMatch = (name: string): string[] =>
-  detEngines.filter((e) => fixtures.every((fx) => comparison(e, fx, name)?.status === 'match'));
+  detEngines.filter((e) => {
+    const cs = fixtures.map((fx) => comparison(e, fx, name)).filter((c) => c && c.status !== 'skipped');
+    return cs.length > 0 && cs.every((c) => c!.status === 'match');
+  });
 const repeatable = detEngines.filter((e) => allMatch('same-process').includes(e) && allMatch('fresh-process').includes(e));
 const orderDiverged = detEngines.filter((e) => fixtures.some((fx) => comparison(e, fx, 'insertion-order')?.status === 'diverged'));
 const orderMatched = detEngines.flatMap((e) => fixtures.filter((fx) => comparison(e, fx, 'insertion-order')?.status === 'match').map((fx) => [e, fx] as const));
@@ -283,13 +330,16 @@ const benchDate = bench.date.slice(0, 10);
 
 function contextList(): string {
   const items = [
-    `This page compares ${new Set(engines.map((e) => e.split('/')[0])).size} physics engines that run in the browser and in Node as WebAssembly: ${list(
+    `This page compares ${new Set(engines.map((e) => e.split('/')[0])).size} physics engines that run in the browser and in Node, as WebAssembly or as plain JavaScript: ${list(
       [...new Set(engines.map((e) => family(e).name))],
     )}. ${engines.length} builds in all.`,
     `Every engine runs the same ${fixtures.length} test scenes through one shared interface, so the numbers measure the engine and not the glue code.`,
     `Speed${multi ? ` on machine ${primary.key}` : ''}: on the biggest scene (${bigBodies} bodies) ${code(fastestBig.e)} is the fastest at ${ms(fastestBig.m)} ms per step, and ${code(slowestBig.e)} the slowest at ${ms(
       slowestBig.m,
-    )} ms, ${(slowestBig.m / fastestBig.m).toFixed(1)} times slower.`,
+    )} ms, ${(slowestBig.m / fastestBig.m).toFixed(1)} times slower.${(() => {
+      const missing = engines.filter((e) => !result(biggest, e) && (anyResult(biggest, e)?.tooSlow || failure(biggest, e)));
+      return missing.length ? ` ${list(missing.map(code))} could not finish it.` : '';
+    })()}`,
   ];
   {
     const fams = FAMILY_KEYS.filter((f) => engines.some((e) => e.startsWith(`${f}/`)));
@@ -302,10 +352,11 @@ function contextList(): string {
       )}.`,
     );
   }
-  if (mt && st) {
-    items.push(
-      `Threads help: Jolt with ${mtThreads} threads steps the biggest scene in ${ms(stepStats(mt).median)} ms, against ${ms(stepStats(st).median)} ms on one thread.`,
-    );
+  {
+    const pairs = THREADED.map(([one, many]) => ({ one: result(biggest, one), many: result(biggest, many), threads: engines.includes(many) ? caps(many).threads : 0 }))
+      .filter((p) => p.one && p.many)
+      .map((p) => `${family(p.one!.engine).name} with ${p.threads} threads steps it in ${ms(stepStats(p.many!).median)} ms, against ${ms(stepStats(p.one!).median)} ms on one thread`);
+    if (pairs.length) items.push(`Threads help on the biggest scene: ${pairs.join('; ')}.`);
   }
   items.push(
     repeatable.length === detEngines.length
@@ -429,7 +480,7 @@ function crossTable(m: Machine): string {
 }
 
 function buildsTable(): string {
-  const loadMedian = (e: string): number => median(fixtures.map((fx) => result(fx, e)?.loadMs ?? NaN).filter((v) => !Number.isNaN(v)));
+  const loadMedian = (e: string): number => median(fixtures.map((fx) => anyResult(fx, e)?.loadMs ?? NaN).filter((v) => !Number.isNaN(v)));
   const rows = engines
     .map((e) => {
       const f = family(e);
@@ -454,7 +505,7 @@ function buildsTable(): string {
 // (its .d.ts files in node_modules). Rows with `fromCaps` are read from this repo's adapters.
 
 type Mark = 'on' | 'part' | 'off';
-type FamilyKey = 'ammo' | 'box3d' | 'havok' | 'jolt' | 'physx' | 'rapier';
+type FamilyKey = 'ammo' | 'box3d' | 'cannon' | 'crashcat' | 'havok' | 'jolt' | 'physx' | 'rapier';
 interface FeatureRow {
   readonly name: string;
   readonly genesys: string;
@@ -475,6 +526,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'tested here'],
           box3d: ['on', 'tested here'],
+          cannon: ['part', 'no capsule: a cylinder and two spheres here; triangle meshes collide with spheres and planes only, so not tested'],
+          crashcat: ['on', 'tested here'],
           havok: ['on', 'tested here'],
           jolt: ['on', 'tested here'],
           physx: ['on', 'tested here'],
@@ -487,6 +540,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'btConeShape'],
           box3d: ['part', 'b3CreateCone builds a convex hull'],
+          cannon: ['part', 'Cylinder with a zero top radius builds a convex hull'],
+          crashcat: ['off', 'none: use a convex hull'],
           havok: ['off', 'none: use a convex hull'],
           jolt: ['on', 'TaperedCylinderShape with a zero top radius'],
           physx: ['on', 'PxConvexCoreCone'],
@@ -499,6 +554,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'btHeightfieldTerrainShape'],
           box3d: ['on', 'b3CreateHeightFieldShape'],
+          cannon: ['on', 'Heightfield'],
+          crashcat: ['off', 'none: use a triangle mesh'],
           havok: ['on', 'HP_Shape_CreateHeightField'],
           jolt: ['on', 'HeightFieldShapeSettings'],
           physx: ['on', 'PxHeightField'],
@@ -511,6 +568,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['off', 'none'],
           box3d: ['off', 'none'],
+          cannon: ['off', 'none'],
+          crashcat: ['off', 'none'],
           havok: ['off', 'none'],
           jolt: ['off', 'none: a compound of boxes is the nearest'],
           physx: ['off', 'none'],
@@ -523,6 +582,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'btCompoundShape'],
           box3d: ['on', 'several shapes per body'],
+          cannon: ['on', 'addShape with an offset'],
+          crashcat: ['on', 'compound and static compound shapes'],
           havok: ['on', 'HP_Shape_CreateContainer'],
           jolt: ['on', 'StaticCompoundShapeSettings'],
           physx: ['on', 'attachShape'],
@@ -542,6 +603,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'setGravity on each body'],
           box3d: ['on', 'gravityScale'],
+          cannon: ['off', 'none: apply a force each step'],
+          crashcat: ['on', 'gravityFactor'],
           havok: ['on', 'HP_Body_SetGravityFactor'],
           jolt: ['on', 'mGravityFactor'],
           physx: ['part', 'eDISABLE_GRAVITY: on or off only'],
@@ -554,6 +617,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['part', 'multiply only'],
           box3d: ['off', 'fixed geometric mean'],
+          cannon: ['part', 'a ContactMaterial for every pair of materials; multiply by default'],
+          crashcat: ['on', 'MaterialCombineMode'],
           havok: ['on', 'MaterialCombine'],
           jolt: ['off', 'fixed geometric mean; changing it needs C++'],
           physx: ['on', 'PxCombineMode'],
@@ -571,6 +636,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['part', 'btGhostObject; overlaps are polled'],
           box3d: ['on', 'isSensor, sensor events'],
+          cannon: ['on', 'isTrigger'],
+          crashcat: ['on', 'sensor'],
           havok: ['on', 'trigger shapes, HP_World_GetTriggerEvents'],
           jolt: ['on', 'mIsSensor'],
           physx: ['on', 'eTRIGGER_SHAPE'],
@@ -583,6 +650,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['part', 'no events: scan the contact manifolds each step'],
           box3d: ['on', 'getEvents: contact begin and end'],
+          cannon: ['on', 'beginContact, endContact events'],
+          crashcat: ['on', 'onContactAdded, onContactRemoved'],
           havok: ['on', 'HP_World_GetCollisionEvents'],
           jolt: ['on', 'ContactListenerJS'],
           physx: ['on', 'PxSimulationEventCallbackImpl'],
@@ -595,6 +664,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'addRigidBody(body, group, mask)'],
           box3d: ['on', 'categoryBits, maskBits'],
+          cannon: ['on', 'collisionFilterGroup, collisionFilterMask'],
+          crashcat: ['on', 'collisionGroups, collisionMask'],
           havok: ['on', 'HP_Shape_SetFilterInfo'],
           jolt: ['on', 'object layers, GroupFilterTable'],
           physx: ['on', 'PxFilterData'],
@@ -607,6 +678,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['off', 'none in the JavaScript API'],
           box3d: ['on', 'b3World_SetCustomFilterCallback'],
+          cannon: ['off', 'none'],
+          crashcat: ['on', 'onBodyPairValidate, onContactValidate'],
           havok: ['off', 'none'],
           jolt: ['on', 'ObjectLayerPairFilterJS, OnContactValidate'],
           physx: ['on', 'PassThroughFilterShaderImpl'],
@@ -624,6 +697,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'ClosestRayResultCallback, AllHitsRayResultCallback'],
           box3d: ['on', 'b3World_CastRayClosest, b3World_CastRay'],
+          cannon: ['on', 'raycastClosest, raycastAll'],
+          crashcat: ['on', 'castRay with a collector'],
           havok: ['on', 'HP_World_CastRayWithCollector'],
           jolt: ['on', 'CastRay with a collector'],
           physx: ['on', 'raycast, PxRaycastBuffer'],
@@ -636,6 +711,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'convexSweepTest'],
           box3d: ['on', 'b3World_CastShape'],
+          cannon: ['off', 'none'],
+          crashcat: ['on', 'castShape'],
           havok: ['on', 'HP_World_ShapeCastWithCollector'],
           jolt: ['on', 'CastShape'],
           physx: ['on', 'sweep'],
@@ -648,6 +725,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'contactTest'],
           box3d: ['on', 'b3World_OverlapShape'],
+          cannon: ['part', 'aabbQuery: bounding boxes only'],
+          crashcat: ['on', 'collideShape'],
           havok: ['on', 'HP_World_ShapeProximityWithCollector'],
           jolt: ['on', 'CollideShape'],
           physx: ['on', 'overlap'],
@@ -660,6 +739,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['off', 'none'],
           box3d: ['part', 'b3Shape_GetClosestPoint, one shape at a time'],
+          cannon: ['off', 'none'],
+          crashcat: ['part', 'collidePoint: overlap only'],
           havok: ['on', 'HP_World_PointProximityWithCollector'],
           jolt: ['part', 'CollidePoint: overlap only'],
           physx: ['part', 'PxGeometryQuery.pointDistance, one shape at a time'],
@@ -677,6 +758,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['part', 'btKinematicCharacterController, basic'],
           box3d: ['part', 'parts only: b3World_CastMover, b3SolvePlanes'],
+          cannon: ['off', 'none'],
+          crashcat: ['on', 'kcc: slopes, steps, pushing bodies'],
           havok: ['off', 'none: Babylon.js builds one in JavaScript on shape casts'],
           jolt: ['on', 'CharacterVirtual'],
           physx: ['on', 'PxCapsuleController'],
@@ -689,6 +772,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'btPoint2Point, btFixed, btHinge, btSliderConstraint'],
           box3d: ['on', 'spherical, weld, revolute, prismatic joints'],
+          cannon: ['part', 'PointToPoint, Lock, Hinge; no slider'],
+          crashcat: ['on', 'point, fixed, hinge, slider constraints'],
           havok: ['on', 'one 6-axis HP_Constraint, set up for each kind'],
           jolt: ['on', 'Point, Fixed, Hinge, SliderConstraint'],
           physx: ['on', 'PxSpherical, Fixed, Revolute, PrismaticJoint'],
@@ -701,6 +786,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'btRaycastVehicle'],
           box3d: ['off', 'none'],
+          cannon: ['on', 'RaycastVehicle'],
+          crashcat: ['off', 'none'],
           havok: ['off', 'none'],
           jolt: ['on', 'VehicleConstraint: wheeled, tracked, motorcycle'],
           physx: ['on', 'Vehicle2: EngineDriveVehicle'],
@@ -713,6 +800,8 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         cells: {
           ammo: ['on', 'btIDebugDraw'],
           box3d: ['on', 'b3World_Draw'],
+          cannon: ['part', 'separate cannon-es-debugger package'],
+          crashcat: ['on', 'debug: line segments for every body'],
           havok: ['part', 'shape meshes only: HP_Shape_CreateDebugDisplayGeometry'],
           jolt: ['off', 'not in this build'],
           physx: ['on', 'getRenderBuffer'],
@@ -738,13 +827,12 @@ const FEATURE_MAP: readonly { readonly group: string; readonly rows: readonly Fe
         name: 'Several threads',
         genesys: 'Not used: one thread',
         fromCaps: (c) => c.threads > 1,
-        capsNote: { box3d: 'box3d.js also ships a multithreaded build, not tested here' },
       },
     ],
   },
 ];
 
-const FAMILY_KEYS: readonly FamilyKey[] = ['ammo', 'box3d', 'havok', 'jolt', 'physx', 'rapier'];
+const FAMILY_KEYS: readonly FamilyKey[] = ['ammo', 'box3d', 'cannon', 'crashcat', 'havok', 'jolt', 'physx', 'rapier'];
 const FEATURE_ROWS = FEATURE_MAP.flatMap((g) => g.rows);
 
 function featureCell(row: FeatureRow, f: FamilyKey): readonly [Mark, string] {
@@ -813,7 +901,7 @@ const altClass = (m: Machine): string => (m === primary ? '' : ' alt');
 function stepChart(): string {
   const X0 = multi ? 200 : 185;
   // The axis runs from 0.1 ms to the power of ten above the slowest step, at least 100 ms.
-  const slowest = Math.max(...allResults.map((r) => stepStats(r).max));
+  const slowest = Math.max(...allResults.filter((r) => !r.tooSlow && r.runs.length > 0).map((r) => stepStats(r).max));
   const top = 10 ** Math.max(2, Math.ceil(Math.log10(slowest)));
   const DEC = (815 - X0) / (Math.log10(top) + 1);
   const x = (v: number): number => X0 + DEC * (Math.log10(Math.min(Math.max(v, 0.1), top)) + 1);
@@ -859,7 +947,13 @@ function stepChart(): string {
         if (multi) g.push(`<text class="s" x="${X0 - 10}" y="${(cy + 4).toFixed(0)}" text-anchor="end">${mtag(m)}</text>`);
         const r = result(fx, e, m);
         if (!r) {
-          if (multi) g.push(`<text class="s" x="${X0 + 6}" y="${(cy + 4).toFixed(0)}">not run</text>`);
+          const slow = anyResult(fx, e, m)?.tooSlow;
+          const fail = failure(fx, e, m);
+          if (slow) {
+            g.push(`<text class="s num-bad" x="${X0 + 6}" y="${(cy + 4).toFixed(0)}">too slow: stopped after ${slow.budgetSeconds} s, about ${ms(slow.msPerStep)} ms per step</text>`);
+          } else if (fail) {
+            g.push(`<text class="s num-bad" x="${X0 + 6}" y="${(cy + 4).toFixed(0)}">failed: ${esc(fail.reason)}</text>`);
+          } else if (multi) g.push(`<text class="s" x="${X0 + 6}" y="${(cy + 4).toFixed(0)}">not run</text>`);
           return;
         }
         const s = stepStats(r);
@@ -887,7 +981,9 @@ function stepChart(): string {
   );
   const aria = `Step time of ${engines.length} engine builds on ${fixtures.length} scenes${
     multi ? `, one row per machine (${machines.map((m) => m.key).join(', ')})` : ''
-  }, log scale from 0.1 to ${top} ms: median, 95th and 99th percentile, and slowest step.${over.length ? ` Slowest step over one frame: ${over.join('; ')}.` : ''}`;
+  }, log scale from 0.1 to ${top} ms: median, 95th and 99th percentile, and slowest step.${over.length ? ` Slowest step over one frame: ${over.join('; ')}.` : ''}${
+    tooSlowRuns().length ? ` Too slow to finish: ${tooSlowRuns().join('; ')}.` : ''
+  }${failedRuns().length ? ` Could not run: ${failedRuns().join('; ')}.` : ''}`;
   const icon = (w: number, body: string): string => `<svg width="${w}" height="14" style="display:inline;margin-right:5px;vertical-align:-2px;width:${w}px">${body}</svg>`;
   const machineKeys = multi
     ? `
@@ -918,6 +1014,23 @@ function stepChart(): string {
   </figure>`;
 }
 
+/** Runs that stopped at the time budget, as "engine on scene" phrases grouped by engine. */
+function tooSlowRuns(): string[] {
+  return machines.flatMap((m) =>
+    engines
+      .map((e) => ({ e, fxs: fixtures.filter((fx) => anyResult(fx, e, m)?.tooSlow) }))
+      .filter((x) => x.fxs.length > 0)
+      .map((x) => `${code(x.e)} on ${list(x.fxs.map(code))}${multi ? ` (machine ${m.key})` : ''}`),
+  );
+}
+/** Pairs whose process failed, as "engine on scene: reason" phrases. */
+function failedRuns(): string[] {
+  return machines.flatMap((m) =>
+    (m.bench.failures ?? []).map((f) => `${code(f.engine)} on ${code(f.fixture)} ${esc(f.reason)}${multi ? ` (machine ${m.key})` : ''}`),
+  );
+}
+const budgetSeconds = (): number => allResults.find((r) => r.tooSlow)?.tooSlow?.budgetSeconds ?? 0;
+
 function stepText(): string {
   const perScene = fixtures.map((fx) => {
     const present = engines.filter((e) => result(fx, e));
@@ -935,6 +1048,7 @@ function stepText(): string {
       return { fx, over, all: over.length === present.length };
     })
     .filter((s) => s.over.length > 0);
+  const slow = tooSlowRuns();
   const p = [
     `<p>Fastest median: ${list(wins)}. On ${code(biggest)}, the biggest scene, the spread is ${(slowestBig.m / fastestBig.m).toFixed(1)} times, from ${ms(fastestBig.m)} ms to ${ms(slowestBig.m)} ms.</p>`,
   ];
@@ -947,6 +1061,12 @@ function stepText(): string {
         )}. A lone slow step can also be a pause of Node's garbage collector, so a high p99 matters more than one slowest step.</p>`
       : '<p>No engine had a step longer than one frame on any scene.</p>',
   );
+  if (failedRuns().length) p.push(`<p>Could not run: ${list(failedRuns())}.</p>`);
+  if (slow.length) {
+    p.push(
+      `<p>A run stops when it takes longer than ${budgetSeconds()} s. Too slow to finish, so not timed: ${list(slow)}.</p>`,
+    );
+  }
   return p.join('\n  ');
 }
 
@@ -977,7 +1097,7 @@ function machineCompare(m: Machine): string {
 
 function loadChart(): string {
   const range = (e: string, m: Machine): { lo: number; hi: number } | undefined => {
-    const v = fixtures.map((fx) => result(fx, e, m)?.loadMs).filter((x): x is number => x !== undefined);
+    const v = fixtures.map((fx) => anyResult(fx, e, m)?.loadMs).filter((x): x is number => x !== undefined);
     return v.length ? { lo: Math.min(...v), hi: Math.max(...v) } : undefined;
   };
   const order = [...engines].sort((a, b) => (range(b, primary)?.hi ?? 0) - (range(a, primary)?.hi ?? 0));
@@ -1119,7 +1239,15 @@ function mustMatchText(): string {
       return [`${code(e)} on ${code(fx)}: ${list(names.map((n) => what[n]!))} gave a different result, from step ${step}`];
     }),
   );
-  return misses.length ? `<p>Checks that should always match but did not: ${misses.join('; ')}.</p>` : '';
+  const slow = detEngines
+    .map((e) => ({ e, fxs: fixtures.filter((fx) => comparison(e, fx, 'same-process')?.note?.startsWith('too slow')) }))
+    .filter((x) => x.fxs.length > 0)
+    .map((x) => `${code(x.e)} on ${list(x.fxs.map(code))}`);
+  return [
+    misses.length ? `<p>Checks that should always match but did not: ${misses.join('; ')}.</p>` : '',
+    slow.length ? `<p>Not checked, because one run took longer than the time limit: ${list(slow)}.</p>` : '',
+    det.failures?.length ? `<p>Could not run: ${list(det.failures.map((f) => `${code(f.engine)} on ${code(f.fixture)} (${esc(f.reason)})`))}.</p>` : '',
+  ].join('');
 }
 
 function twinsText(): string {
@@ -1206,9 +1334,12 @@ function fullTable(): string {
   const lines = machines.flatMap((m) =>
     fixtures.flatMap((fx) =>
       engines
-        .map((e) => result(fx, e, m))
+        .map((e) => anyResult(fx, e, m))
         .filter((r): r is BenchResult => !!r)
         .map((r) => {
+          if (r.tooSlow || r.runs.length === 0) {
+            return `${multi ? m.key.padEnd(3) : ''}${fx.padEnd(17)}${r.engine.padEnd(21)}${r.loadMs.toFixed(1).padStart(8)}  ${slowNote(r)}`;
+          }
           const s = stepStats(r);
           return `${multi ? m.key.padEnd(3) : ''}${fx.padEnd(17)}${r.engine.padEnd(21)}${r.loadMs.toFixed(1).padStart(8)}${med(r, (x) => x.buildMs).toFixed(2).padStart(10)}${s.median
           .toFixed(3)
@@ -1322,13 +1453,13 @@ ${
   <h2 id="bench-method">How the benchmark runs</h2>
   <p>Each engine and scene pair runs in its own Node process, so one engine cannot slow down another. The scene is built and run ${runs} times, and the report shows the middle value.</p>
   <div class="flow">
-    <div class="stage"><div class="when">Load</div><h3>Start the engine</h3>Load, compile and start the WebAssembly module. Once per process.</div>
+    <div class="stage"><div class="when">Load</div><h3>Start the engine</h3>Load the engine; compile and start its WebAssembly module, if it has one. Once per process.</div>
     <div class="stage"><div class="when">Build</div><h3>Create the scene</h3>Make a world and add every body.</div>
     <div class="stage"><div class="when">Warm up</div><h3>${warmup} steps, not timed</h3>Lets the JavaScript compiler and the first contacts settle.</div>
     <div class="stage"><div class="when">Measure</div><h3>Time every step</h3>One step, then read back every position and rotation, timed apart.</div>
     <div class="stage"><div class="when">Check</div><h3>Hash the end state</h3>All ${runs} runs must end in the same state ("runs agree").</div>
   </div>
-  <p style="margin-top:14px">"Step time" is the time of one physics step of 1/60 s. A game at 60 frames per second has 16.7 ms for everything in a frame, so physics should take only part of that. Multithreaded builds use more than one CPU core for that time.</p>
+  <p style="margin-top:14px">"Step time" is the time of one physics step of 1/60 s. A game at 60 frames per second has 16.7 ms for everything in a frame, so physics should take only part of that. Multithreaded builds use more than one CPU core for that time. A run that takes longer than ${budgetSeconds() || 180} s stops, and its row says "too slow".</p>
 
   <h2 id="step-time">Step time by scene</h2>
   <p>Each row shows how long one step takes for one engine on one scene: the typical step, the slow ones, and the slowest. The scale is logarithmic, so each grid line is 10 times the one before, and the small scenes and the big one fit on one chart.</p>
@@ -1388,15 +1519,15 @@ ${
     <div class="card warn">
       <h3>Open questions</h3>
       <ul>
-        <li>Multithreaded builds of Box3D and PhysX, and other thread counts for Jolt.</li>
-        <li>Save and restore for PhysX, Ammo, Havok and Box3D (needed for rollback networking).</li>
+        <li>A multithreaded build of PhysX: its npm package ships none, so it would need its own WebAssembly build. Other thread counts for Jolt and Box3D.</li>
+        <li>Save and restore for ${list([...new Set(engines.filter((e) => !caps(e).snapshot).map((e) => family(e).name))])} (needed for rollback networking).</li>
         <li>Engines with sleeping bodies turned on, as most games use them.</li>
       </ul>
     </div>
   </div>
 
   <h2 id="rerun">Running it again</h2>
-  <p>The benchmark and determinism commands write reports to <code>results/</code>. <code>pnpm report --update</code> copies the newest ones to <code>docs/data/machines/&lt;machine&gt;/</code> and rebuilds this page from every machine folder. To add a machine, run the same three commands on it and commit its folder; its determinism check compares with the golden files already in the repo.</p>
+  <p>The benchmark and determinism commands write reports to <code>results/</code>. <code>pnpm report --update</code> copies the newest ones to <code>docs/data/machines/&lt;machine&gt;/</code> and rebuilds this page from every machine folder; with <code>--merge</code> it adds a run of a few engines to the results already there. To add a machine, run the same three commands on it and commit its folder; its determinism check compares with the golden files already in the repo.</p>
   <figure>
 <pre>pnpm bench --out results/bench.json     # every engine on every scene, ${runs} runs each
 pnpm determinism                        # every check; exits with code 1 on a must-match failure

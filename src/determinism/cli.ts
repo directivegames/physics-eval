@@ -1,5 +1,5 @@
 /**
- * pnpm determinism [--engine all] [--fixture all] [--count N] [--steps N] [--every 30] [--update-golden]
+ * pnpm determinism [--engine all] [--fixture all] [--count N] [--steps N] [--every 30] [--machine name] [--update-golden]
  *
  * For each engine x fixture pair:
  * - in a child process: reference run + same-process, snapshot-restore and insertion-order checks;
@@ -16,7 +16,7 @@ import { maxPositionError } from '../core/hash.ts';
 import { TRANSFORM_STRIDE } from '../core/types.ts';
 import { resolveEngineKeys } from '../engines/registry.ts';
 import { resolveFixtureIds } from '../fixtures/index.ts';
-import { hostInfo, parseArgs, REPO_ROOT, runInChild, type HostInfo } from '../node/spawn.ts';
+import { hostInfo, machineId, parseArgs, REPO_ROOT, runInChild, type HostInfo } from '../node/spawn.ts';
 import { compareTraces, type Comparison, type DeterminismOptions, type DeterminismResult } from './determinism.ts';
 
 interface Golden {
@@ -78,7 +78,7 @@ const summary = rows.map(({ result, comparisons }) => ({
 }));
 fs.writeFileSync(
   out.replace(/\.md$/, '.json'),
-  JSON.stringify({ host, date: new Date().toISOString(), checkpointEvery, rows: summary }, null, 2),
+  JSON.stringify({ machine: machineId(host, args.get('machine')), host, date: new Date().toISOString(), checkpointEvery, rows: summary }, null, 2),
 );
 process.stdout.write(`Wrote ${path.relative(REPO_ROOT, out)} and .json\n`);
 process.exit(failed ? 1 : 0);

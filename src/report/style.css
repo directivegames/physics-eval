@@ -106,6 +106,11 @@
   .dot.on { background: var(--good); }
   .dot.off { border: 1.5px solid var(--line); }
   .dot.bad { background: var(--bad); }
+  .dot.part { border: 1.5px solid var(--warn); background: linear-gradient(90deg, var(--warn) 50%, transparent 50%); }
+  .fmap td.use, .fmap th.use { text-align: left; color: var(--muted); font-size: 13px; min-width: 220px; }
+  .fmap td:first-child { min-width: 180px; }
+  .fmap tr.grp td { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding-top: 14px; text-align: left; }
+  .fmap tr.total td { font-weight: 600; border-top: 2px solid var(--line); }
   .num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .best { color: var(--good); font-weight: 700; }
   .worst { color: var(--bad); font-weight: 700; }

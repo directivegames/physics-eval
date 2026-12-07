@@ -1,6 +1,6 @@
 /**
  * pnpm bench [--engine rapier,jolt|all] [--fixture pile,pyramid|all] [--count N] [--seed N]
- *            [--runs 3] [--warmup 60] [--steps N] [--out results/bench.json]
+ *            [--runs 3] [--warmup 60] [--steps N] [--machine name] [--out results/bench.json]
  *
  * Runs every engine x fixture pair in its own Node process and writes JSON and Markdown reports.
  */
@@ -10,7 +10,7 @@ import type { FixtureParams } from '../core/fixture.ts';
 import { median } from '../core/stats.ts';
 import { resolveEngineKeys } from '../engines/registry.ts';
 import { resolveFixtureIds } from '../fixtures/index.ts';
-import { hostInfo, parseArgs, REPO_ROOT, runInChild } from '../node/spawn.ts';
+import { hostInfo, machineId, parseArgs, REPO_ROOT, runInChild } from '../node/spawn.ts';
 import type { BenchOptions, BenchResult } from './benchmark.ts';
 
 const args = parseArgs(process.argv.slice(2));
@@ -43,7 +43,8 @@ const host = hostInfo();
 const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 const out = path.resolve(REPO_ROOT, args.get('out') ?? `results/bench-${host.platform}-${host.arch}-${stamp}.json`);
 fs.mkdirSync(path.dirname(out), { recursive: true });
-fs.writeFileSync(out, JSON.stringify({ host, date: new Date().toISOString(), results }, null, 2));
+const machine = machineId(host, args.get('machine'));
+fs.writeFileSync(out, JSON.stringify({ machine, host, date: new Date().toISOString(), results }, null, 2));
 const markdown = toMarkdown(results, host);
 fs.writeFileSync(out.replace(/\.json$/, '.md'), markdown);
 process.stdout.write(`\n${markdown}\nWrote ${path.relative(REPO_ROOT, out)} and .md\n`);

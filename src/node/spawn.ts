@@ -54,6 +54,23 @@ export function hostInfo(): HostInfo {
   };
 }
 
+/**
+ * A short, stable name for a machine, from its CPU model and OS: `12th-gen-intel-core-i9-12900h-win32`.
+ * Results are filed under it, so runs from several machines can sit side by side in the report.
+ * `--machine <name>` replaces it (for example when two machines have the same CPU).
+ */
+export function machineId(host: HostInfo, override?: string): string {
+  const slug = (s: string): string =>
+    s
+      .toLowerCase()
+      .replace(/\((r|tm)\)/g, '')
+      .replace(/@.*$/, '')
+      .replace(/\b(cpu|processor)\b/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  return override ? slug(override) : `${slug(host.cpu)}-${host.platform}`;
+}
+
 /** Minimal `--name value` / `--flag` parser. */
 export function parseArgs(argv: readonly string[]): Map<string, string> {
   const args = new Map<string, string>();

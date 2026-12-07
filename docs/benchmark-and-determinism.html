@@ -174,10 +174,10 @@
   <ul class="context">
     <li>This page compares 8 physics engines that run in the browser and in Node, as WebAssembly or as plain JavaScript: Ammo (Bullet 2), Box3D, cannon-es, crashcat, Havok, Jolt, PhysX and Rapier. 14 builds in all.</li>
     <li>Every engine runs the same 6 test scenes through one shared interface, so the numbers measure the engine and not the glue code.</li>
-    <li>Speed on machine A: on the biggest scene (10005 bodies) <code>jolt/wasm-mt</code> is the fastest at 8.98 ms per step, and <code>crashcat/js</code> the slowest at 256 ms, 28.5 times slower. <code>cannon/js</code> could not finish it.</li>
+    <li>Speed on machine A: on the biggest scene (10005 bodies) <code>jolt/wasm-mt</code> is the fastest at 8.78 ms per step, and <code>crashcat/js</code> the slowest at 268 ms, 30.5 times slower. <code>cannon/js</code> could not finish it.</li>
     <li>Machines: the benchmark ran on 2 machines, A (12th Gen Intel(R) Core(TM) i9-12900H, win32) and B (Apple M1 Max, darwin). Each chart shows them side by side.</li>
     <li>Features: the Genesys engine uses 24 physics features today. How many each web build fully offers: Rapier 22, Jolt 18, PhysX 18, crashcat 17, Box3D 15, Ammo (Bullet 2) 14, Havok 14 and cannon-es 8.</li>
-    <li>Threads help on the biggest scene: Box3D with 5 threads steps it in 13.3 ms, against 55.6 ms on one thread; Jolt with 5 threads steps it in 8.98 ms, against 52.3 ms on one thread.</li>
+    <li>Threads help on the biggest scene: Box3D with 5 threads steps it in 15.8 ms, against 53.0 ms on one thread; Jolt with 5 threads steps it in 8.78 ms, against 57.8 ms on one thread.</li>
     <li>Repeatability: 12 of 14 engines give exactly the same result when a scene is run again. Not <code>crashcat/js</code> on <code>pyramid</code> and <code>jolt/wasm-mt</code> on <code>pile-10k</code>.</li>
     <li>Every engine gives a different result when the same bodies are added in a different order, on at least one scene (only <code>box3d/wasm</code> on dominoes, <code>box3d/wasm-mt</code> on dominoes, <code>cannon/js</code> on pile and <code>cannon/js</code> on dominoes kept the same result). Every peer of a networked game must add bodies in the same order.</li>
     <li>Same result on machine B as on A: 10 of 11 builds on every scene. The others: <code>jolt/wasm-mt</code> (changes between runs on pile-10k).</li>
@@ -208,22 +208,22 @@
     <table class="matrix">
       <thead><tr><th>Key</th><th>Engine</th><th>Version</th><th style="text-align:left">What is different</th><th>Written in</th><th>License</th><th class="num">Threads</th><th class="num">Load ms</th></tr></thead>
       <tbody>
-        <tr><td><code class="eng ec1">ammo/wasm</code></td><td>Ammo (Bullet 2)</td><td>1.1.0</td><td style="text-align:left">Default build</td><td>C++</td><td>zlib</td><td class="num">1</td><td class="num">46.4</td></tr>
-        <tr><td><code class="eng ec2">box3d/wasm</code></td><td>Box3D</td><td>0.1.0</td><td style="text-align:left">Single-threaded build (box3d.js)</td><td>C</td><td>MIT</td><td class="num">1</td><td class="num">39.4</td></tr>
-        <tr><td><code class="eng ec3">box3d/wasm-mt</code></td><td>Box3D</td><td>0.1.0</td><td style="text-align:left">Multithreaded build (WASM threads)</td><td>C</td><td>MIT</td><td class="num">5</td><td class="num">572</td></tr>
-        <tr><td><code class="eng ec4">cannon/js</code></td><td>cannon-es</td><td>0.20.0</td><td style="text-align:left">Plain JavaScript, no WebAssembly</td><td>JavaScript</td><td>MIT</td><td class="num">1</td><td class="num">132</td></tr>
-        <tr><td><code class="eng ec5">crashcat/js</code></td><td>crashcat</td><td>0.0.5</td><td style="text-align:left">Plain TypeScript modelled on Jolt, no WebAssembly</td><td>TypeScript</td><td>MIT</td><td class="num">1</td><td class="num">59.3</td></tr>
-        <tr><td><code class="eng ec6">havok/wasm</code></td><td>Havok</td><td>1.3.14</td><td style="text-align:left">The build Babylon.js ships</td><td>C++</td><td>MIT (binary only)</td><td class="num">1</td><td class="num">27.6</td></tr>
-        <tr><td><code class="eng ec7">jolt/wasm</code></td><td>Jolt</td><td>1.1.2</td><td style="text-align:left">Single-threaded build</td><td>C++</td><td>MIT</td><td class="num">1</td><td class="num">535</td></tr>
-        <tr><td><code class="eng ec8">jolt/wasm-mt</code></td><td>Jolt</td><td>1.1.2</td><td style="text-align:left">Multithreaded build (WASM threads)</td><td>C++</td><td>MIT</td><td class="num">5</td><td class="num">2787</td></tr>
-        <tr><td><code class="eng ec9">physx/pgs</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">PGS solver (older, simpler)</td><td>C++</td><td>BSD-3-Clause</td><td class="num">1</td><td class="num">154</td></tr>
-        <tr><td><code class="eng ec10">physx/tgs</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">TGS solver (newer, steadier stacks)</td><td>C++</td><td>BSD-3-Clause</td><td class="num">1</td><td class="num">149</td></tr>
-        <tr><td><code class="eng ec11">physx/tgs-det</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">TGS with the &quot;enhanced determinism&quot; flag</td><td>C++</td><td>BSD-3-Clause</td><td class="num">1</td><td class="num">148</td></tr>
-        <tr><td><code class="eng ec12">rapier/compat</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Default build</td><td>Rust</td><td>Apache-2.0</td><td class="num">1</td><td class="num">59.8</td></tr>
-        <tr><td><code class="eng ec13">rapier/deterministic</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Promises the same result on every machine</td><td>Rust</td><td>Apache-2.0</td><td class="num">1</td><td class="num">59.1</td></tr>
-        <tr><td><code class="eng ec14">rapier/simd</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Uses the CPU's vector instructions (SIMD)</td><td>Rust</td><td>Apache-2.0</td><td class="num">1</td><td class="num">63.5</td></tr>
+        <tr><td><code class="eng ec1">ammo/wasm</code></td><td>Ammo (Bullet 2)</td><td>1.1.0</td><td style="text-align:left">Default build</td><td>C++</td><td>zlib</td><td class="num">1</td><td class="num">30.2</td></tr>
+        <tr><td><code class="eng ec2">box3d/wasm</code></td><td>Box3D</td><td>0.1.0</td><td style="text-align:left">Single-threaded build (box3d.js)</td><td>C</td><td>MIT</td><td class="num">1</td><td class="num">31.8</td></tr>
+        <tr><td><code class="eng ec3">box3d/wasm-mt</code></td><td>Box3D</td><td>0.1.0</td><td style="text-align:left">Multithreaded build (WASM threads)</td><td>C</td><td>MIT</td><td class="num">5</td><td class="num">148</td></tr>
+        <tr><td><code class="eng ec4">cannon/js</code></td><td>cannon-es</td><td>0.20.0</td><td style="text-align:left">Plain JavaScript, no WebAssembly</td><td>JavaScript</td><td>MIT</td><td class="num">1</td><td class="num">38.0</td></tr>
+        <tr><td><code class="eng ec5">crashcat/js</code></td><td>crashcat</td><td>0.0.5</td><td style="text-align:left">Plain TypeScript modelled on Jolt, no WebAssembly</td><td>TypeScript</td><td>MIT</td><td class="num">1</td><td class="num">25.5</td></tr>
+        <tr><td><code class="eng ec6">havok/wasm</code></td><td>Havok</td><td>1.3.14</td><td style="text-align:left">The build Babylon.js ships</td><td>C++</td><td>MIT (binary only)</td><td class="num">1</td><td class="num">21.8</td></tr>
+        <tr><td><code class="eng ec7">jolt/wasm</code></td><td>Jolt</td><td>1.1.2</td><td style="text-align:left">Single-threaded build</td><td>C++</td><td>MIT</td><td class="num">1</td><td class="num">74.6</td></tr>
+        <tr><td><code class="eng ec8">jolt/wasm-mt</code></td><td>Jolt</td><td>1.1.2</td><td style="text-align:left">Multithreaded build (WASM threads)</td><td>C++</td><td>MIT</td><td class="num">5</td><td class="num">268</td></tr>
+        <tr><td><code class="eng ec9">physx/pgs</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">PGS solver (older, simpler)</td><td>C++</td><td>BSD-3-Clause</td><td class="num">1</td><td class="num">112</td></tr>
+        <tr><td><code class="eng ec10">physx/tgs</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">TGS solver (newer, steadier stacks)</td><td>C++</td><td>BSD-3-Clause</td><td class="num">1</td><td class="num">113</td></tr>
+        <tr><td><code class="eng ec11">physx/tgs-det</code></td><td>PhysX</td><td>5.12.0</td><td style="text-align:left">TGS with the &quot;enhanced determinism&quot; flag</td><td>C++</td><td>BSD-3-Clause</td><td class="num">1</td><td class="num">109</td></tr>
+        <tr><td><code class="eng ec12">rapier/compat</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Default build</td><td>Rust</td><td>Apache-2.0</td><td class="num">1</td><td class="num">61.3</td></tr>
+        <tr><td><code class="eng ec13">rapier/deterministic</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Promises the same result on every machine</td><td>Rust</td><td>Apache-2.0</td><td class="num">1</td><td class="num">60.2</td></tr>
+        <tr><td><code class="eng ec14">rapier/simd</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Uses the CPU's vector instructions (SIMD)</td><td>Rust</td><td>Apache-2.0</td><td class="num">1</td><td class="num">63.6</td></tr>
       </tbody>
-      <tfoot><tr><td colspan="8">"Load ms" is the median time to load and start the engine in a new process. Some load times on machines A and B are too high: they were measured under the tsx loader, which rewrote each engine's JavaScript as it loaded. Jolt was slowed most, because its file is 3 MB and the threaded build loads it again in each of its 16 worker threads. Running the benchmark again on those machines fixes this. Havok is free to use but ships as a binary only.</td></tr></tfoot>
+      <tfoot><tr><td colspan="8">"Load ms" is the median time to load and start the engine in a new process. Some load times on machine B are too high: they were measured under the tsx loader, which rewrote each engine's JavaScript as it loaded. Jolt was slowed most, because its file is 3 MB and the threaded build loads it again in each of its 16 worker threads. Running the benchmark again on that machine fixes this. Havok is free to use but ships as a binary only.</td></tr></tfoot>
     </table>
   </div>
 
@@ -313,7 +313,7 @@
   <h2 id="step-time">Step time by scene</h2>
   <p>Each row shows how long one step takes for one engine on one scene: the typical step, the slow ones, and the slowest. The scale is logarithmic, so each grid line is 10 times the one before, and the small scenes and the big one fit on one chart.</p>
   <figure>
-    <div class="wide"><svg viewBox="0 0 960 3678" role="img" aria-label="Step time of 14 engine builds on 6 scenes, one row per machine (A, B), log scale from 0.1 to 1000 ms: median, 95th and 99th percentile, and slowest step. Slowest step over one frame: cannon/js and crashcat/js on pile (machine A); ammo/wasm, box3d/wasm, crashcat/js and havok/wasm on convex-pile (machine A); ammo/wasm, box3d/wasm, box3d/wasm-mt, crashcat/js, havok/wasm, jolt/wasm, jolt/wasm-mt, physx/pgs, physx/tgs, physx/tgs-det, rapier/compat, rapier/deterministic and rapier/simd on pile-10k (machine A); box3d/wasm, jolt/wasm and jolt/wasm-mt on convex-pile (machine B); ammo/wasm, box3d/wasm, havok/wasm, jolt/wasm, physx/pgs, physx/tgs, physx/tgs-det, rapier/compat, rapier/deterministic and rapier/simd on pile-10k (machine B). Too slow to finish: &lt;code&gt;cannon/js&lt;/code&gt; on &lt;code&gt;convex-pile&lt;/code&gt; (machine A). Could not run: &lt;code&gt;cannon/js&lt;/code&gt; on &lt;code&gt;pile-10k&lt;/code&gt; ran out of JavaScript memory (machine A).">
+    <div class="wide"><svg viewBox="0 0 960 3678" role="img" aria-label="Step time of 14 engine builds on 6 scenes, one row per machine (A, B), log scale from 0.1 to 1000 ms: median, 95th and 99th percentile, and slowest step. Slowest step over one frame: cannon/js on pyramid (machine A); cannon/js, crashcat/js and rapier/deterministic on pile (machine A); ammo/wasm, box3d/wasm, crashcat/js and physx/tgs on convex-pile (machine A); ammo/wasm, box3d/wasm, box3d/wasm-mt, crashcat/js, havok/wasm, jolt/wasm, physx/pgs, physx/tgs, physx/tgs-det, rapier/compat, rapier/deterministic and rapier/simd on pile-10k (machine A); box3d/wasm, jolt/wasm and jolt/wasm-mt on convex-pile (machine B); ammo/wasm, box3d/wasm, havok/wasm, jolt/wasm, physx/pgs, physx/tgs, physx/tgs-det, rapier/compat, rapier/deterministic and rapier/simd on pile-10k (machine B). Too slow to finish: &lt;code&gt;cannon/js&lt;/code&gt; on &lt;code&gt;convex-pile&lt;/code&gt; (machine A). Could not run: &lt;code&gt;cannon/js&lt;/code&gt; on &lt;code&gt;pile-10k&lt;/code&gt; ran out of JavaScript memory (machine A).">
       <line class="grid" x1="200.0" y1="14" x2="200.0" y2="3644"/>
       <text class="s" x="200.0" y="3662" text-anchor="middle">0.1</text>
       <line class="grid-minor" x1="246.3" y1="14" x2="246.3" y2="3644"/>
@@ -348,15 +348,15 @@
       <text class="s m lbl ec1" x="174" y="52" text-anchor="end">ammo/wasm</text>
       <text class="s" x="190" y="52" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec1" x1="343.6" y1="48" x2="377.2" y2="48"/>
-      <rect class="iqr ec1" x="320.8" y="44" width="22.8" height="8" rx="2"/>
-      <line class="p99 ec1" x1="354.0" y1="42" x2="354.0" y2="54"/>
-      <circle class="mx ec1" cx="377.2" cy="48" r="3.5"/>
-      <circle class="med ec1" cx="320.8" cy="48" r="4"/>
+      <line class="whisk ec1" x1="347.7" y1="48" x2="369.8" y2="48"/>
+      <rect class="iqr ec1" x="321.8" y="44" width="25.9" height="8" rx="2"/>
+      <line class="p99 ec1" x1="356.4" y1="42" x2="356.4" y2="54"/>
+      <circle class="mx ec1" cx="369.8" cy="48" r="3.5"/>
+      <circle class="med ec1" cx="321.8" cy="48" r="4"/>
       </g>
-      <text class="s" x="890" y="52" text-anchor="end">0.61</text>
+      <text class="s" x="890" y="52" text-anchor="end">0.62</text>
       <text class="s" x="898" y="52" text-anchor="middle">·</text>
-      <text class="s" x="950" y="52" text-anchor="end">1.4</text>
+      <text class="s" x="950" y="52" text-anchor="end">1.3</text>
       <text class="s" x="190" y="68" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec1" x1="350.2" y1="64" x2="364.4" y2="64"/>
@@ -371,15 +371,15 @@
       <text class="s m lbl ec2" x="174" y="92" text-anchor="end">box3d/wasm</text>
       <text class="s" x="190" y="92" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec2" x1="345.0" y1="88" x2="414.9" y2="88"/>
-      <rect class="iqr ec2" x="315.8" y="84" width="29.2" height="8" rx="2"/>
-      <line class="p99 ec2" x1="364.0" y1="82" x2="364.0" y2="94"/>
-      <circle class="mx ec2" cx="414.9" cy="88" r="3.5"/>
-      <circle class="med ec2" cx="315.8" cy="88" r="4"/>
+      <line class="whisk ec2" x1="346.7" y1="88" x2="387.8" y2="88"/>
+      <rect class="iqr ec2" x="316.9" y="84" width="29.8" height="8" rx="2"/>
+      <line class="p99 ec2" x1="357.8" y1="82" x2="357.8" y2="94"/>
+      <circle class="mx ec2" cx="387.8" cy="88" r="3.5"/>
+      <circle class="med ec2" cx="316.9" cy="88" r="4"/>
       </g>
-      <text class="s" x="890" y="92" text-anchor="end">0.57</text>
+      <text class="s" x="890" y="92" text-anchor="end">0.58</text>
       <text class="s" x="898" y="92" text-anchor="middle">·</text>
-      <text class="s" x="950" y="92" text-anchor="end">2.5</text>
+      <text class="s" x="950" y="92" text-anchor="end">1.7</text>
       <text class="s" x="190" y="108" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec2" x1="341.3" y1="104" x2="365.5" y2="104"/>
@@ -394,13 +394,13 @@
       <text class="s m lbl ec3" x="174" y="132" text-anchor="end">box3d/wasm-mt</text>
       <text class="s" x="190" y="132" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec3" x1="322.1" y1="128" x2="352.4" y2="128"/>
-      <rect class="iqr ec3" x="298.7" y="124" width="23.4" height="8" rx="2"/>
-      <line class="p99 ec3" x1="335.8" y1="122" x2="335.8" y2="134"/>
-      <circle class="mx ec3" cx="352.4" cy="128" r="3.5"/>
-      <circle class="med ec3" cx="298.7" cy="128" r="4"/>
+      <line class="whisk ec3" x1="314.9" y1="128" x2="355.2" y2="128"/>
+      <rect class="iqr ec3" x="289.0" y="124" width="25.9" height="8" rx="2"/>
+      <line class="p99 ec3" x1="330.8" y1="122" x2="330.8" y2="134"/>
+      <circle class="mx ec3" cx="355.2" cy="128" r="3.5"/>
+      <circle class="med ec3" cx="289.0" cy="128" r="4"/>
       </g>
-      <text class="s" x="890" y="132" text-anchor="end">0.44</text>
+      <text class="s" x="890" y="132" text-anchor="end">0.38</text>
       <text class="s" x="898" y="132" text-anchor="middle">·</text>
       <text class="s" x="950" y="132" text-anchor="end">1.0</text>
       <text class="s" x="190" y="148" text-anchor="end">B</text>
@@ -408,43 +408,43 @@
       <text class="s m lbl ec4" x="174" y="172" text-anchor="end">cannon/js</text>
       <text class="s" x="190" y="172" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec4" x1="493.2" y1="168" x2="527.1" y2="168"/>
-      <rect class="iqr ec4" x="464.5" y="164" width="28.7" height="8" rx="2"/>
-      <line class="p99 ec4" x1="508.8" y1="162" x2="508.8" y2="174"/>
-      <circle class="mx ec4" cx="527.1" cy="168" r="3.5"/>
-      <circle class="med ec4" cx="464.5" cy="168" r="4"/>
+      <line class="whisk ec4" x1="495.8" y1="168" x2="575.0" y2="168"/>
+      <rect class="iqr ec4" x="456.3" y="164" width="39.5" height="8" rx="2"/>
+      <line class="p99 ec4" x1="526.9" y1="162" x2="526.9" y2="174"/>
+      <circle class="mx-bad" cx="575.0" cy="168" r="3.5"/>
+      <circle class="med ec4" cx="456.3" cy="168" r="4"/>
       </g>
-      <text class="s" x="890" y="172" text-anchor="end">5.25</text>
+      <text class="s" x="890" y="172" text-anchor="end">4.64</text>
       <text class="s" x="898" y="172" text-anchor="middle">·</text>
-      <text class="s" x="950" y="172" text-anchor="end">13.4</text>
+      <text class="s num-bad" x="950" y="172" text-anchor="end">27.5</text>
       <text class="s" x="190" y="188" text-anchor="end">B</text>
       <text class="s" x="206" y="188">not run</text>
       <text class="s m lbl ec5" x="174" y="212" text-anchor="end">crashcat/js</text>
       <text class="s" x="190" y="212" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec5" x1="411.8" y1="208" x2="514.2" y2="208"/>
-      <rect class="iqr ec5" x="382.0" y="204" width="29.8" height="8" rx="2"/>
-      <line class="p99 ec5" x1="424.8" y1="202" x2="424.8" y2="214"/>
-      <circle class="mx ec5" cx="514.2" cy="208" r="3.5"/>
-      <circle class="med ec5" cx="382.0" cy="208" r="4"/>
+      <line class="whisk ec5" x1="425.1" y1="208" x2="519.0" y2="208"/>
+      <rect class="iqr ec5" x="392.0" y="204" width="33.1" height="8" rx="2"/>
+      <line class="p99 ec5" x1="485.5" y1="202" x2="485.5" y2="214"/>
+      <circle class="mx ec5" cx="519.0" cy="208" r="3.5"/>
+      <circle class="med ec5" cx="392.0" cy="208" r="4"/>
       </g>
-      <text class="s" x="890" y="212" text-anchor="end">1.53</text>
+      <text class="s" x="890" y="212" text-anchor="end">1.77</text>
       <text class="s" x="898" y="212" text-anchor="middle">·</text>
-      <text class="s" x="950" y="212" text-anchor="end">11.1</text>
+      <text class="s" x="950" y="212" text-anchor="end">11.9</text>
       <text class="s" x="190" y="228" text-anchor="end">B</text>
       <text class="s" x="206" y="228">not run</text>
       <text class="s m lbl ec6" x="174" y="252" text-anchor="end">havok/wasm</text>
       <text class="s" x="190" y="252" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec6" x1="314.7" y1="248" x2="343.1" y2="248"/>
-      <rect class="iqr ec6" x="280.5" y="244" width="34.2" height="8" rx="2"/>
-      <line class="p99 ec6" x1="326.9" y1="242" x2="326.9" y2="254"/>
-      <circle class="mx ec6" cx="343.1" cy="248" r="3.5"/>
-      <circle class="med ec6" cx="280.5" cy="248" r="4"/>
+      <line class="whisk ec6" x1="330.8" y1="248" x2="381.9" y2="248"/>
+      <rect class="iqr ec6" x="279.6" y="244" width="51.2" height="8" rx="2"/>
+      <line class="p99 ec6" x1="344.2" y1="242" x2="344.2" y2="254"/>
+      <circle class="mx ec6" cx="381.9" cy="248" r="3.5"/>
+      <circle class="med ec6" cx="279.6" cy="248" r="4"/>
       </g>
       <text class="s num-best" x="890" y="252" text-anchor="end">0.33</text>
       <text class="s" x="898" y="252" text-anchor="middle">·</text>
-      <text class="s" x="950" y="252" text-anchor="end">0.9</text>
+      <text class="s" x="950" y="252" text-anchor="end">1.5</text>
       <text class="s" x="190" y="268" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec6" x1="320.2" y1="264" x2="337.7" y2="264"/>
@@ -459,15 +459,15 @@
       <text class="s m lbl ec7" x="174" y="292" text-anchor="end">jolt/wasm</text>
       <text class="s" x="190" y="292" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec7" x1="377.5" y1="288" x2="435.1" y2="288"/>
-      <rect class="iqr ec7" x="356.2" y="284" width="21.3" height="8" rx="2"/>
-      <line class="p99 ec7" x1="412.2" y1="282" x2="412.2" y2="294"/>
-      <circle class="mx ec7" cx="435.1" cy="288" r="3.5"/>
-      <circle class="med ec7" cx="356.2" cy="288" r="4"/>
+      <line class="whisk ec7" x1="375.6" y1="288" x2="422.6" y2="288"/>
+      <rect class="iqr ec7" x="354.6" y="284" width="20.9" height="8" rx="2"/>
+      <line class="p99 ec7" x1="406.2" y1="282" x2="406.2" y2="294"/>
+      <circle class="mx ec7" cx="422.6" cy="288" r="3.5"/>
+      <circle class="med ec7" cx="354.6" cy="288" r="4"/>
       </g>
-      <text class="s" x="890" y="292" text-anchor="end">1.04</text>
+      <text class="s" x="890" y="292" text-anchor="end">1.01</text>
       <text class="s" x="898" y="292" text-anchor="middle">·</text>
-      <text class="s" x="950" y="292" text-anchor="end">3.4</text>
+      <text class="s" x="950" y="292" text-anchor="end">2.8</text>
       <text class="s" x="190" y="308" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec7" x1="377.3" y1="304" x2="423.4" y2="304"/>
@@ -482,15 +482,15 @@
       <text class="s m lbl ec8" x="174" y="332" text-anchor="end">jolt/wasm-mt</text>
       <text class="s" x="190" y="332" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec8" x1="319.2" y1="328" x2="343.0" y2="328"/>
-      <rect class="iqr ec8" x="288.5" y="324" width="30.7" height="8" rx="2"/>
-      <line class="p99 ec8" x1="328.6" y1="322" x2="328.6" y2="334"/>
-      <circle class="mx ec8" cx="343.0" cy="328" r="3.5"/>
-      <circle class="med ec8" cx="288.5" cy="328" r="4"/>
+      <line class="whisk ec8" x1="320.0" y1="328" x2="358.5" y2="328"/>
+      <rect class="iqr ec8" x="291.2" y="324" width="28.8" height="8" rx="2"/>
+      <line class="p99 ec8" x1="331.7" y1="322" x2="331.7" y2="334"/>
+      <circle class="mx ec8" cx="358.5" cy="328" r="3.5"/>
+      <circle class="med ec8" cx="291.2" cy="328" r="4"/>
       </g>
-      <text class="s" x="890" y="332" text-anchor="end">0.38</text>
+      <text class="s" x="890" y="332" text-anchor="end">0.39</text>
       <text class="s" x="898" y="332" text-anchor="middle">·</text>
-      <text class="s" x="950" y="332" text-anchor="end">0.9</text>
+      <text class="s" x="950" y="332" text-anchor="end">1.1</text>
       <text class="s" x="190" y="348" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec8" x1="338.0" y1="344" x2="379.0" y2="344"/>
@@ -505,15 +505,15 @@
       <text class="s m lbl ec9" x="174" y="372" text-anchor="end">physx/pgs</text>
       <text class="s" x="190" y="372" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec9" x1="315.3" y1="368" x2="351.8" y2="368"/>
-      <rect class="iqr ec9" x="291.6" y="364" width="23.6" height="8" rx="2"/>
-      <line class="p99 ec9" x1="329.4" y1="362" x2="329.4" y2="374"/>
-      <circle class="mx ec9" cx="351.8" cy="368" r="3.5"/>
-      <circle class="med ec9" cx="291.6" cy="368" r="4"/>
+      <line class="whisk ec9" x1="318.6" y1="368" x2="398.0" y2="368"/>
+      <rect class="iqr ec9" x="291.9" y="364" width="26.8" height="8" rx="2"/>
+      <line class="p99 ec9" x1="341.4" y1="362" x2="341.4" y2="374"/>
+      <circle class="mx ec9" cx="398.0" cy="368" r="3.5"/>
+      <circle class="med ec9" cx="291.9" cy="368" r="4"/>
       </g>
-      <text class="s" x="890" y="372" text-anchor="end">0.39</text>
+      <text class="s" x="890" y="372" text-anchor="end">0.40</text>
       <text class="s" x="898" y="372" text-anchor="middle">·</text>
-      <text class="s" x="950" y="372" text-anchor="end">1.0</text>
+      <text class="s" x="950" y="372" text-anchor="end">1.9</text>
       <text class="s" x="190" y="388" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec9" x1="311.8" y1="384" x2="340.8" y2="384"/>
@@ -528,15 +528,15 @@
       <text class="s m lbl ec10" x="174" y="412" text-anchor="end">physx/tgs</text>
       <text class="s" x="190" y="412" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec10" x1="340.9" y1="408" x2="376.4" y2="408"/>
-      <rect class="iqr ec10" x="301.2" y="404" width="39.7" height="8" rx="2"/>
-      <line class="p99 ec10" x1="354.2" y1="402" x2="354.2" y2="414"/>
-      <circle class="mx ec10" cx="376.4" cy="408" r="3.5"/>
-      <circle class="med ec10" cx="301.2" cy="408" r="4"/>
+      <line class="whisk ec10" x1="329.9" y1="408" x2="368.0" y2="408"/>
+      <rect class="iqr ec10" x="300.5" y="404" width="29.4" height="8" rx="2"/>
+      <line class="p99 ec10" x1="343.3" y1="402" x2="343.3" y2="414"/>
+      <circle class="mx ec10" cx="368.0" cy="408" r="3.5"/>
+      <circle class="med ec10" cx="300.5" cy="408" r="4"/>
       </g>
       <text class="s" x="890" y="412" text-anchor="end">0.45</text>
       <text class="s" x="898" y="412" text-anchor="middle">·</text>
-      <text class="s" x="950" y="412" text-anchor="end">1.4</text>
+      <text class="s" x="950" y="412" text-anchor="end">1.2</text>
       <text class="s" x="190" y="428" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec10" x1="324.2" y1="424" x2="349.1" y2="424"/>
@@ -551,13 +551,13 @@
       <text class="s m lbl ec11" x="174" y="452" text-anchor="end">physx/tgs-det</text>
       <text class="s" x="190" y="452" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec11" x1="358.4" y1="448" x2="387.0" y2="448"/>
-      <rect class="iqr ec11" x="337.1" y="444" width="21.3" height="8" rx="2"/>
-      <line class="p99 ec11" x1="373.1" y1="442" x2="373.1" y2="454"/>
-      <circle class="mx ec11" cx="387.0" cy="448" r="3.5"/>
-      <circle class="med ec11" cx="337.1" cy="448" r="4"/>
+      <line class="whisk ec11" x1="360.2" y1="448" x2="384.9" y2="448"/>
+      <rect class="iqr ec11" x="339.9" y="444" width="20.3" height="8" rx="2"/>
+      <line class="p99 ec11" x1="370.1" y1="442" x2="370.1" y2="454"/>
+      <circle class="mx ec11" cx="384.9" cy="448" r="3.5"/>
+      <circle class="med ec11" cx="339.9" cy="448" r="4"/>
       </g>
-      <text class="s" x="890" y="452" text-anchor="end">0.78</text>
+      <text class="s" x="890" y="452" text-anchor="end">0.81</text>
       <text class="s" x="898" y="452" text-anchor="middle">·</text>
       <text class="s" x="950" y="452" text-anchor="end">1.6</text>
       <text class="s" x="190" y="468" text-anchor="end">B</text>
@@ -574,15 +574,15 @@
       <text class="s m lbl ec12" x="174" y="492" text-anchor="end">rapier/compat</text>
       <text class="s" x="190" y="492" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec12" x1="429.0" y1="488" x2="460.0" y2="488"/>
-      <rect class="iqr ec12" x="369.8" y="484" width="59.2" height="8" rx="2"/>
-      <line class="p99 ec12" x1="437.2" y1="482" x2="437.2" y2="494"/>
-      <circle class="mx ec12" cx="460.0" cy="488" r="3.5"/>
-      <circle class="med ec12" cx="369.8" cy="488" r="4"/>
+      <line class="whisk ec12" x1="401.5" y1="488" x2="426.1" y2="488"/>
+      <rect class="iqr ec12" x="359.9" y="484" width="41.6" height="8" rx="2"/>
+      <line class="p99 ec12" x1="415.1" y1="482" x2="415.1" y2="494"/>
+      <circle class="mx ec12" cx="426.1" cy="488" r="3.5"/>
+      <circle class="med ec12" cx="359.9" cy="488" r="4"/>
       </g>
-      <text class="s" x="890" y="492" text-anchor="end">1.27</text>
+      <text class="s" x="890" y="492" text-anchor="end">1.10</text>
       <text class="s" x="898" y="492" text-anchor="middle">·</text>
-      <text class="s" x="950" y="492" text-anchor="end">4.9</text>
+      <text class="s" x="950" y="492" text-anchor="end">3.0</text>
       <text class="s" x="190" y="508" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec12" x1="396.1" y1="504" x2="406.6" y2="504"/>
@@ -597,15 +597,15 @@
       <text class="s m lbl ec13" x="174" y="532" text-anchor="end">rapier/deterministic</text>
       <text class="s" x="190" y="532" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec13" x1="398.2" y1="528" x2="445.4" y2="528"/>
-      <rect class="iqr ec13" x="361.9" y="524" width="36.3" height="8" rx="2"/>
-      <line class="p99 ec13" x1="411.8" y1="522" x2="411.8" y2="534"/>
-      <circle class="mx ec13" cx="445.4" cy="528" r="3.5"/>
-      <circle class="med ec13" cx="361.9" cy="528" r="4"/>
+      <line class="whisk ec13" x1="398.3" y1="528" x2="432.9" y2="528"/>
+      <rect class="iqr ec13" x="363.7" y="524" width="34.5" height="8" rx="2"/>
+      <line class="p99 ec13" x1="411.9" y1="522" x2="411.9" y2="534"/>
+      <circle class="mx ec13" cx="432.9" cy="528" r="3.5"/>
+      <circle class="med ec13" cx="363.7" cy="528" r="4"/>
       </g>
-      <text class="s" x="890" y="532" text-anchor="end">1.13</text>
+      <text class="s" x="890" y="532" text-anchor="end">1.16</text>
       <text class="s" x="898" y="532" text-anchor="middle">·</text>
-      <text class="s" x="950" y="532" text-anchor="end">3.9</text>
+      <text class="s" x="950" y="532" text-anchor="end">3.3</text>
       <text class="s" x="190" y="548" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec13" x1="397.6" y1="544" x2="408.1" y2="544"/>
@@ -620,15 +620,15 @@
       <text class="s m lbl ec14" x="174" y="572" text-anchor="end">rapier/simd</text>
       <text class="s" x="190" y="572" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec14" x1="333.9" y1="568" x2="355.7" y2="568"/>
-      <rect class="iqr ec14" x="313.9" y="564" width="20.0" height="8" rx="2"/>
-      <line class="p99 ec14" x1="343.7" y1="562" x2="343.7" y2="574"/>
-      <circle class="mx ec14" cx="355.7" cy="568" r="3.5"/>
-      <circle class="med ec14" cx="313.9" cy="568" r="4"/>
+      <line class="whisk ec14" x1="337.1" y1="568" x2="375.6" y2="568"/>
+      <rect class="iqr ec14" x="313.7" y="564" width="23.4" height="8" rx="2"/>
+      <line class="p99 ec14" x1="347.8" y1="562" x2="347.8" y2="574"/>
+      <circle class="mx ec14" cx="375.6" cy="568" r="3.5"/>
+      <circle class="med ec14" cx="313.7" cy="568" r="4"/>
       </g>
       <text class="s" x="890" y="572" text-anchor="end">0.55</text>
       <text class="s" x="898" y="572" text-anchor="middle">·</text>
-      <text class="s" x="950" y="572" text-anchor="end">1.0</text>
+      <text class="s" x="950" y="572" text-anchor="end">1.4</text>
       <text class="s" x="190" y="588" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec14" x1="328.0" y1="584" x2="357.1" y2="584"/>
@@ -646,15 +646,15 @@
       <text class="s m lbl ec1" x="174" y="660" text-anchor="end">ammo/wasm</text>
       <text class="s" x="190" y="660" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec1" x1="339.4" y1="656" x2="364.9" y2="656"/>
-      <rect class="iqr ec1" x="315.5" y="652" width="24.0" height="8" rx="2"/>
-      <line class="p99 ec1" x1="353.0" y1="650" x2="353.0" y2="662"/>
-      <circle class="mx ec1" cx="364.9" cy="656" r="3.5"/>
-      <circle class="med ec1" cx="315.5" cy="656" r="4"/>
+      <line class="whisk ec1" x1="336.0" y1="656" x2="358.3" y2="656"/>
+      <rect class="iqr ec1" x="315.6" y="652" width="20.4" height="8" rx="2"/>
+      <line class="p99 ec1" x1="345.1" y1="650" x2="345.1" y2="662"/>
+      <circle class="mx ec1" cx="358.3" cy="656" r="3.5"/>
+      <circle class="med ec1" cx="315.6" cy="656" r="4"/>
       </g>
       <text class="s" x="890" y="660" text-anchor="end">0.56</text>
       <text class="s" x="898" y="660" text-anchor="middle">·</text>
-      <text class="s" x="950" y="660" text-anchor="end">1.2</text>
+      <text class="s" x="950" y="660" text-anchor="end">1.1</text>
       <text class="s" x="190" y="676" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec1" x1="339.9" y1="672" x2="348.8" y2="672"/>
@@ -669,15 +669,15 @@
       <text class="s m lbl ec2" x="174" y="700" text-anchor="end">box3d/wasm</text>
       <text class="s" x="190" y="700" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec2" x1="340.4" y1="696" x2="375.3" y2="696"/>
-      <rect class="iqr ec2" x="314.0" y="692" width="26.3" height="8" rx="2"/>
-      <line class="p99 ec2" x1="357.0" y1="690" x2="357.0" y2="702"/>
-      <circle class="mx ec2" cx="375.3" cy="696" r="3.5"/>
-      <circle class="med ec2" cx="314.0" cy="696" r="4"/>
+      <line class="whisk ec2" x1="330.3" y1="696" x2="359.5" y2="696"/>
+      <rect class="iqr ec2" x="312.7" y="692" width="17.6" height="8" rx="2"/>
+      <line class="p99 ec2" x1="345.5" y1="690" x2="345.5" y2="702"/>
+      <circle class="mx ec2" cx="359.5" cy="696" r="3.5"/>
+      <circle class="med ec2" cx="312.7" cy="696" r="4"/>
       </g>
-      <text class="s" x="890" y="700" text-anchor="end">0.55</text>
+      <text class="s" x="890" y="700" text-anchor="end">0.54</text>
       <text class="s" x="898" y="700" text-anchor="middle">·</text>
-      <text class="s" x="950" y="700" text-anchor="end">1.4</text>
+      <text class="s" x="950" y="700" text-anchor="end">1.1</text>
       <text class="s" x="190" y="716" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec2" x1="319.8" y1="712" x2="341.1" y2="712"/>
@@ -692,57 +692,57 @@
       <text class="s m lbl ec3" x="174" y="740" text-anchor="end">box3d/wasm-mt</text>
       <text class="s" x="190" y="740" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec3" x1="317.8" y1="736" x2="353.0" y2="736"/>
-      <rect class="iqr ec3" x="294.7" y="732" width="23.2" height="8" rx="2"/>
-      <line class="p99 ec3" x1="328.3" y1="730" x2="328.3" y2="742"/>
-      <circle class="mx ec3" cx="353.0" cy="736" r="3.5"/>
-      <circle class="med ec3" cx="294.7" cy="736" r="4"/>
+      <line class="whisk ec3" x1="310.5" y1="736" x2="349.8" y2="736"/>
+      <rect class="iqr ec3" x="288.5" y="732" width="22.0" height="8" rx="2"/>
+      <line class="p99 ec3" x1="324.3" y1="730" x2="324.3" y2="742"/>
+      <circle class="mx ec3" cx="349.8" cy="736" r="3.5"/>
+      <circle class="med ec3" cx="288.5" cy="736" r="4"/>
       </g>
-      <text class="s" x="890" y="740" text-anchor="end">0.41</text>
+      <text class="s" x="890" y="740" text-anchor="end">0.38</text>
       <text class="s" x="898" y="740" text-anchor="middle">·</text>
-      <text class="s" x="950" y="740" text-anchor="end">1.0</text>
+      <text class="s" x="950" y="740" text-anchor="end">0.9</text>
       <text class="s" x="190" y="756" text-anchor="end">B</text>
       <text class="s" x="206" y="756">not run</text>
       <text class="s m lbl ec4" x="174" y="780" text-anchor="end">cannon/js</text>
       <text class="s" x="190" y="780" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec4" x1="471.3" y1="776" x2="497.7" y2="776"/>
-      <rect class="iqr ec4" x="456.5" y="772" width="14.8" height="8" rx="2"/>
-      <line class="p99 ec4" x1="484.6" y1="770" x2="484.6" y2="782"/>
-      <circle class="mx ec4" cx="497.7" cy="776" r="3.5"/>
-      <circle class="med ec4" cx="456.5" cy="776" r="4"/>
+      <line class="whisk ec4" x1="466.8" y1="776" x2="496.4" y2="776"/>
+      <rect class="iqr ec4" x="451.0" y="772" width="15.8" height="8" rx="2"/>
+      <line class="p99 ec4" x1="474.8" y1="770" x2="474.8" y2="782"/>
+      <circle class="mx ec4" cx="496.4" cy="776" r="3.5"/>
+      <circle class="med ec4" cx="451.0" cy="776" r="4"/>
       </g>
-      <text class="s" x="890" y="780" text-anchor="end">4.66</text>
+      <text class="s" x="890" y="780" text-anchor="end">4.29</text>
       <text class="s" x="898" y="780" text-anchor="middle">·</text>
-      <text class="s" x="950" y="780" text-anchor="end">8.6</text>
+      <text class="s" x="950" y="780" text-anchor="end">8.5</text>
       <text class="s" x="190" y="796" text-anchor="end">B</text>
       <text class="s" x="206" y="796">not run</text>
       <text class="s m lbl ec5" x="174" y="820" text-anchor="end">crashcat/js</text>
       <text class="s" x="190" y="820" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec5" x1="400.6" y1="816" x2="445.2" y2="816"/>
-      <rect class="iqr ec5" x="378.3" y="812" width="22.3" height="8" rx="2"/>
-      <line class="p99 ec5" x1="427.6" y1="810" x2="427.6" y2="822"/>
-      <circle class="mx ec5" cx="445.2" cy="816" r="3.5"/>
-      <circle class="med ec5" cx="378.3" cy="816" r="4"/>
+      <line class="whisk ec5" x1="403.9" y1="816" x2="458.5" y2="816"/>
+      <rect class="iqr ec5" x="373.2" y="812" width="30.7" height="8" rx="2"/>
+      <line class="p99 ec5" x1="424.9" y1="810" x2="424.9" y2="822"/>
+      <circle class="mx ec5" cx="458.5" cy="816" r="3.5"/>
+      <circle class="med ec5" cx="373.2" cy="816" r="4"/>
       </g>
-      <text class="s" x="890" y="820" text-anchor="end">1.44</text>
+      <text class="s" x="890" y="820" text-anchor="end">1.34</text>
       <text class="s" x="898" y="820" text-anchor="middle">·</text>
-      <text class="s" x="950" y="820" text-anchor="end">3.9</text>
+      <text class="s" x="950" y="820" text-anchor="end">4.8</text>
       <text class="s" x="190" y="836" text-anchor="end">B</text>
       <text class="s" x="206" y="836">not run</text>
       <text class="s m lbl ec6" x="174" y="860" text-anchor="end">havok/wasm</text>
       <text class="s" x="190" y="860" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec6" x1="310.0" y1="856" x2="355.0" y2="856"/>
-      <rect class="iqr ec6" x="281.1" y="852" width="28.9" height="8" rx="2"/>
-      <line class="p99 ec6" x1="327.4" y1="850" x2="327.4" y2="862"/>
-      <circle class="mx ec6" cx="355.0" cy="856" r="3.5"/>
-      <circle class="med ec6" cx="281.1" cy="856" r="4"/>
+      <line class="whisk ec6" x1="293.3" y1="856" x2="341.8" y2="856"/>
+      <rect class="iqr ec6" x="277.7" y="852" width="15.6" height="8" rx="2"/>
+      <line class="p99 ec6" x1="311.7" y1="850" x2="311.7" y2="862"/>
+      <circle class="mx ec6" cx="341.8" cy="856" r="3.5"/>
+      <circle class="med ec6" cx="277.7" cy="856" r="4"/>
       </g>
-      <text class="s num-best" x="890" y="860" text-anchor="end">0.34</text>
+      <text class="s num-best" x="890" y="860" text-anchor="end">0.32</text>
       <text class="s" x="898" y="860" text-anchor="middle">·</text>
-      <text class="s" x="950" y="860" text-anchor="end">1.0</text>
+      <text class="s" x="950" y="860" text-anchor="end">0.8</text>
       <text class="s" x="190" y="876" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec6" x1="291.8" y1="872" x2="301.7" y2="872"/>
@@ -757,15 +757,15 @@
       <text class="s m lbl ec7" x="174" y="900" text-anchor="end">jolt/wasm</text>
       <text class="s" x="190" y="900" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec7" x1="369.0" y1="896" x2="394.7" y2="896"/>
-      <rect class="iqr ec7" x="351.1" y="892" width="17.9" height="8" rx="2"/>
-      <line class="p99 ec7" x1="377.6" y1="890" x2="377.6" y2="902"/>
-      <circle class="mx ec7" cx="394.7" cy="896" r="3.5"/>
-      <circle class="med ec7" cx="351.1" cy="896" r="4"/>
+      <line class="whisk ec7" x1="369.5" y1="896" x2="408.0" y2="896"/>
+      <rect class="iqr ec7" x="350.9" y="892" width="18.7" height="8" rx="2"/>
+      <line class="p99 ec7" x1="382.2" y1="890" x2="382.2" y2="902"/>
+      <circle class="mx ec7" cx="408.0" cy="896" r="3.5"/>
+      <circle class="med ec7" cx="350.9" cy="896" r="4"/>
       </g>
       <text class="s" x="890" y="900" text-anchor="end">0.96</text>
       <text class="s" x="898" y="900" text-anchor="middle">·</text>
-      <text class="s" x="950" y="900" text-anchor="end">1.8</text>
+      <text class="s" x="950" y="900" text-anchor="end">2.3</text>
       <text class="s" x="190" y="916" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec7" x1="375.5" y1="912" x2="380.2" y2="912"/>
@@ -780,15 +780,15 @@
       <text class="s m lbl ec8" x="174" y="940" text-anchor="end">jolt/wasm-mt</text>
       <text class="s" x="190" y="940" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec8" x1="299.9" y1="936" x2="317.8" y2="936"/>
-      <rect class="iqr ec8" x="282.2" y="932" width="17.7" height="8" rx="2"/>
-      <line class="p99 ec8" x1="308.8" y1="930" x2="308.8" y2="942"/>
-      <circle class="mx ec8" cx="317.8" cy="936" r="3.5"/>
-      <circle class="med ec8" cx="282.2" cy="936" r="4"/>
+      <line class="whisk ec8" x1="298.8" y1="936" x2="326.7" y2="936"/>
+      <rect class="iqr ec8" x="278.9" y="932" width="19.9" height="8" rx="2"/>
+      <line class="p99 ec8" x1="309.6" y1="930" x2="309.6" y2="942"/>
+      <circle class="mx ec8" cx="326.7" cy="936" r="3.5"/>
+      <circle class="med ec8" cx="278.9" cy="936" r="4"/>
       </g>
-      <text class="s" x="890" y="940" text-anchor="end">0.34</text>
+      <text class="s" x="890" y="940" text-anchor="end">0.33</text>
       <text class="s" x="898" y="940" text-anchor="middle">·</text>
-      <text class="s" x="950" y="940" text-anchor="end">0.6</text>
+      <text class="s" x="950" y="940" text-anchor="end">0.7</text>
       <text class="s" x="190" y="956" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec8" x1="311.7" y1="952" x2="336.5" y2="952"/>
@@ -803,15 +803,15 @@
       <text class="s m lbl ec9" x="174" y="980" text-anchor="end">physx/pgs</text>
       <text class="s" x="190" y="980" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec9" x1="300.7" y1="976" x2="323.9" y2="976"/>
-      <rect class="iqr ec9" x="285.8" y="972" width="14.8" height="8" rx="2"/>
-      <line class="p99 ec9" x1="311.7" y1="970" x2="311.7" y2="982"/>
-      <circle class="mx ec9" cx="323.9" cy="976" r="3.5"/>
-      <circle class="med ec9" cx="285.8" cy="976" r="4"/>
+      <line class="whisk ec9" x1="306.3" y1="976" x2="335.9" y2="976"/>
+      <rect class="iqr ec9" x="285.9" y="972" width="20.4" height="8" rx="2"/>
+      <line class="p99 ec9" x1="322.0" y1="970" x2="322.0" y2="982"/>
+      <circle class="mx ec9" cx="335.9" cy="976" r="3.5"/>
+      <circle class="med ec9" cx="285.9" cy="976" r="4"/>
       </g>
       <text class="s" x="890" y="980" text-anchor="end">0.36</text>
       <text class="s" x="898" y="980" text-anchor="middle">·</text>
-      <text class="s" x="950" y="980" text-anchor="end">0.6</text>
+      <text class="s" x="950" y="980" text-anchor="end">0.8</text>
       <text class="s" x="190" y="996" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec9" x1="291.6" y1="992" x2="313.8" y2="992"/>
@@ -826,13 +826,13 @@
       <text class="s m lbl ec10" x="174" y="1020" text-anchor="end">physx/tgs</text>
       <text class="s" x="190" y="1020" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec10" x1="313.4" y1="1016" x2="337.8" y2="1016"/>
-      <rect class="iqr ec10" x="298.6" y="1012" width="14.8" height="8" rx="2"/>
-      <line class="p99 ec10" x1="328.8" y1="1010" x2="328.8" y2="1022"/>
-      <circle class="mx ec10" cx="337.8" cy="1016" r="3.5"/>
-      <circle class="med ec10" cx="298.6" cy="1016" r="4"/>
+      <line class="whisk ec10" x1="314.2" y1="1016" x2="338.3" y2="1016"/>
+      <rect class="iqr ec10" x="296.8" y="1012" width="17.4" height="8" rx="2"/>
+      <line class="p99 ec10" x1="328.9" y1="1010" x2="328.9" y2="1022"/>
+      <circle class="mx ec10" cx="338.3" cy="1016" r="3.5"/>
+      <circle class="med ec10" cx="296.8" cy="1016" r="4"/>
       </g>
-      <text class="s" x="890" y="1020" text-anchor="end">0.44</text>
+      <text class="s" x="890" y="1020" text-anchor="end">0.43</text>
       <text class="s" x="898" y="1020" text-anchor="middle">·</text>
       <text class="s" x="950" y="1020" text-anchor="end">0.8</text>
       <text class="s" x="190" y="1036" text-anchor="end">B</text>
@@ -849,15 +849,15 @@
       <text class="s m lbl ec11" x="174" y="1060" text-anchor="end">physx/tgs-det</text>
       <text class="s" x="190" y="1060" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec11" x1="343.0" y1="1056" x2="366.9" y2="1056"/>
-      <rect class="iqr ec11" x="325.5" y="1052" width="17.5" height="8" rx="2"/>
-      <line class="p99 ec11" x1="356.3" y1="1050" x2="356.3" y2="1062"/>
-      <circle class="mx ec11" cx="366.9" cy="1056" r="3.5"/>
-      <circle class="med ec11" cx="325.5" cy="1056" r="4"/>
+      <line class="whisk ec11" x1="339.0" y1="1056" x2="377.6" y2="1056"/>
+      <rect class="iqr ec11" x="323.5" y="1052" width="15.5" height="8" rx="2"/>
+      <line class="p99 ec11" x1="360.9" y1="1050" x2="360.9" y2="1062"/>
+      <circle class="mx ec11" cx="377.6" cy="1056" r="3.5"/>
+      <circle class="med ec11" cx="323.5" cy="1056" r="4"/>
       </g>
-      <text class="s" x="890" y="1060" text-anchor="end">0.66</text>
+      <text class="s" x="890" y="1060" text-anchor="end">0.64</text>
       <text class="s" x="898" y="1060" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1060" text-anchor="end">1.2</text>
+      <text class="s" x="950" y="1060" text-anchor="end">1.4</text>
       <text class="s" x="190" y="1076" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec11" x1="338.9" y1="1072" x2="350.7" y2="1072"/>
@@ -872,15 +872,15 @@
       <text class="s m lbl ec12" x="174" y="1100" text-anchor="end">rapier/compat</text>
       <text class="s" x="190" y="1100" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec12" x1="368.2" y1="1096" x2="396.2" y2="1096"/>
-      <rect class="iqr ec12" x="355.8" y="1092" width="12.4" height="8" rx="2"/>
-      <line class="p99 ec12" x1="376.3" y1="1090" x2="376.3" y2="1102"/>
-      <circle class="mx ec12" cx="396.2" cy="1096" r="3.5"/>
-      <circle class="med ec12" cx="355.8" cy="1096" r="4"/>
+      <line class="whisk ec12" x1="375.8" y1="1096" x2="426.1" y2="1096"/>
+      <rect class="iqr ec12" x="356.4" y="1092" width="19.4" height="8" rx="2"/>
+      <line class="p99 ec12" x1="396.0" y1="1090" x2="396.0" y2="1102"/>
+      <circle class="mx ec12" cx="426.1" cy="1096" r="3.5"/>
+      <circle class="med ec12" cx="356.4" cy="1096" r="4"/>
       </g>
-      <text class="s" x="890" y="1100" text-anchor="end">1.03</text>
+      <text class="s" x="890" y="1100" text-anchor="end">1.04</text>
       <text class="s" x="898" y="1100" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1100" text-anchor="end">1.9</text>
+      <text class="s" x="950" y="1100" text-anchor="end">3.0</text>
       <text class="s" x="190" y="1116" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec12" x1="367.9" y1="1112" x2="384.2" y2="1112"/>
@@ -895,15 +895,15 @@
       <text class="s m lbl ec13" x="174" y="1140" text-anchor="end">rapier/deterministic</text>
       <text class="s" x="190" y="1140" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec13" x1="373.4" y1="1136" x2="414.0" y2="1136"/>
-      <rect class="iqr ec13" x="359.7" y="1132" width="13.7" height="8" rx="2"/>
-      <line class="p99 ec13" x1="384.1" y1="1130" x2="384.1" y2="1142"/>
-      <circle class="mx ec13" cx="414.0" cy="1136" r="3.5"/>
-      <circle class="med ec13" cx="359.7" cy="1136" r="4"/>
+      <line class="whisk ec13" x1="374.7" y1="1136" x2="402.3" y2="1136"/>
+      <rect class="iqr ec13" x="359.4" y="1132" width="15.3" height="8" rx="2"/>
+      <line class="p99 ec13" x1="388.3" y1="1130" x2="388.3" y2="1142"/>
+      <circle class="mx ec13" cx="402.3" cy="1136" r="3.5"/>
+      <circle class="med ec13" cx="359.4" cy="1136" r="4"/>
       </g>
       <text class="s" x="890" y="1140" text-anchor="end">1.09</text>
       <text class="s" x="898" y="1140" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1140" text-anchor="end">2.5</text>
+      <text class="s" x="950" y="1140" text-anchor="end">2.1</text>
       <text class="s" x="190" y="1156" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec13" x1="371.5" y1="1152" x2="386.9" y2="1152"/>
@@ -918,15 +918,15 @@
       <text class="s m lbl ec14" x="174" y="1180" text-anchor="end">rapier/simd</text>
       <text class="s" x="190" y="1180" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec14" x1="322.7" y1="1176" x2="357.6" y2="1176"/>
-      <rect class="iqr ec14" x="305.8" y="1172" width="16.9" height="8" rx="2"/>
-      <line class="p99 ec14" x1="338.2" y1="1170" x2="338.2" y2="1182"/>
-      <circle class="mx ec14" cx="357.6" cy="1176" r="3.5"/>
-      <circle class="med ec14" cx="305.8" cy="1176" r="4"/>
+      <line class="whisk ec14" x1="326.6" y1="1176" x2="378.3" y2="1176"/>
+      <rect class="iqr ec14" x="302.4" y="1172" width="24.2" height="8" rx="2"/>
+      <line class="p99 ec14" x1="337.7" y1="1170" x2="337.7" y2="1182"/>
+      <circle class="mx ec14" cx="378.3" cy="1176" r="3.5"/>
+      <circle class="med ec14" cx="302.4" cy="1176" r="4"/>
       </g>
-      <text class="s" x="890" y="1180" text-anchor="end">0.49</text>
+      <text class="s" x="890" y="1180" text-anchor="end">0.46</text>
       <text class="s" x="898" y="1180" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1180" text-anchor="end">1.1</text>
+      <text class="s" x="950" y="1180" text-anchor="end">1.4</text>
       <text class="s" x="190" y="1196" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec14" x1="315.0" y1="1192" x2="346.4" y2="1192"/>
@@ -944,15 +944,15 @@
       <text class="s m lbl ec1" x="174" y="1268" text-anchor="end">ammo/wasm</text>
       <text class="s" x="190" y="1268" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec1" x1="492.9" y1="1264" x2="505.3" y2="1264"/>
-      <rect class="iqr ec1" x="485.8" y="1260" width="7.1" height="8" rx="2"/>
-      <line class="p99 ec1" x1="498.5" y1="1258" x2="498.5" y2="1270"/>
-      <circle class="mx ec1" cx="505.3" cy="1264" r="3.5"/>
-      <circle class="med ec1" cx="485.8" cy="1264" r="4"/>
+      <line class="whisk ec1" x1="490.8" y1="1264" x2="517.3" y2="1264"/>
+      <rect class="iqr ec1" x="479.4" y="1260" width="11.4" height="8" rx="2"/>
+      <line class="p99 ec1" x1="495.9" y1="1258" x2="495.9" y2="1270"/>
+      <circle class="mx ec1" cx="517.3" cy="1264" r="3.5"/>
+      <circle class="med ec1" cx="479.4" cy="1264" r="4"/>
       </g>
-      <text class="s" x="890" y="1268" text-anchor="end">7.22</text>
+      <text class="s" x="890" y="1268" text-anchor="end">6.56</text>
       <text class="s" x="898" y="1268" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1268" text-anchor="end">9.7</text>
+      <text class="s" x="950" y="1268" text-anchor="end">11.6</text>
       <text class="s" x="190" y="1284" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec1" x1="482.8" y1="1280" x2="490.6" y2="1280"/>
@@ -967,15 +967,15 @@
       <text class="s m lbl ec2" x="174" y="1308" text-anchor="end">box3d/wasm</text>
       <text class="s" x="190" y="1308" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec2" x1="461.5" y1="1304" x2="480.6" y2="1304"/>
-      <rect class="iqr ec2" x="416.3" y="1300" width="45.2" height="8" rx="2"/>
-      <line class="p99 ec2" x1="469.5" y1="1298" x2="469.5" y2="1310"/>
-      <circle class="mx ec2" cx="480.6" cy="1304" r="3.5"/>
-      <circle class="med ec2" cx="416.3" cy="1304" r="4"/>
+      <line class="whisk ec2" x1="451.5" y1="1304" x2="465.3" y2="1304"/>
+      <rect class="iqr ec2" x="408.1" y="1300" width="43.4" height="8" rx="2"/>
+      <line class="p99 ec2" x1="460.3" y1="1298" x2="460.3" y2="1310"/>
+      <circle class="mx ec2" cx="465.3" cy="1304" r="3.5"/>
+      <circle class="med ec2" cx="408.1" cy="1304" r="4"/>
       </g>
-      <text class="s" x="890" y="1308" text-anchor="end">2.55</text>
+      <text class="s" x="890" y="1308" text-anchor="end">2.26</text>
       <text class="s" x="898" y="1308" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1308" text-anchor="end">6.7</text>
+      <text class="s" x="950" y="1308" text-anchor="end">5.3</text>
       <text class="s" x="190" y="1324" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec2" x1="451.3" y1="1320" x2="466.8" y2="1320"/>
@@ -990,57 +990,57 @@
       <text class="s m lbl ec3" x="174" y="1348" text-anchor="end">box3d/wasm-mt</text>
       <text class="s" x="190" y="1348" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec3" x1="379.8" y1="1344" x2="395.8" y2="1344"/>
-      <rect class="iqr ec3" x="350.8" y="1340" width="29.0" height="8" rx="2"/>
-      <line class="p99 ec3" x1="390.7" y1="1338" x2="390.7" y2="1350"/>
-      <circle class="mx ec3" cx="395.8" cy="1344" r="3.5"/>
-      <circle class="med ec3" cx="350.8" cy="1344" r="4"/>
+      <line class="whisk ec3" x1="371.6" y1="1344" x2="384.1" y2="1344"/>
+      <rect class="iqr ec3" x="343.0" y="1340" width="28.7" height="8" rx="2"/>
+      <line class="p99 ec3" x1="379.4" y1="1338" x2="379.4" y2="1350"/>
+      <circle class="mx ec3" cx="384.1" cy="1344" r="3.5"/>
+      <circle class="med ec3" cx="343.0" cy="1344" r="4"/>
       </g>
-      <text class="s num-best" x="890" y="1348" text-anchor="end">0.96</text>
+      <text class="s num-best" x="890" y="1348" text-anchor="end">0.85</text>
       <text class="s" x="898" y="1348" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1348" text-anchor="end">1.9</text>
+      <text class="s" x="950" y="1348" text-anchor="end">1.6</text>
       <text class="s" x="190" y="1364" text-anchor="end">B</text>
       <text class="s" x="206" y="1364">not run</text>
       <text class="s m lbl ec4" x="174" y="1388" text-anchor="end">cannon/js</text>
       <text class="s" x="190" y="1388" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec4" x1="703.4" y1="1384" x2="736.4" y2="1384"/>
-      <rect class="iqr ec4" x="683.0" y="1380" width="20.4" height="8" rx="2"/>
-      <line class="p99 ec4" x1="729.5" y1="1378" x2="729.5" y2="1390"/>
-      <circle class="mx-bad" cx="736.4" cy="1384" r="3.5"/>
-      <circle class="med ec4" cx="683.0" cy="1384" r="4"/>
+      <line class="whisk ec4" x1="707.0" y1="1384" x2="749.9" y2="1384"/>
+      <rect class="iqr ec4" x="683.9" y="1380" width="23.1" height="8" rx="2"/>
+      <line class="p99 ec4" x1="731.3" y1="1378" x2="731.3" y2="1390"/>
+      <circle class="mx-bad" cx="749.9" cy="1384" r="3.5"/>
+      <circle class="med ec4" cx="683.9" cy="1384" r="4"/>
       </g>
-      <text class="s" x="890" y="1388" text-anchor="end">138.54</text>
+      <text class="s" x="890" y="1388" text-anchor="end">140.40</text>
       <text class="s" x="898" y="1388" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="1388" text-anchor="end">308.2</text>
+      <text class="s num-bad" x="950" y="1388" text-anchor="end">377.5</text>
       <text class="s" x="190" y="1404" text-anchor="end">B</text>
       <text class="s" x="206" y="1404">not run</text>
       <text class="s m lbl ec5" x="174" y="1428" text-anchor="end">crashcat/js</text>
       <text class="s" x="190" y="1428" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec5" x1="535.1" y1="1424" x2="553.8" y2="1424"/>
-      <rect class="iqr ec5" x="521.4" y="1420" width="13.7" height="8" rx="2"/>
-      <line class="p99 ec5" x1="545.2" y1="1418" x2="545.2" y2="1430"/>
-      <circle class="mx-bad" cx="553.8" cy="1424" r="3.5"/>
-      <circle class="med ec5" cx="521.4" cy="1424" r="4"/>
+      <line class="whisk ec5" x1="538.2" y1="1424" x2="560.4" y2="1424"/>
+      <rect class="iqr ec5" x="517.3" y="1420" width="20.9" height="8" rx="2"/>
+      <line class="p99 ec5" x1="548.1" y1="1418" x2="548.1" y2="1430"/>
+      <circle class="mx-bad" cx="560.4" cy="1424" r="3.5"/>
+      <circle class="med ec5" cx="517.3" cy="1424" r="4"/>
       </g>
-      <text class="s" x="890" y="1428" text-anchor="end">12.31</text>
+      <text class="s" x="890" y="1428" text-anchor="end">11.57</text>
       <text class="s" x="898" y="1428" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="1428" text-anchor="end">20.0</text>
+      <text class="s num-bad" x="950" y="1428" text-anchor="end">22.1</text>
       <text class="s" x="190" y="1444" text-anchor="end">B</text>
       <text class="s" x="206" y="1444">not run</text>
       <text class="s m lbl ec6" x="174" y="1468" text-anchor="end">havok/wasm</text>
       <text class="s" x="190" y="1468" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec6" x1="431.8" y1="1464" x2="463.0" y2="1464"/>
-      <rect class="iqr ec6" x="420.2" y="1460" width="11.6" height="8" rx="2"/>
-      <line class="p99 ec6" x1="443.4" y1="1458" x2="443.4" y2="1470"/>
-      <circle class="mx ec6" cx="463.0" cy="1464" r="3.5"/>
-      <circle class="med ec6" cx="420.2" cy="1464" r="4"/>
+      <line class="whisk ec6" x1="426.4" y1="1464" x2="446.9" y2="1464"/>
+      <rect class="iqr ec6" x="415.6" y="1460" width="10.9" height="8" rx="2"/>
+      <line class="p99 ec6" x1="432.0" y1="1458" x2="432.0" y2="1470"/>
+      <circle class="mx ec6" cx="446.9" cy="1464" r="3.5"/>
+      <circle class="med ec6" cx="415.6" cy="1464" r="4"/>
       </g>
-      <text class="s" x="890" y="1468" text-anchor="end">2.70</text>
+      <text class="s" x="890" y="1468" text-anchor="end">2.52</text>
       <text class="s" x="898" y="1468" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1468" text-anchor="end">5.1</text>
+      <text class="s" x="950" y="1468" text-anchor="end">4.0</text>
       <text class="s" x="190" y="1484" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec6" x1="418.0" y1="1480" x2="422.4" y2="1480"/>
@@ -1055,15 +1055,15 @@
       <text class="s m lbl ec7" x="174" y="1508" text-anchor="end">jolt/wasm</text>
       <text class="s" x="190" y="1508" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec7" x1="490.7" y1="1504" x2="520.8" y2="1504"/>
-      <rect class="iqr ec7" x="458.1" y="1500" width="32.6" height="8" rx="2"/>
-      <line class="p99 ec7" x1="502.7" y1="1498" x2="502.7" y2="1510"/>
-      <circle class="mx ec7" cx="520.8" cy="1504" r="3.5"/>
-      <circle class="med ec7" cx="458.1" cy="1504" r="4"/>
+      <line class="whisk ec7" x1="488.1" y1="1504" x2="510.0" y2="1504"/>
+      <rect class="iqr ec7" x="454.8" y="1500" width="33.3" height="8" rx="2"/>
+      <line class="p99 ec7" x1="496.5" y1="1498" x2="496.5" y2="1510"/>
+      <circle class="mx ec7" cx="510.0" cy="1504" r="3.5"/>
+      <circle class="med ec7" cx="454.8" cy="1504" r="4"/>
       </g>
-      <text class="s" x="890" y="1508" text-anchor="end">4.77</text>
+      <text class="s" x="890" y="1508" text-anchor="end">4.54</text>
       <text class="s" x="898" y="1508" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1508" text-anchor="end">12.2</text>
+      <text class="s" x="950" y="1508" text-anchor="end">10.4</text>
       <text class="s" x="190" y="1524" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec7" x1="492.7" y1="1520" x2="497.5" y2="1520"/>
@@ -1078,15 +1078,15 @@
       <text class="s m lbl ec8" x="174" y="1548" text-anchor="end">jolt/wasm-mt</text>
       <text class="s" x="190" y="1548" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec8" x1="390.4" y1="1544" x2="418.1" y2="1544"/>
-      <rect class="iqr ec8" x="378.7" y="1540" width="11.7" height="8" rx="2"/>
-      <line class="p99 ec8" x1="395.4" y1="1538" x2="395.4" y2="1550"/>
-      <circle class="mx ec8" cx="418.1" cy="1544" r="3.5"/>
-      <circle class="med ec8" cx="378.7" cy="1544" r="4"/>
+      <line class="whisk ec8" x1="389.0" y1="1544" x2="405.5" y2="1544"/>
+      <rect class="iqr ec8" x="378.3" y="1540" width="10.8" height="8" rx="2"/>
+      <line class="p99 ec8" x1="395.2" y1="1538" x2="395.2" y2="1550"/>
+      <circle class="mx ec8" cx="405.5" cy="1544" r="3.5"/>
+      <circle class="med ec8" cx="378.3" cy="1544" r="4"/>
       </g>
-      <text class="s" x="890" y="1548" text-anchor="end">1.45</text>
+      <text class="s" x="890" y="1548" text-anchor="end">1.44</text>
       <text class="s" x="898" y="1548" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1548" text-anchor="end">2.6</text>
+      <text class="s" x="950" y="1548" text-anchor="end">2.2</text>
       <text class="s" x="190" y="1564" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec8" x1="402.7" y1="1560" x2="449.4" y2="1560"/>
@@ -1101,13 +1101,13 @@
       <text class="s m lbl ec9" x="174" y="1588" text-anchor="end">physx/pgs</text>
       <text class="s" x="190" y="1588" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec9" x1="444.2" y1="1584" x2="459.8" y2="1584"/>
-      <rect class="iqr ec9" x="427.2" y="1580" width="17.0" height="8" rx="2"/>
-      <line class="p99 ec9" x1="449.5" y1="1578" x2="449.5" y2="1590"/>
-      <circle class="mx ec9" cx="459.8" cy="1584" r="3.5"/>
-      <circle class="med ec9" cx="427.2" cy="1584" r="4"/>
+      <line class="whisk ec9" x1="438.1" y1="1584" x2="460.3" y2="1584"/>
+      <rect class="iqr ec9" x="421.3" y="1580" width="16.8" height="8" rx="2"/>
+      <line class="p99 ec9" x1="445.9" y1="1578" x2="445.9" y2="1590"/>
+      <circle class="mx ec9" cx="460.3" cy="1584" r="3.5"/>
+      <circle class="med ec9" cx="421.3" cy="1584" r="4"/>
       </g>
-      <text class="s" x="890" y="1588" text-anchor="end">3.01</text>
+      <text class="s" x="890" y="1588" text-anchor="end">2.75</text>
       <text class="s" x="898" y="1588" text-anchor="middle">·</text>
       <text class="s" x="950" y="1588" text-anchor="end">4.9</text>
       <text class="s" x="190" y="1604" text-anchor="end">B</text>
@@ -1124,15 +1124,15 @@
       <text class="s m lbl ec10" x="174" y="1628" text-anchor="end">physx/tgs</text>
       <text class="s" x="190" y="1628" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec10" x1="449.0" y1="1624" x2="463.4" y2="1624"/>
-      <rect class="iqr ec10" x="433.9" y="1620" width="15.1" height="8" rx="2"/>
-      <line class="p99 ec10" x1="453.8" y1="1618" x2="453.8" y2="1630"/>
-      <circle class="mx ec10" cx="463.4" cy="1624" r="3.5"/>
-      <circle class="med ec10" cx="433.9" cy="1624" r="4"/>
+      <line class="whisk ec10" x1="444.5" y1="1624" x2="461.2" y2="1624"/>
+      <rect class="iqr ec10" x="425.1" y="1620" width="19.3" height="8" rx="2"/>
+      <line class="p99 ec10" x1="454.6" y1="1618" x2="454.6" y2="1630"/>
+      <circle class="mx ec10" cx="461.2" cy="1624" r="3.5"/>
+      <circle class="med ec10" cx="425.1" cy="1624" r="4"/>
       </g>
-      <text class="s" x="890" y="1628" text-anchor="end">3.32</text>
+      <text class="s" x="890" y="1628" text-anchor="end">2.91</text>
       <text class="s" x="898" y="1628" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1628" text-anchor="end">5.2</text>
+      <text class="s" x="950" y="1628" text-anchor="end">5.0</text>
       <text class="s" x="190" y="1644" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec10" x1="431.6" y1="1640" x2="440.1" y2="1640"/>
@@ -1147,15 +1147,15 @@
       <text class="s m lbl ec11" x="174" y="1668" text-anchor="end">physx/tgs-det</text>
       <text class="s" x="190" y="1668" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec11" x1="460.7" y1="1664" x2="484.1" y2="1664"/>
-      <rect class="iqr ec11" x="450.6" y="1660" width="10.1" height="8" rx="2"/>
-      <line class="p99 ec11" x1="467.7" y1="1658" x2="467.7" y2="1670"/>
-      <circle class="mx ec11" cx="484.1" cy="1664" r="3.5"/>
-      <circle class="med ec11" cx="450.6" cy="1664" r="4"/>
+      <line class="whisk ec11" x1="456.0" y1="1664" x2="471.1" y2="1664"/>
+      <rect class="iqr ec11" x="442.5" y="1660" width="13.6" height="8" rx="2"/>
+      <line class="p99 ec11" x1="465.4" y1="1658" x2="465.4" y2="1670"/>
+      <circle class="mx ec11" cx="471.1" cy="1664" r="3.5"/>
+      <circle class="med ec11" cx="442.5" cy="1664" r="4"/>
       </g>
-      <text class="s" x="890" y="1668" text-anchor="end">4.27</text>
+      <text class="s" x="890" y="1668" text-anchor="end">3.78</text>
       <text class="s" x="898" y="1668" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1668" text-anchor="end">7.0</text>
+      <text class="s" x="950" y="1668" text-anchor="end">5.8</text>
       <text class="s" x="190" y="1684" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec11" x1="444.2" y1="1680" x2="450.2" y2="1680"/>
@@ -1170,15 +1170,15 @@
       <text class="s m lbl ec12" x="174" y="1708" text-anchor="end">rapier/compat</text>
       <text class="s" x="190" y="1708" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec12" x1="487.3" y1="1704" x2="510.2" y2="1704"/>
-      <rect class="iqr ec12" x="464.6" y="1700" width="22.7" height="8" rx="2"/>
-      <line class="p99 ec12" x1="499.2" y1="1698" x2="499.2" y2="1710"/>
-      <circle class="mx ec12" cx="510.2" cy="1704" r="3.5"/>
-      <circle class="med ec12" cx="464.6" cy="1704" r="4"/>
+      <line class="whisk ec12" x1="481.0" y1="1704" x2="504.3" y2="1704"/>
+      <rect class="iqr ec12" x="459.7" y="1700" width="21.3" height="8" rx="2"/>
+      <line class="p99 ec12" x1="490.8" y1="1698" x2="490.8" y2="1710"/>
+      <circle class="mx ec12" cx="504.3" cy="1704" r="3.5"/>
+      <circle class="med ec12" cx="459.7" cy="1704" r="4"/>
       </g>
-      <text class="s" x="890" y="1708" text-anchor="end">5.26</text>
+      <text class="s" x="890" y="1708" text-anchor="end">4.89</text>
       <text class="s" x="898" y="1708" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1708" text-anchor="end">10.4</text>
+      <text class="s" x="950" y="1708" text-anchor="end">9.5</text>
       <text class="s" x="190" y="1724" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec12" x1="467.1" y1="1720" x2="479.0" y2="1720"/>
@@ -1193,15 +1193,15 @@
       <text class="s m lbl ec13" x="174" y="1748" text-anchor="end">rapier/deterministic</text>
       <text class="s" x="190" y="1748" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec13" x1="485.3" y1="1744" x2="516.4" y2="1744"/>
-      <rect class="iqr ec13" x="466.8" y="1740" width="18.5" height="8" rx="2"/>
-      <line class="p99 ec13" x1="491.9" y1="1738" x2="491.9" y2="1750"/>
-      <circle class="mx ec13" cx="516.4" cy="1744" r="3.5"/>
-      <circle class="med ec13" cx="466.8" cy="1744" r="4"/>
+      <line class="whisk ec13" x1="512.4" y1="1744" x2="559.8" y2="1744"/>
+      <rect class="iqr ec13" x="473.5" y="1740" width="38.9" height="8" rx="2"/>
+      <line class="p99 ec13" x1="537.8" y1="1738" x2="537.8" y2="1750"/>
+      <circle class="mx-bad" cx="559.8" cy="1744" r="3.5"/>
+      <circle class="med ec13" cx="473.5" cy="1744" r="4"/>
       </g>
-      <text class="s" x="890" y="1748" text-anchor="end">5.43</text>
+      <text class="s" x="890" y="1748" text-anchor="end">6.01</text>
       <text class="s" x="898" y="1748" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1748" text-anchor="end">11.4</text>
+      <text class="s num-bad" x="950" y="1748" text-anchor="end">21.9</text>
       <text class="s" x="190" y="1764" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec13" x1="473.2" y1="1760" x2="479.0" y2="1760"/>
@@ -1216,15 +1216,15 @@
       <text class="s m lbl ec14" x="174" y="1788" text-anchor="end">rapier/simd</text>
       <text class="s" x="190" y="1788" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec14" x1="462.7" y1="1784" x2="491.1" y2="1784"/>
-      <rect class="iqr ec14" x="418.7" y="1780" width="44.0" height="8" rx="2"/>
-      <line class="p99 ec14" x1="468.5" y1="1778" x2="468.5" y2="1790"/>
-      <circle class="mx ec14" cx="491.1" cy="1784" r="3.5"/>
-      <circle class="med ec14" cx="418.7" cy="1784" r="4"/>
+      <line class="whisk ec14" x1="452.2" y1="1784" x2="487.0" y2="1784"/>
+      <rect class="iqr ec14" x="412.9" y="1780" width="39.3" height="8" rx="2"/>
+      <line class="p99 ec14" x1="458.8" y1="1778" x2="458.8" y2="1790"/>
+      <circle class="mx ec14" cx="487.0" cy="1784" r="3.5"/>
+      <circle class="med ec14" cx="412.9" cy="1784" r="4"/>
       </g>
-      <text class="s" x="890" y="1788" text-anchor="end">2.65</text>
+      <text class="s" x="890" y="1788" text-anchor="end">2.42</text>
       <text class="s" x="898" y="1788" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1788" text-anchor="end">7.8</text>
+      <text class="s" x="950" y="1788" text-anchor="end">7.4</text>
       <text class="s" x="190" y="1804" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec14" x1="443.4" y1="1800" x2="455.2" y2="1800"/>
@@ -1242,15 +1242,15 @@
       <text class="s m lbl ec1" x="174" y="1876" text-anchor="end">ammo/wasm</text>
       <text class="s" x="190" y="1876" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec1" x1="525.3" y1="1872" x2="555.2" y2="1872"/>
-      <rect class="iqr ec1" x="517.6" y="1868" width="7.7" height="8" rx="2"/>
-      <line class="p99 ec1" x1="534.2" y1="1866" x2="534.2" y2="1878"/>
-      <circle class="mx-bad" cx="555.2" cy="1872" r="3.5"/>
-      <circle class="med ec1" cx="517.6" cy="1872" r="4"/>
+      <line class="whisk ec1" x1="565.5" y1="1872" x2="629.4" y2="1872"/>
+      <rect class="iqr ec1" x="523.5" y="1868" width="42.0" height="8" rx="2"/>
+      <line class="p99 ec1" x1="604.3" y1="1866" x2="604.3" y2="1878"/>
+      <circle class="mx-bad" cx="629.4" cy="1872" r="3.5"/>
+      <circle class="med ec1" cx="523.5" cy="1872" r="4"/>
       </g>
-      <text class="s" x="890" y="1876" text-anchor="end">11.63</text>
+      <text class="s" x="890" y="1876" text-anchor="end">12.71</text>
       <text class="s" x="898" y="1876" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="1876" text-anchor="end">20.4</text>
+      <text class="s num-bad" x="950" y="1876" text-anchor="end">62.1</text>
       <text class="s" x="190" y="1892" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec1" x1="520.2" y1="1888" x2="532.8" y2="1888"/>
@@ -1265,15 +1265,15 @@
       <text class="s m lbl ec2" x="174" y="1916" text-anchor="end">box3d/wasm</text>
       <text class="s" x="190" y="1916" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec2" x1="534.0" y1="1912" x2="560.5" y2="1912"/>
-      <rect class="iqr ec2" x="420.4" y="1908" width="113.6" height="8" rx="2"/>
-      <line class="p99 ec2" x1="544.4" y1="1906" x2="544.4" y2="1918"/>
-      <circle class="mx-bad" cx="560.5" cy="1912" r="3.5"/>
-      <circle class="med ec2" cx="420.4" cy="1912" r="4"/>
+      <line class="whisk ec2" x1="524.3" y1="1912" x2="542.8" y2="1912"/>
+      <rect class="iqr ec2" x="410.5" y="1908" width="113.8" height="8" rx="2"/>
+      <line class="p99 ec2" x1="533.2" y1="1906" x2="533.2" y2="1918"/>
+      <circle class="mx-bad" cx="542.8" cy="1912" r="3.5"/>
+      <circle class="med ec2" cx="410.5" cy="1912" r="4"/>
       </g>
-      <text class="s" x="890" y="1916" text-anchor="end">2.71</text>
+      <text class="s" x="890" y="1916" text-anchor="end">2.34</text>
       <text class="s" x="898" y="1916" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="1916" text-anchor="end">22.1</text>
+      <text class="s num-bad" x="950" y="1916" text-anchor="end">17.0</text>
       <text class="s" x="190" y="1932" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec2" x1="529.4" y1="1928" x2="548.9" y2="1928"/>
@@ -1288,48 +1288,48 @@
       <text class="s m lbl ec3" x="174" y="1956" text-anchor="end">box3d/wasm-mt</text>
       <text class="s" x="190" y="1956" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec3" x1="439.4" y1="1952" x2="480.7" y2="1952"/>
-      <rect class="iqr ec3" x="346.2" y="1948" width="93.1" height="8" rx="2"/>
-      <line class="p99 ec3" x1="463.5" y1="1946" x2="463.5" y2="1958"/>
-      <circle class="mx ec3" cx="480.7" cy="1952" r="3.5"/>
-      <circle class="med ec3" cx="346.2" cy="1952" r="4"/>
+      <line class="whisk ec3" x1="436.5" y1="1952" x2="475.1" y2="1952"/>
+      <rect class="iqr ec3" x="340.3" y="1948" width="96.2" height="8" rx="2"/>
+      <line class="p99 ec3" x1="463.0" y1="1946" x2="463.0" y2="1958"/>
+      <circle class="mx ec3" cx="475.1" cy="1952" r="3.5"/>
+      <circle class="med ec3" cx="340.3" cy="1952" r="4"/>
       </g>
-      <text class="s num-best" x="890" y="1956" text-anchor="end">0.89</text>
+      <text class="s num-best" x="890" y="1956" text-anchor="end">0.82</text>
       <text class="s" x="898" y="1956" text-anchor="middle">·</text>
-      <text class="s" x="950" y="1956" text-anchor="end">6.7</text>
+      <text class="s" x="950" y="1956" text-anchor="end">6.2</text>
       <text class="s" x="190" y="1972" text-anchor="end">B</text>
       <text class="s" x="206" y="1972">not run</text>
       <text class="s m lbl ec4" x="174" y="1996" text-anchor="end">cannon/js</text>
       <text class="s" x="190" y="1996" text-anchor="end">A</text>
-      <text class="s num-bad" x="206" y="1996">too slow: stopped after 180 s, about 1731 ms per step</text>
+      <text class="s num-bad" x="206" y="1996">too slow: stopped after 180 s, about 1730 ms per step</text>
       <text class="s" x="190" y="2012" text-anchor="end">B</text>
       <text class="s" x="206" y="2012">not run</text>
       <text class="s m lbl ec5" x="174" y="2036" text-anchor="end">crashcat/js</text>
       <text class="s" x="190" y="2036" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec5" x1="550.4" y1="2032" x2="571.6" y2="2032"/>
-      <rect class="iqr ec5" x="520.8" y="2028" width="29.6" height="8" rx="2"/>
-      <line class="p99 ec5" x1="556.0" y1="2026" x2="556.0" y2="2038"/>
-      <circle class="mx-bad" cx="571.6" cy="2032" r="3.5"/>
-      <circle class="med ec5" cx="520.8" cy="2032" r="4"/>
+      <line class="whisk ec5" x1="547.0" y1="2032" x2="572.3" y2="2032"/>
+      <rect class="iqr ec5" x="516.9" y="2028" width="30.0" height="8" rx="2"/>
+      <line class="p99 ec5" x1="556.8" y1="2026" x2="556.8" y2="2038"/>
+      <circle class="mx-bad" cx="572.3" cy="2032" r="3.5"/>
+      <circle class="med ec5" cx="516.9" cy="2032" r="4"/>
       </g>
-      <text class="s" x="890" y="2036" text-anchor="end">12.21</text>
+      <text class="s" x="890" y="2036" text-anchor="end">11.52</text>
       <text class="s" x="898" y="2036" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2036" text-anchor="end">26.1</text>
+      <text class="s num-bad" x="950" y="2036" text-anchor="end">26.4</text>
       <text class="s" x="190" y="2052" text-anchor="end">B</text>
       <text class="s" x="206" y="2052">not run</text>
       <text class="s m lbl ec6" x="174" y="2076" text-anchor="end">havok/wasm</text>
       <text class="s" x="190" y="2076" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec6" x1="493.6" y1="2072" x2="544.4" y2="2072"/>
-      <rect class="iqr ec6" x="441.4" y="2068" width="52.2" height="8" rx="2"/>
-      <line class="p99 ec6" x1="522.1" y1="2066" x2="522.1" y2="2078"/>
-      <circle class="mx-bad" cx="544.4" cy="2072" r="3.5"/>
+      <line class="whisk ec6" x1="489.0" y1="2072" x2="534.6" y2="2072"/>
+      <rect class="iqr ec6" x="441.4" y="2068" width="47.5" height="8" rx="2"/>
+      <line class="p99 ec6" x1="525.6" y1="2066" x2="525.6" y2="2078"/>
+      <circle class="mx ec6" cx="534.6" cy="2072" r="3.5"/>
       <circle class="med ec6" cx="441.4" cy="2072" r="4"/>
       </g>
       <text class="s" x="890" y="2076" text-anchor="end">3.72</text>
       <text class="s" x="898" y="2076" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2076" text-anchor="end">17.4</text>
+      <text class="s" x="950" y="2076" text-anchor="end">15.0</text>
       <text class="s" x="190" y="2092" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec6" x1="434.7" y1="2088" x2="505.5" y2="2088"/>
@@ -1344,15 +1344,15 @@
       <text class="s m lbl ec7" x="174" y="2116" text-anchor="end">jolt/wasm</text>
       <text class="s" x="190" y="2116" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec7" x1="500.7" y1="2112" x2="527.6" y2="2112"/>
-      <rect class="iqr ec7" x="446.4" y="2108" width="54.4" height="8" rx="2"/>
-      <line class="p99 ec7" x1="509.1" y1="2106" x2="509.1" y2="2118"/>
-      <circle class="mx ec7" cx="527.6" cy="2112" r="3.5"/>
-      <circle class="med ec7" cx="446.4" cy="2112" r="4"/>
+      <line class="whisk ec7" x1="496.5" y1="2112" x2="511.1" y2="2112"/>
+      <rect class="iqr ec7" x="443.1" y="2108" width="53.4" height="8" rx="2"/>
+      <line class="p99 ec7" x1="504.8" y1="2106" x2="504.8" y2="2118"/>
+      <circle class="mx ec7" cx="511.1" cy="2112" r="3.5"/>
+      <circle class="med ec7" cx="443.1" cy="2112" r="4"/>
       </g>
-      <text class="s" x="890" y="2116" text-anchor="end">4.00</text>
+      <text class="s" x="890" y="2116" text-anchor="end">3.81</text>
       <text class="s" x="898" y="2116" text-anchor="middle">·</text>
-      <text class="s" x="950" y="2116" text-anchor="end">13.5</text>
+      <text class="s" x="950" y="2116" text-anchor="end">10.6</text>
       <text class="s" x="190" y="2132" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec7" x1="507.3" y1="2128" x2="549.1" y2="2128"/>
@@ -1367,15 +1367,15 @@
       <text class="s m lbl ec8" x="174" y="2156" text-anchor="end">jolt/wasm-mt</text>
       <text class="s" x="190" y="2156" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec8" x1="406.5" y1="2152" x2="465.5" y2="2152"/>
-      <rect class="iqr ec8" x="376.5" y="2148" width="30.0" height="8" rx="2"/>
-      <line class="p99 ec8" x1="411.8" y1="2146" x2="411.8" y2="2158"/>
-      <circle class="mx ec8" cx="465.5" cy="2152" r="3.5"/>
-      <circle class="med ec8" cx="376.5" cy="2152" r="4"/>
+      <line class="whisk ec8" x1="393.0" y1="2152" x2="410.1" y2="2152"/>
+      <rect class="iqr ec8" x="365.7" y="2148" width="27.3" height="8" rx="2"/>
+      <line class="p99 ec8" x1="401.6" y1="2146" x2="401.6" y2="2158"/>
+      <circle class="mx ec8" cx="410.1" cy="2152" r="3.5"/>
+      <circle class="med ec8" cx="365.7" cy="2152" r="4"/>
       </g>
-      <text class="s" x="890" y="2156" text-anchor="end">1.41</text>
+      <text class="s" x="890" y="2156" text-anchor="end">1.20</text>
       <text class="s" x="898" y="2156" text-anchor="middle">·</text>
-      <text class="s" x="950" y="2156" text-anchor="end">5.3</text>
+      <text class="s" x="950" y="2156" text-anchor="end">2.3</text>
       <text class="s" x="190" y="2172" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec8" x1="478.7" y1="2168" x2="552.7" y2="2168"/>
@@ -1390,15 +1390,15 @@
       <text class="s m lbl ec9" x="174" y="2196" text-anchor="end">physx/pgs</text>
       <text class="s" x="190" y="2196" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec9" x1="479.2" y1="2192" x2="531.3" y2="2192"/>
-      <rect class="iqr ec9" x="432.9" y="2188" width="46.3" height="8" rx="2"/>
-      <line class="p99 ec9" x1="492.0" y1="2186" x2="492.0" y2="2198"/>
-      <circle class="mx ec9" cx="531.3" cy="2192" r="3.5"/>
-      <circle class="med ec9" cx="432.9" cy="2192" r="4"/>
+      <line class="whisk ec9" x1="459.6" y1="2192" x2="497.6" y2="2192"/>
+      <rect class="iqr ec9" x="421.3" y="2188" width="38.4" height="8" rx="2"/>
+      <line class="p99 ec9" x1="467.5" y1="2186" x2="467.5" y2="2198"/>
+      <circle class="mx ec9" cx="497.6" cy="2192" r="3.5"/>
+      <circle class="med ec9" cx="421.3" cy="2192" r="4"/>
       </g>
-      <text class="s" x="890" y="2196" text-anchor="end">3.27</text>
+      <text class="s" x="890" y="2196" text-anchor="end">2.75</text>
       <text class="s" x="898" y="2196" text-anchor="middle">·</text>
-      <text class="s" x="950" y="2196" text-anchor="end">14.3</text>
+      <text class="s" x="950" y="2196" text-anchor="end">8.6</text>
       <text class="s" x="190" y="2212" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec9" x1="450.3" y1="2208" x2="504.1" y2="2208"/>
@@ -1413,15 +1413,15 @@
       <text class="s m lbl ec10" x="174" y="2236" text-anchor="end">physx/tgs</text>
       <text class="s" x="190" y="2236" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec10" x1="460.5" y1="2232" x2="479.6" y2="2232"/>
-      <rect class="iqr ec10" x="426.0" y="2228" width="34.4" height="8" rx="2"/>
-      <line class="p99 ec10" x1="470.7" y1="2226" x2="470.7" y2="2238"/>
-      <circle class="mx ec10" cx="479.6" cy="2232" r="3.5"/>
-      <circle class="med ec10" cx="426.0" cy="2232" r="4"/>
+      <line class="whisk ec10" x1="489.3" y1="2232" x2="545.6" y2="2232"/>
+      <rect class="iqr ec10" x="436.2" y="2228" width="53.0" height="8" rx="2"/>
+      <line class="p99 ec10" x1="506.6" y1="2226" x2="506.6" y2="2238"/>
+      <circle class="mx-bad" cx="545.6" cy="2232" r="3.5"/>
+      <circle class="med ec10" cx="436.2" cy="2232" r="4"/>
       </g>
-      <text class="s" x="890" y="2236" text-anchor="end">2.95</text>
+      <text class="s" x="890" y="2236" text-anchor="end">3.44</text>
       <text class="s" x="898" y="2236" text-anchor="middle">·</text>
-      <text class="s" x="950" y="2236" text-anchor="end">6.6</text>
+      <text class="s num-bad" x="950" y="2236" text-anchor="end">17.7</text>
       <text class="s" x="190" y="2252" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec10" x1="451.9" y1="2248" x2="470.6" y2="2248"/>
@@ -1436,15 +1436,15 @@
       <text class="s m lbl ec11" x="174" y="2276" text-anchor="end">physx/tgs-det</text>
       <text class="s" x="190" y="2276" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec11" x1="470.1" y1="2272" x2="490.5" y2="2272"/>
-      <rect class="iqr ec11" x="445.6" y="2268" width="24.5" height="8" rx="2"/>
-      <line class="p99 ec11" x1="480.1" y1="2266" x2="480.1" y2="2278"/>
-      <circle class="mx ec11" cx="490.5" cy="2272" r="3.5"/>
-      <circle class="med ec11" cx="445.6" cy="2272" r="4"/>
+      <line class="whisk ec11" x1="467.5" y1="2272" x2="484.1" y2="2272"/>
+      <rect class="iqr ec11" x="446.2" y="2268" width="21.2" height="8" rx="2"/>
+      <line class="p99 ec11" x1="475.2" y1="2266" x2="475.2" y2="2278"/>
+      <circle class="mx ec11" cx="484.1" cy="2272" r="3.5"/>
+      <circle class="med ec11" cx="446.2" cy="2272" r="4"/>
       </g>
-      <text class="s" x="890" y="2276" text-anchor="end">3.96</text>
+      <text class="s" x="890" y="2276" text-anchor="end">3.99</text>
       <text class="s" x="898" y="2276" text-anchor="middle">·</text>
-      <text class="s" x="950" y="2276" text-anchor="end">7.8</text>
+      <text class="s" x="950" y="2276" text-anchor="end">7.0</text>
       <text class="s" x="190" y="2292" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec11" x1="465.1" y1="2288" x2="509.2" y2="2288"/>
@@ -1459,15 +1459,15 @@
       <text class="s m lbl ec12" x="174" y="2316" text-anchor="end">rapier/compat</text>
       <text class="s" x="190" y="2316" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec12" x1="499.9" y1="2312" x2="522.7" y2="2312"/>
-      <rect class="iqr ec12" x="466.5" y="2308" width="33.4" height="8" rx="2"/>
-      <line class="p99 ec12" x1="505.5" y1="2306" x2="505.5" y2="2318"/>
-      <circle class="mx ec12" cx="522.7" cy="2312" r="3.5"/>
-      <circle class="med ec12" cx="466.5" cy="2312" r="4"/>
+      <line class="whisk ec12" x1="495.9" y1="2312" x2="507.1" y2="2312"/>
+      <rect class="iqr ec12" x="461.2" y="2308" width="34.7" height="8" rx="2"/>
+      <line class="p99 ec12" x1="503.3" y1="2306" x2="503.3" y2="2318"/>
+      <circle class="mx ec12" cx="507.1" cy="2312" r="3.5"/>
+      <circle class="med ec12" cx="461.2" cy="2312" r="4"/>
       </g>
-      <text class="s" x="890" y="2316" text-anchor="end">5.41</text>
+      <text class="s" x="890" y="2316" text-anchor="end">5.00</text>
       <text class="s" x="898" y="2316" text-anchor="middle">·</text>
-      <text class="s" x="950" y="2316" text-anchor="end">12.6</text>
+      <text class="s" x="950" y="2316" text-anchor="end">9.9</text>
       <text class="s" x="190" y="2332" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec12" x1="486.5" y1="2328" x2="499.3" y2="2328"/>
@@ -1482,15 +1482,15 @@
       <text class="s m lbl ec13" x="174" y="2356" text-anchor="end">rapier/deterministic</text>
       <text class="s" x="190" y="2356" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec13" x1="500.8" y1="2352" x2="510.4" y2="2352"/>
-      <rect class="iqr ec13" x="467.0" y="2348" width="33.7" height="8" rx="2"/>
-      <line class="p99 ec13" x1="505.8" y1="2346" x2="505.8" y2="2358"/>
-      <circle class="mx ec13" cx="510.4" cy="2352" r="3.5"/>
-      <circle class="med ec13" cx="467.0" cy="2352" r="4"/>
+      <line class="whisk ec13" x1="497.8" y1="2352" x2="506.5" y2="2352"/>
+      <rect class="iqr ec13" x="462.8" y="2348" width="34.9" height="8" rx="2"/>
+      <line class="p99 ec13" x1="504.0" y1="2346" x2="504.0" y2="2358"/>
+      <circle class="mx ec13" cx="506.5" cy="2352" r="3.5"/>
+      <circle class="med ec13" cx="462.8" cy="2352" r="4"/>
       </g>
-      <text class="s" x="890" y="2356" text-anchor="end">5.46</text>
+      <text class="s" x="890" y="2356" text-anchor="end">5.12</text>
       <text class="s" x="898" y="2356" text-anchor="middle">·</text>
-      <text class="s" x="950" y="2356" text-anchor="end">10.4</text>
+      <text class="s" x="950" y="2356" text-anchor="end">9.9</text>
       <text class="s" x="190" y="2372" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec13" x1="490.3" y1="2368" x2="541.1" y2="2368"/>
@@ -1505,15 +1505,15 @@
       <text class="s m lbl ec14" x="174" y="2396" text-anchor="end">rapier/simd</text>
       <text class="s" x="190" y="2396" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec14" x1="483.6" y1="2392" x2="496.5" y2="2392"/>
-      <rect class="iqr ec14" x="415.4" y="2388" width="68.2" height="8" rx="2"/>
-      <line class="p99 ec14" x1="491.4" y1="2386" x2="491.4" y2="2398"/>
-      <circle class="mx ec14" cx="496.5" cy="2392" r="3.5"/>
-      <circle class="med ec14" cx="415.4" cy="2392" r="4"/>
+      <line class="whisk ec14" x1="476.6" y1="2392" x2="495.5" y2="2392"/>
+      <rect class="iqr ec14" x="409.2" y="2388" width="67.4" height="8" rx="2"/>
+      <line class="p99 ec14" x1="487.3" y1="2386" x2="487.3" y2="2398"/>
+      <circle class="mx ec14" cx="495.5" cy="2392" r="3.5"/>
+      <circle class="med ec14" cx="409.2" cy="2392" r="4"/>
       </g>
-      <text class="s" x="890" y="2396" text-anchor="end">2.52</text>
+      <text class="s" x="890" y="2396" text-anchor="end">2.30</text>
       <text class="s" x="898" y="2396" text-anchor="middle">·</text>
-      <text class="s" x="950" y="2396" text-anchor="end">8.5</text>
+      <text class="s" x="950" y="2396" text-anchor="end">8.4</text>
       <text class="s" x="190" y="2412" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec14" x1="464.6" y1="2408" x2="474.0" y2="2408"/>
@@ -1531,15 +1531,15 @@
       <text class="s m lbl ec1" x="174" y="2484" text-anchor="end">ammo/wasm</text>
       <text class="s" x="190" y="2484" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec1" x1="668.3" y1="2480" x2="670.6" y2="2480"/>
-      <rect class="iqr ec1" x="663.8" y="2476" width="4.5" height="8" rx="2"/>
-      <line class="p99 ec1" x1="669.8" y1="2474" x2="669.8" y2="2486"/>
-      <circle class="mx-bad" cx="670.6" cy="2480" r="3.5"/>
-      <circle class="med ec1" cx="663.8" cy="2480" r="4"/>
+      <line class="whisk ec1" x1="677.1" y1="2480" x2="695.7" y2="2480"/>
+      <rect class="iqr ec1" x="663.0" y="2476" width="14.1" height="8" rx="2"/>
+      <line class="p99 ec1" x1="685.0" y1="2474" x2="685.0" y2="2486"/>
+      <circle class="mx-bad" cx="695.7" cy="2480" r="3.5"/>
+      <circle class="med ec1" cx="663.0" cy="2480" r="4"/>
       </g>
-      <text class="s" x="890" y="2484" text-anchor="end">103.87</text>
+      <text class="s" x="890" y="2484" text-anchor="end">102.69</text>
       <text class="s" x="898" y="2484" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2484" text-anchor="end">115.0</text>
+      <text class="s num-bad" x="950" y="2484" text-anchor="end">167.5</text>
       <text class="s" x="190" y="2500" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec1" x1="654.3" y1="2496" x2="656.2" y2="2496"/>
@@ -1554,15 +1554,15 @@
       <text class="s m lbl ec2" x="174" y="2524" text-anchor="end">box3d/wasm</text>
       <text class="s" x="190" y="2524" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec2" x1="646.3" y1="2520" x2="649.7" y2="2520"/>
-      <rect class="iqr ec2" x="622.1" y="2516" width="24.2" height="8" rx="2"/>
-      <line class="p99 ec2" x1="648.8" y1="2514" x2="648.8" y2="2526"/>
-      <circle class="mx-bad" cx="649.7" cy="2520" r="3.5"/>
-      <circle class="med ec2" cx="622.1" cy="2520" r="4"/>
+      <line class="whisk ec2" x1="646.7" y1="2520" x2="668.0" y2="2520"/>
+      <rect class="iqr ec2" x="618.9" y="2516" width="27.8" height="8" rx="2"/>
+      <line class="p99 ec2" x1="653.2" y1="2514" x2="653.2" y2="2526"/>
+      <circle class="mx-bad" cx="668.0" cy="2520" r="3.5"/>
+      <circle class="med ec2" cx="618.9" cy="2520" r="4"/>
       </g>
-      <text class="s" x="890" y="2524" text-anchor="end">55.64</text>
+      <text class="s" x="890" y="2524" text-anchor="end">53.03</text>
       <text class="s" x="898" y="2524" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2524" text-anchor="end">84.1</text>
+      <text class="s num-bad" x="950" y="2524" text-anchor="end">110.7</text>
       <text class="s" x="190" y="2540" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec2" x1="623.2" y1="2536" x2="628.7" y2="2536"/>
@@ -1577,15 +1577,15 @@
       <text class="s m lbl ec3" x="174" y="2564" text-anchor="end">box3d/wasm-mt</text>
       <text class="s" x="190" y="2564" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec3" x1="551.4" y1="2560" x2="559.7" y2="2560"/>
-      <rect class="iqr ec3" x="526.3" y="2556" width="25.1" height="8" rx="2"/>
-      <line class="p99 ec3" x1="556.8" y1="2554" x2="556.8" y2="2566"/>
-      <circle class="mx-bad" cx="559.7" cy="2560" r="3.5"/>
-      <circle class="med ec3" cx="526.3" cy="2560" r="4"/>
+      <line class="whisk ec3" x1="573.3" y1="2560" x2="615.4" y2="2560"/>
+      <rect class="iqr ec3" x="538.1" y="2556" width="35.2" height="8" rx="2"/>
+      <line class="p99 ec3" x1="610.8" y1="2554" x2="610.8" y2="2566"/>
+      <circle class="mx-bad" cx="615.4" cy="2560" r="3.5"/>
+      <circle class="med ec3" cx="538.1" cy="2560" r="4"/>
       </g>
-      <text class="s" x="890" y="2564" text-anchor="end">13.25</text>
+      <text class="s" x="890" y="2564" text-anchor="end">15.81</text>
       <text class="s" x="898" y="2564" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2564" text-anchor="end">21.9</text>
+      <text class="s num-bad" x="950" y="2564" text-anchor="end">50.4</text>
       <text class="s" x="190" y="2580" text-anchor="end">B</text>
       <text class="s" x="206" y="2580">not run</text>
       <text class="s m lbl ec4" x="174" y="2604" text-anchor="end">cannon/js</text>
@@ -1596,29 +1596,29 @@
       <text class="s m lbl ec5" x="174" y="2644" text-anchor="end">crashcat/js</text>
       <text class="s" x="190" y="2644" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec5" x1="740.7" y1="2640" x2="771.6" y2="2640"/>
-      <rect class="iqr ec5" x="724.0" y="2636" width="16.7" height="8" rx="2"/>
-      <line class="p99 ec5" x1="762.5" y1="2634" x2="762.5" y2="2646"/>
-      <circle class="mx-bad" cx="771.6" cy="2640" r="3.5"/>
-      <circle class="med ec5" cx="724.0" cy="2640" r="4"/>
+      <line class="whisk ec5" x1="765.0" y1="2640" x2="782.0" y2="2640"/>
+      <rect class="iqr ec5" x="727.1" y="2636" width="37.9" height="8" rx="2"/>
+      <line class="p99 ec5" x1="775.6" y1="2634" x2="775.6" y2="2646"/>
+      <circle class="mx-bad" cx="782.0" cy="2640" r="3.5"/>
+      <circle class="med ec5" cx="727.1" cy="2640" r="4"/>
       </g>
-      <text class="s" x="890" y="2644" text-anchor="end">255.87</text>
+      <text class="s" x="890" y="2644" text-anchor="end">268.09</text>
       <text class="s" x="898" y="2644" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2644" text-anchor="end">521.9</text>
+      <text class="s num-bad" x="950" y="2644" text-anchor="end">609.7</text>
       <text class="s" x="190" y="2660" text-anchor="end">B</text>
       <text class="s" x="206" y="2660">not run</text>
       <text class="s m lbl ec6" x="174" y="2684" text-anchor="end">havok/wasm</text>
       <text class="s" x="190" y="2684" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec6" x1="590.6" y1="2680" x2="600.4" y2="2680"/>
-      <rect class="iqr ec6" x="585.3" y="2676" width="5.3" height="8" rx="2"/>
-      <line class="p99 ec6" x1="596.9" y1="2674" x2="596.9" y2="2686"/>
-      <circle class="mx-bad" cx="600.4" cy="2680" r="3.5"/>
-      <circle class="med ec6" cx="585.3" cy="2680" r="4"/>
+      <line class="whisk ec6" x1="602.1" y1="2680" x2="630.6" y2="2680"/>
+      <rect class="iqr ec6" x="586.6" y="2676" width="15.6" height="8" rx="2"/>
+      <line class="p99 ec6" x1="617.8" y1="2674" x2="617.8" y2="2686"/>
+      <circle class="mx-bad" cx="630.6" cy="2680" r="3.5"/>
+      <circle class="med ec6" cx="586.6" cy="2680" r="4"/>
       </g>
-      <text class="s" x="890" y="2684" text-anchor="end">32.07</text>
+      <text class="s" x="890" y="2684" text-anchor="end">32.67</text>
       <text class="s" x="898" y="2684" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2684" text-anchor="end">40.2</text>
+      <text class="s num-bad" x="950" y="2684" text-anchor="end">63.2</text>
       <text class="s" x="190" y="2700" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec6" x1="582.5" y1="2696" x2="600.2" y2="2696"/>
@@ -1633,15 +1633,15 @@
       <text class="s m lbl ec7" x="174" y="2724" text-anchor="end">jolt/wasm</text>
       <text class="s" x="190" y="2724" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec7" x1="641.8" y1="2720" x2="646.5" y2="2720"/>
-      <rect class="iqr ec7" x="617.9" y="2716" width="23.8" height="8" rx="2"/>
-      <line class="p99 ec7" x1="644.9" y1="2714" x2="644.9" y2="2726"/>
-      <circle class="mx-bad" cx="646.5" cy="2720" r="3.5"/>
-      <circle class="med ec7" cx="617.9" cy="2720" r="4"/>
+      <line class="whisk ec7" x1="660.5" y1="2720" x2="706.3" y2="2720"/>
+      <rect class="iqr ec7" x="624.7" y="2716" width="35.9" height="8" rx="2"/>
+      <line class="p99 ec7" x1="685.6" y1="2714" x2="685.6" y2="2726"/>
+      <circle class="mx-bad" cx="706.3" cy="2720" r="3.5"/>
+      <circle class="med ec7" cx="624.7" cy="2720" r="4"/>
       </g>
-      <text class="s" x="890" y="2724" text-anchor="end">52.28</text>
+      <text class="s" x="890" y="2724" text-anchor="end">57.81</text>
       <text class="s" x="898" y="2724" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2724" text-anchor="end">80.2</text>
+      <text class="s num-bad" x="950" y="2724" text-anchor="end">196.3</text>
       <text class="s" x="190" y="2740" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec7" x1="637.3" y1="2736" x2="641.2" y2="2736"/>
@@ -1656,15 +1656,15 @@
       <text class="s m lbl ec8" x="174" y="2764" text-anchor="end">jolt/wasm-mt</text>
       <text class="s" x="190" y="2764" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec8" x1="520.0" y1="2760" x2="545.1" y2="2760"/>
-      <rect class="iqr ec8" x="500.3" y="2756" width="19.7" height="8" rx="2"/>
-      <line class="p99 ec8" x1="524.5" y1="2754" x2="524.5" y2="2766"/>
-      <circle class="mx-bad" cx="545.1" cy="2760" r="3.5"/>
-      <circle class="med ec8" cx="500.3" cy="2760" r="4"/>
+      <line class="whisk ec8" x1="521.3" y1="2760" x2="528.3" y2="2760"/>
+      <rect class="iqr ec8" x="498.8" y="2756" width="22.6" height="8" rx="2"/>
+      <line class="p99 ec8" x1="524.9" y1="2754" x2="524.9" y2="2766"/>
+      <circle class="mx ec8" cx="528.3" cy="2760" r="3.5"/>
+      <circle class="med ec8" cx="498.8" cy="2760" r="4"/>
       </g>
-      <text class="s num-best" x="890" y="2764" text-anchor="end">8.98</text>
+      <text class="s num-best" x="890" y="2764" text-anchor="end">8.78</text>
       <text class="s" x="898" y="2764" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2764" text-anchor="end">17.6</text>
+      <text class="s" x="950" y="2764" text-anchor="end">13.7</text>
       <text class="s" x="190" y="2780" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec8" x1="526.7" y1="2776" x2="530.2" y2="2776"/>
@@ -1679,15 +1679,15 @@
       <text class="s m lbl ec9" x="174" y="2804" text-anchor="end">physx/pgs</text>
       <text class="s" x="190" y="2804" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec9" x1="618.4" y1="2800" x2="623.3" y2="2800"/>
-      <rect class="iqr ec9" x="608.3" y="2796" width="10.1" height="8" rx="2"/>
-      <line class="p99 ec9" x1="620.1" y1="2794" x2="620.1" y2="2806"/>
-      <circle class="mx-bad" cx="623.3" cy="2800" r="3.5"/>
-      <circle class="med ec9" cx="608.3" cy="2800" r="4"/>
+      <line class="whisk ec9" x1="639.0" y1="2800" x2="680.8" y2="2800"/>
+      <rect class="iqr ec9" x="611.1" y="2796" width="27.9" height="8" rx="2"/>
+      <line class="p99 ec9" x1="673.9" y1="2794" x2="673.9" y2="2806"/>
+      <circle class="mx-bad" cx="680.8" cy="2800" r="3.5"/>
+      <circle class="med ec9" cx="611.1" cy="2800" r="4"/>
       </g>
-      <text class="s" x="890" y="2804" text-anchor="end">45.23</text>
+      <text class="s" x="890" y="2804" text-anchor="end">47.17</text>
       <text class="s" x="898" y="2804" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2804" text-anchor="end">56.7</text>
+      <text class="s num-bad" x="950" y="2804" text-anchor="end">133.9</text>
       <text class="s" x="190" y="2820" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec9" x1="596.0" y1="2816" x2="601.5" y2="2816"/>
@@ -1702,15 +1702,15 @@
       <text class="s m lbl ec10" x="174" y="2844" text-anchor="end">physx/tgs</text>
       <text class="s" x="190" y="2844" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec10" x1="634.8" y1="2840" x2="645.9" y2="2840"/>
-      <rect class="iqr ec10" x="614.9" y="2836" width="19.9" height="8" rx="2"/>
-      <line class="p99 ec10" x1="645.2" y1="2834" x2="645.2" y2="2846"/>
-      <circle class="mx-bad" cx="645.9" cy="2840" r="3.5"/>
-      <circle class="med ec10" cx="614.9" cy="2840" r="4"/>
+      <line class="whisk ec10" x1="633.8" y1="2840" x2="642.5" y2="2840"/>
+      <rect class="iqr ec10" x="616.0" y="2836" width="17.9" height="8" rx="2"/>
+      <line class="p99 ec10" x1="640.6" y1="2834" x2="640.6" y2="2846"/>
+      <circle class="mx-bad" cx="642.5" cy="2840" r="3.5"/>
+      <circle class="med ec10" cx="616.0" cy="2840" r="4"/>
       </g>
-      <text class="s" x="890" y="2844" text-anchor="end">49.93</text>
+      <text class="s" x="890" y="2844" text-anchor="end">50.74</text>
       <text class="s" x="898" y="2844" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2844" text-anchor="end">79.5</text>
+      <text class="s num-bad" x="950" y="2844" text-anchor="end">75.6</text>
       <text class="s" x="190" y="2860" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec10" x1="602.1" y1="2856" x2="604.6" y2="2856"/>
@@ -1725,15 +1725,15 @@
       <text class="s m lbl ec11" x="174" y="2884" text-anchor="end">physx/tgs-det</text>
       <text class="s" x="190" y="2884" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec11" x1="643.3" y1="2880" x2="670.6" y2="2880"/>
-      <rect class="iqr ec11" x="626.5" y="2876" width="16.8" height="8" rx="2"/>
-      <line class="p99 ec11" x1="660.4" y1="2874" x2="660.4" y2="2886"/>
-      <circle class="mx-bad" cx="670.6" cy="2880" r="3.5"/>
-      <circle class="med ec11" cx="626.5" cy="2880" r="4"/>
+      <line class="whisk ec11" x1="645.3" y1="2880" x2="657.1" y2="2880"/>
+      <rect class="iqr ec11" x="629.6" y="2876" width="15.7" height="8" rx="2"/>
+      <line class="p99 ec11" x1="648.5" y1="2874" x2="648.5" y2="2886"/>
+      <circle class="mx-bad" cx="657.1" cy="2880" r="3.5"/>
+      <circle class="med ec11" cx="629.6" cy="2880" r="4"/>
       </g>
-      <text class="s" x="890" y="2884" text-anchor="end">59.46</text>
+      <text class="s" x="890" y="2884" text-anchor="end">62.27</text>
       <text class="s" x="898" y="2884" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2884" text-anchor="end">114.9</text>
+      <text class="s num-bad" x="950" y="2884" text-anchor="end">93.9</text>
       <text class="s" x="190" y="2900" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec11" x1="610.5" y1="2896" x2="612.5" y2="2896"/>
@@ -1748,15 +1748,15 @@
       <text class="s m lbl ec12" x="174" y="2924" text-anchor="end">rapier/compat</text>
       <text class="s" x="190" y="2924" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec12" x1="650.2" y1="2920" x2="661.4" y2="2920"/>
-      <rect class="iqr ec12" x="635.6" y="2916" width="14.6" height="8" rx="2"/>
-      <line class="p99 ec12" x1="656.3" y1="2914" x2="656.3" y2="2926"/>
-      <circle class="mx-bad" cx="661.4" cy="2920" r="3.5"/>
-      <circle class="med ec12" cx="635.6" cy="2920" r="4"/>
+      <line class="whisk ec12" x1="666.2" y1="2920" x2="688.4" y2="2920"/>
+      <rect class="iqr ec12" x="643.1" y="2916" width="23.1" height="8" rx="2"/>
+      <line class="p99 ec12" x1="684.3" y1="2914" x2="684.3" y2="2926"/>
+      <circle class="mx-bad" cx="688.4" cy="2920" r="3.5"/>
+      <circle class="med ec12" cx="643.1" cy="2920" r="4"/>
       </g>
-      <text class="s" x="890" y="2924" text-anchor="end">68.07</text>
+      <text class="s" x="890" y="2924" text-anchor="end">76.20</text>
       <text class="s" x="898" y="2924" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2924" text-anchor="end">100.2</text>
+      <text class="s num-bad" x="950" y="2924" text-anchor="end">150.2</text>
       <text class="s" x="190" y="2940" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec12" x1="641.2" y1="2936" x2="643.9" y2="2936"/>
@@ -1771,15 +1771,15 @@
       <text class="s m lbl ec13" x="174" y="2964" text-anchor="end">rapier/deterministic</text>
       <text class="s" x="190" y="2964" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec13" x1="652.6" y1="2960" x2="667.1" y2="2960"/>
-      <rect class="iqr ec13" x="641.0" y="2956" width="11.6" height="8" rx="2"/>
-      <line class="p99 ec13" x1="657.0" y1="2954" x2="657.0" y2="2966"/>
-      <circle class="mx-bad" cx="667.1" cy="2960" r="3.5"/>
-      <circle class="med ec13" cx="641.0" cy="2960" r="4"/>
+      <line class="whisk ec13" x1="663.1" y1="2960" x2="670.1" y2="2960"/>
+      <rect class="iqr ec13" x="645.3" y="2956" width="17.9" height="8" rx="2"/>
+      <line class="p99 ec13" x1="665.4" y1="2954" x2="665.4" y2="2966"/>
+      <circle class="mx-bad" cx="670.1" cy="2960" r="3.5"/>
+      <circle class="med ec13" cx="645.3" cy="2960" r="4"/>
       </g>
-      <text class="s" x="890" y="2964" text-anchor="end">73.83</text>
+      <text class="s" x="890" y="2964" text-anchor="end">78.71</text>
       <text class="s" x="898" y="2964" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="2964" text-anchor="end">109.2</text>
+      <text class="s num-bad" x="950" y="2964" text-anchor="end">114.2</text>
       <text class="s" x="190" y="2980" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec13" x1="642.4" y1="2976" x2="644.5" y2="2976"/>
@@ -1794,15 +1794,15 @@
       <text class="s m lbl ec14" x="174" y="3004" text-anchor="end">rapier/simd</text>
       <text class="s" x="190" y="3004" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec14" x1="635.8" y1="3000" x2="641.3" y2="3000"/>
-      <rect class="iqr ec14" x="610.4" y="2996" width="25.5" height="8" rx="2"/>
-      <line class="p99 ec14" x1="638.7" y1="2994" x2="638.7" y2="3006"/>
-      <circle class="mx-bad" cx="641.3" cy="3000" r="3.5"/>
-      <circle class="med ec14" cx="610.4" cy="3000" r="4"/>
+      <line class="whisk ec14" x1="658.8" y1="3000" x2="687.0" y2="3000"/>
+      <rect class="iqr ec14" x="611.0" y="2996" width="47.8" height="8" rx="2"/>
+      <line class="p99 ec14" x1="677.5" y1="2994" x2="677.5" y2="3006"/>
+      <circle class="mx-bad" cx="687.0" cy="3000" r="3.5"/>
+      <circle class="med ec14" cx="611.0" cy="3000" r="4"/>
       </g>
-      <text class="s" x="890" y="3004" text-anchor="end">46.67</text>
+      <text class="s" x="890" y="3004" text-anchor="end">47.12</text>
       <text class="s" x="898" y="3004" text-anchor="middle">·</text>
-      <text class="s num-bad" x="950" y="3004" text-anchor="end">74.2</text>
+      <text class="s num-bad" x="950" y="3004" text-anchor="end">147.1</text>
       <text class="s" x="190" y="3020" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec14" x1="620.9" y1="3016" x2="625.9" y2="3016"/>
@@ -1820,15 +1820,15 @@
       <text class="s m lbl ec1" x="174" y="3092" text-anchor="end">ammo/wasm</text>
       <text class="s" x="190" y="3092" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec1" x1="305.7" y1="3088" x2="347.9" y2="3088"/>
-      <rect class="iqr ec1" x="289.9" y="3084" width="15.8" height="8" rx="2"/>
-      <line class="p99 ec1" x1="319.8" y1="3082" x2="319.8" y2="3094"/>
-      <circle class="mx ec1" cx="347.9" cy="3088" r="3.5"/>
-      <circle class="med ec1" cx="289.9" cy="3088" r="4"/>
+      <line class="whisk ec1" x1="346.7" y1="3088" x2="477.9" y2="3088"/>
+      <rect class="iqr ec1" x="297.6" y="3084" width="49.1" height="8" rx="2"/>
+      <line class="p99 ec1" x1="398.8" y1="3082" x2="398.8" y2="3094"/>
+      <circle class="mx ec1" cx="477.9" cy="3088" r="3.5"/>
+      <circle class="med ec1" cx="297.6" cy="3088" r="4"/>
       </g>
-      <text class="s" x="890" y="3092" text-anchor="end">0.38</text>
+      <text class="s" x="890" y="3092" text-anchor="end">0.43</text>
       <text class="s" x="898" y="3092" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3092" text-anchor="end">0.9</text>
+      <text class="s" x="950" y="3092" text-anchor="end">6.4</text>
       <text class="s" x="190" y="3108" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec1" x1="317.5" y1="3104" x2="408.2" y2="3104"/>
@@ -1843,15 +1843,15 @@
       <text class="s m lbl ec2" x="174" y="3132" text-anchor="end">box3d/wasm</text>
       <text class="s" x="190" y="3132" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec2" x1="294.1" y1="3128" x2="335.0" y2="3128"/>
-      <rect class="iqr ec2" x="283.9" y="3124" width="10.2" height="8" rx="2"/>
-      <line class="p99 ec2" x1="308.7" y1="3122" x2="308.7" y2="3134"/>
-      <circle class="mx ec2" cx="335.0" cy="3128" r="3.5"/>
-      <circle class="med ec2" cx="283.9" cy="3128" r="4"/>
+      <line class="whisk ec2" x1="320.9" y1="3128" x2="415.9" y2="3128"/>
+      <rect class="iqr ec2" x="290.9" y="3124" width="30.0" height="8" rx="2"/>
+      <line class="p99 ec2" x1="343.5" y1="3122" x2="343.5" y2="3134"/>
+      <circle class="mx ec2" cx="415.9" cy="3128" r="3.5"/>
+      <circle class="med ec2" cx="290.9" cy="3128" r="4"/>
       </g>
-      <text class="s" x="890" y="3132" text-anchor="end">0.35</text>
+      <text class="s" x="890" y="3132" text-anchor="end">0.39</text>
       <text class="s" x="898" y="3132" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3132" text-anchor="end">0.8</text>
+      <text class="s" x="950" y="3132" text-anchor="end">2.5</text>
       <text class="s" x="190" y="3148" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec2" x1="293.8" y1="3144" x2="419.2" y2="3144"/>
@@ -1866,57 +1866,57 @@
       <text class="s m lbl ec3" x="174" y="3172" text-anchor="end">box3d/wasm-mt</text>
       <text class="s" x="190" y="3172" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec3" x1="296.5" y1="3168" x2="421.7" y2="3168"/>
-      <rect class="iqr ec3" x="267.3" y="3164" width="29.2" height="8" rx="2"/>
-      <line class="p99 ec3" x1="323.6" y1="3162" x2="323.6" y2="3174"/>
-      <circle class="mx ec3" cx="421.7" cy="3168" r="3.5"/>
-      <circle class="med ec3" cx="267.3" cy="3168" r="4"/>
+      <line class="whisk ec3" x1="290.2" y1="3168" x2="366.7" y2="3168"/>
+      <rect class="iqr ec3" x="263.2" y="3164" width="27.0" height="8" rx="2"/>
+      <line class="p99 ec3" x1="312.9" y1="3162" x2="312.9" y2="3174"/>
+      <circle class="mx ec3" cx="366.7" cy="3168" r="3.5"/>
+      <circle class="med ec3" cx="263.2" cy="3168" r="4"/>
       </g>
-      <text class="s" x="890" y="3172" text-anchor="end">0.27</text>
+      <text class="s" x="890" y="3172" text-anchor="end">0.26</text>
       <text class="s" x="898" y="3172" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3172" text-anchor="end">2.8</text>
+      <text class="s" x="950" y="3172" text-anchor="end">1.2</text>
       <text class="s" x="190" y="3188" text-anchor="end">B</text>
       <text class="s" x="206" y="3188">not run</text>
       <text class="s m lbl ec4" x="174" y="3212" text-anchor="end">cannon/js</text>
       <text class="s" x="190" y="3212" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec4" x1="461.2" y1="3208" x2="519.7" y2="3208"/>
-      <rect class="iqr ec4" x="433.5" y="3204" width="27.7" height="8" rx="2"/>
-      <line class="p99 ec4" x1="475.6" y1="3202" x2="475.6" y2="3214"/>
-      <circle class="mx ec4" cx="519.7" cy="3208" r="3.5"/>
-      <circle class="med ec4" cx="433.5" cy="3208" r="4"/>
+      <line class="whisk ec4" x1="467.9" y1="3208" x2="515.0" y2="3208"/>
+      <rect class="iqr ec4" x="419.8" y="3204" width="48.2" height="8" rx="2"/>
+      <line class="p99 ec4" x1="481.1" y1="3202" x2="481.1" y2="3214"/>
+      <circle class="mx ec4" cx="515.0" cy="3208" r="3.5"/>
+      <circle class="med ec4" cx="419.8" cy="3208" r="4"/>
       </g>
-      <text class="s" x="890" y="3212" text-anchor="end">3.30</text>
+      <text class="s" x="890" y="3212" text-anchor="end">2.69</text>
       <text class="s" x="898" y="3212" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3212" text-anchor="end">12.0</text>
+      <text class="s" x="950" y="3212" text-anchor="end">11.2</text>
       <text class="s" x="190" y="3228" text-anchor="end">B</text>
       <text class="s" x="206" y="3228">not run</text>
       <text class="s m lbl ec5" x="174" y="3252" text-anchor="end">crashcat/js</text>
       <text class="s" x="190" y="3252" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec5" x1="377.5" y1="3248" x2="455.7" y2="3248"/>
-      <rect class="iqr ec5" x="327.5" y="3244" width="50.1" height="8" rx="2"/>
-      <line class="p99 ec5" x1="396.7" y1="3242" x2="396.7" y2="3254"/>
-      <circle class="mx ec5" cx="455.7" cy="3248" r="3.5"/>
-      <circle class="med ec5" cx="327.5" cy="3248" r="4"/>
+      <line class="whisk ec5" x1="348.7" y1="3248" x2="395.4" y2="3248"/>
+      <rect class="iqr ec5" x="317.9" y="3244" width="30.8" height="8" rx="2"/>
+      <line class="p99 ec5" x1="368.0" y1="3242" x2="368.0" y2="3254"/>
+      <circle class="mx ec5" cx="395.4" cy="3248" r="3.5"/>
+      <circle class="med ec5" cx="317.9" cy="3248" r="4"/>
       </g>
-      <text class="s" x="890" y="3252" text-anchor="end">0.67</text>
+      <text class="s" x="890" y="3252" text-anchor="end">0.58</text>
       <text class="s" x="898" y="3252" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3252" text-anchor="end">4.6</text>
+      <text class="s" x="950" y="3252" text-anchor="end">1.9</text>
       <text class="s" x="190" y="3268" text-anchor="end">B</text>
       <text class="s" x="206" y="3268">not run</text>
       <text class="s m lbl ec6" x="174" y="3292" text-anchor="end">havok/wasm</text>
       <text class="s" x="190" y="3292" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec6" x1="285.0" y1="3288" x2="325.2" y2="3288"/>
-      <rect class="iqr ec6" x="267.5" y="3284" width="17.5" height="8" rx="2"/>
-      <line class="p99 ec6" x1="297.6" y1="3282" x2="297.6" y2="3294"/>
-      <circle class="mx ec6" cx="325.2" cy="3288" r="3.5"/>
-      <circle class="med ec6" cx="267.5" cy="3288" r="4"/>
+      <line class="whisk ec6" x1="350.3" y1="3288" x2="475.6" y2="3288"/>
+      <rect class="iqr ec6" x="272.6" y="3284" width="77.6" height="8" rx="2"/>
+      <line class="p99 ec6" x1="412.2" y1="3282" x2="412.2" y2="3294"/>
+      <circle class="mx ec6" cx="475.6" cy="3288" r="3.5"/>
+      <circle class="med ec6" cx="272.6" cy="3288" r="4"/>
       </g>
-      <text class="s" x="890" y="3292" text-anchor="end">0.27</text>
+      <text class="s" x="890" y="3292" text-anchor="end">0.30</text>
       <text class="s" x="898" y="3292" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3292" text-anchor="end">0.7</text>
+      <text class="s" x="950" y="3292" text-anchor="end">6.2</text>
       <text class="s" x="190" y="3308" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec6" x1="291.2" y1="3304" x2="402.7" y2="3304"/>
@@ -1931,15 +1931,15 @@
       <text class="s m lbl ec7" x="174" y="3332" text-anchor="end">jolt/wasm</text>
       <text class="s" x="190" y="3332" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec7" x1="322.2" y1="3328" x2="350.7" y2="3328"/>
-      <rect class="iqr ec7" x="301.1" y="3324" width="21.0" height="8" rx="2"/>
-      <line class="p99 ec7" x1="333.0" y1="3322" x2="333.0" y2="3334"/>
-      <circle class="mx ec7" cx="350.7" cy="3328" r="3.5"/>
-      <circle class="med ec7" cx="301.1" cy="3328" r="4"/>
+      <line class="whisk ec7" x1="330.0" y1="3328" x2="373.3" y2="3328"/>
+      <rect class="iqr ec7" x="304.9" y="3324" width="25.1" height="8" rx="2"/>
+      <line class="p99 ec7" x1="343.7" y1="3322" x2="343.7" y2="3334"/>
+      <circle class="mx ec7" cx="373.3" cy="3328" r="3.5"/>
+      <circle class="med ec7" cx="304.9" cy="3328" r="4"/>
       </g>
-      <text class="s" x="890" y="3332" text-anchor="end">0.45</text>
+      <text class="s" x="890" y="3332" text-anchor="end">0.48</text>
       <text class="s" x="898" y="3332" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3332" text-anchor="end">1.0</text>
+      <text class="s" x="950" y="3332" text-anchor="end">1.3</text>
       <text class="s" x="190" y="3348" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec7" x1="331.3" y1="3344" x2="383.4" y2="3344"/>
@@ -1954,15 +1954,15 @@
       <text class="s m lbl ec8" x="174" y="3372" text-anchor="end">jolt/wasm-mt</text>
       <text class="s" x="190" y="3372" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec8" x1="276.4" y1="3368" x2="311.7" y2="3368"/>
-      <rect class="iqr ec8" x="253.1" y="3364" width="23.4" height="8" rx="2"/>
-      <line class="p99 ec8" x1="289.6" y1="3362" x2="289.6" y2="3374"/>
-      <circle class="mx ec8" cx="311.7" cy="3368" r="3.5"/>
-      <circle class="med ec8" cx="253.1" cy="3368" r="4"/>
+      <line class="whisk ec8" x1="282.1" y1="3368" x2="345.9" y2="3368"/>
+      <rect class="iqr ec8" x="253.8" y="3364" width="28.3" height="8" rx="2"/>
+      <line class="p99 ec8" x1="297.7" y1="3362" x2="297.7" y2="3374"/>
+      <circle class="mx ec8" cx="345.9" cy="3368" r="3.5"/>
+      <circle class="med ec8" cx="253.8" cy="3368" r="4"/>
       </g>
       <text class="s" x="890" y="3372" text-anchor="end">0.22</text>
       <text class="s" x="898" y="3372" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3372" text-anchor="end">0.5</text>
+      <text class="s" x="950" y="3372" text-anchor="end">0.9</text>
       <text class="s" x="190" y="3388" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec8" x1="321.9" y1="3384" x2="478.0" y2="3384"/>
@@ -1977,15 +1977,15 @@
       <text class="s m lbl ec9" x="174" y="3412" text-anchor="end">physx/pgs</text>
       <text class="s" x="190" y="3412" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec9" x1="267.0" y1="3408" x2="308.8" y2="3408"/>
-      <rect class="iqr ec9" x="248.6" y="3404" width="18.3" height="8" rx="2"/>
-      <line class="p99 ec9" x1="282.4" y1="3402" x2="282.4" y2="3414"/>
-      <circle class="mx ec9" cx="308.8" cy="3408" r="3.5"/>
-      <circle class="med ec9" cx="248.6" cy="3408" r="4"/>
+      <line class="whisk ec9" x1="271.2" y1="3408" x2="328.1" y2="3408"/>
+      <rect class="iqr ec9" x="249.4" y="3404" width="21.8" height="8" rx="2"/>
+      <line class="p99 ec9" x1="296.8" y1="3402" x2="296.8" y2="3414"/>
+      <circle class="mx ec9" cx="328.1" cy="3408" r="3.5"/>
+      <circle class="med ec9" cx="249.4" cy="3408" r="4"/>
       </g>
       <text class="s num-best" x="890" y="3412" text-anchor="end">0.21</text>
       <text class="s" x="898" y="3412" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3412" text-anchor="end">0.5</text>
+      <text class="s" x="950" y="3412" text-anchor="end">0.7</text>
       <text class="s" x="190" y="3428" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec9" x1="268.5" y1="3424" x2="312.8" y2="3424"/>
@@ -2000,15 +2000,15 @@
       <text class="s m lbl ec10" x="174" y="3452" text-anchor="end">physx/tgs</text>
       <text class="s" x="190" y="3452" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec10" x1="282.9" y1="3448" x2="346.2" y2="3448"/>
-      <rect class="iqr ec10" x="264.0" y="3444" width="19.0" height="8" rx="2"/>
-      <line class="p99 ec10" x1="299.0" y1="3442" x2="299.0" y2="3454"/>
-      <circle class="mx ec10" cx="346.2" cy="3448" r="3.5"/>
-      <circle class="med ec10" cx="264.0" cy="3448" r="4"/>
+      <line class="whisk ec10" x1="286.1" y1="3448" x2="352.3" y2="3448"/>
+      <rect class="iqr ec10" x="263.8" y="3444" width="22.3" height="8" rx="2"/>
+      <line class="p99 ec10" x1="309.4" y1="3442" x2="309.4" y2="3454"/>
+      <circle class="mx ec10" cx="352.3" cy="3448" r="3.5"/>
+      <circle class="med ec10" cx="263.8" cy="3448" r="4"/>
       </g>
       <text class="s" x="890" y="3452" text-anchor="end">0.26</text>
       <text class="s" x="898" y="3452" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3452" text-anchor="end">0.9</text>
+      <text class="s" x="950" y="3452" text-anchor="end">1.0</text>
       <text class="s" x="190" y="3468" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec10" x1="285.5" y1="3464" x2="371.8" y2="3464"/>
@@ -2023,15 +2023,15 @@
       <text class="s m lbl ec11" x="174" y="3492" text-anchor="end">physx/tgs-det</text>
       <text class="s" x="190" y="3492" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec11" x1="322.7" y1="3488" x2="370.8" y2="3488"/>
-      <rect class="iqr ec11" x="307.4" y="3484" width="15.3" height="8" rx="2"/>
-      <line class="p99 ec11" x1="336.5" y1="3482" x2="336.5" y2="3494"/>
-      <circle class="mx ec11" cx="370.8" cy="3488" r="3.5"/>
-      <circle class="med ec11" cx="307.4" cy="3488" r="4"/>
+      <line class="whisk ec11" x1="325.1" y1="3488" x2="383.5" y2="3488"/>
+      <rect class="iqr ec11" x="307.5" y="3484" width="17.7" height="8" rx="2"/>
+      <line class="p99 ec11" x1="348.0" y1="3482" x2="348.0" y2="3494"/>
+      <circle class="mx ec11" cx="383.5" cy="3488" r="3.5"/>
+      <circle class="med ec11" cx="307.5" cy="3488" r="4"/>
       </g>
       <text class="s" x="890" y="3492" text-anchor="end">0.50</text>
       <text class="s" x="898" y="3492" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3492" text-anchor="end">1.3</text>
+      <text class="s" x="950" y="3492" text-anchor="end">1.6</text>
       <text class="s" x="190" y="3508" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec11" x1="327.3" y1="3504" x2="416.3" y2="3504"/>
@@ -2046,15 +2046,15 @@
       <text class="s m lbl ec12" x="174" y="3532" text-anchor="end">rapier/compat</text>
       <text class="s" x="190" y="3532" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec12" x1="338.5" y1="3528" x2="367.3" y2="3528"/>
-      <rect class="iqr ec12" x="322.1" y="3524" width="16.4" height="8" rx="2"/>
-      <line class="p99 ec12" x1="350.3" y1="3522" x2="350.3" y2="3534"/>
-      <circle class="mx ec12" cx="367.3" cy="3528" r="3.5"/>
-      <circle class="med ec12" cx="322.1" cy="3528" r="4"/>
+      <line class="whisk ec12" x1="344.2" y1="3528" x2="408.8" y2="3528"/>
+      <rect class="iqr ec12" x="323.6" y="3524" width="20.6" height="8" rx="2"/>
+      <line class="p99 ec12" x1="361.0" y1="3522" x2="361.0" y2="3534"/>
+      <circle class="mx ec12" cx="408.8" cy="3528" r="3.5"/>
+      <circle class="med ec12" cx="323.6" cy="3528" r="4"/>
       </g>
-      <text class="s" x="890" y="3532" text-anchor="end">0.62</text>
+      <text class="s" x="890" y="3532" text-anchor="end">0.64</text>
       <text class="s" x="898" y="3532" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3532" text-anchor="end">1.2</text>
+      <text class="s" x="950" y="3532" text-anchor="end">2.3</text>
       <text class="s" x="190" y="3548" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec12" x1="339.3" y1="3544" x2="348.9" y2="3544"/>
@@ -2069,15 +2069,15 @@
       <text class="s m lbl ec13" x="174" y="3572" text-anchor="end">rapier/deterministic</text>
       <text class="s" x="190" y="3572" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec13" x1="343.3" y1="3568" x2="380.6" y2="3568"/>
-      <rect class="iqr ec13" x="327.3" y="3564" width="16.0" height="8" rx="2"/>
-      <line class="p99 ec13" x1="352.7" y1="3562" x2="352.7" y2="3574"/>
-      <circle class="mx ec13" cx="380.6" cy="3568" r="3.5"/>
-      <circle class="med ec13" cx="327.3" cy="3568" r="4"/>
+      <line class="whisk ec13" x1="344.5" y1="3568" x2="393.6" y2="3568"/>
+      <rect class="iqr ec13" x="326.6" y="3564" width="17.9" height="8" rx="2"/>
+      <line class="p99 ec13" x1="359.9" y1="3562" x2="359.9" y2="3574"/>
+      <circle class="mx ec13" cx="393.6" cy="3568" r="3.5"/>
+      <circle class="med ec13" cx="326.6" cy="3568" r="4"/>
       </g>
       <text class="s" x="890" y="3572" text-anchor="end">0.67</text>
       <text class="s" x="898" y="3572" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3572" text-anchor="end">1.5</text>
+      <text class="s" x="950" y="3572" text-anchor="end">1.8</text>
       <text class="s" x="190" y="3588" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec13" x1="345.4" y1="3584" x2="401.2" y2="3584"/>
@@ -2092,15 +2092,15 @@
       <text class="s m lbl ec14" x="174" y="3612" text-anchor="end">rapier/simd</text>
       <text class="s" x="190" y="3612" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="whisk ec14" x1="292.9" y1="3608" x2="344.2" y2="3608"/>
-      <rect class="iqr ec14" x="271.6" y="3604" width="21.3" height="8" rx="2"/>
-      <line class="p99 ec14" x1="306.4" y1="3602" x2="306.4" y2="3614"/>
-      <circle class="mx ec14" cx="344.2" cy="3608" r="3.5"/>
-      <circle class="med ec14" cx="271.6" cy="3608" r="4"/>
+      <line class="whisk ec14" x1="295.2" y1="3608" x2="342.7" y2="3608"/>
+      <rect class="iqr ec14" x="274.1" y="3604" width="21.1" height="8" rx="2"/>
+      <line class="p99 ec14" x1="308.4" y1="3602" x2="308.4" y2="3614"/>
+      <circle class="mx ec14" cx="342.7" cy="3608" r="3.5"/>
+      <circle class="med ec14" cx="274.1" cy="3608" r="4"/>
       </g>
-      <text class="s" x="890" y="3612" text-anchor="end">0.29</text>
+      <text class="s" x="890" y="3612" text-anchor="end">0.30</text>
       <text class="s" x="898" y="3612" text-anchor="middle">·</text>
-      <text class="s" x="950" y="3612" text-anchor="end">0.9</text>
+      <text class="s" x="950" y="3612" text-anchor="end">0.8</text>
       <text class="s" x="190" y="3628" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="whisk ec14" x1="279.3" y1="3624" x2="300.9" y2="3624"/>
@@ -2125,16 +2125,16 @@
     </div>
     <figcaption>Step time of every engine on every scene, one colour per engine, rows sorted by name, one line per machine: A solid, B dashed. Medians over 3 runs, after 60 warm-up steps; the full numbers are at the end of the page.</figcaption>
   </figure>
-  <p>On machine A, fastest median: <code>havok/wasm</code> on <code>pyramid</code> and <code>inverted-pyramid</code>, <code>box3d/wasm-mt</code> on <code>pile</code> and <code>convex-pile</code>, <code>jolt/wasm-mt</code> on <code>pile-10k</code> and <code>physx/pgs</code> on <code>dominoes</code>. On <code>pile-10k</code>, the biggest scene, the spread is 28.5 times, from 8.98 ms to 256 ms.</p>
-  <p>Machine B (Apple M1 Max) against A: a typical step is 1.06 times as fast, from 1.73 times as fast (<code>box3d/wasm</code> on <code>pile-10k</code>) to 2.07 times as slow (<code>jolt/wasm-mt</code> on <code>convex-pile</code>). The order of the builds on <code>pile-10k</code> changes: <code>jolt/wasm-mt</code>, <code>havok/wasm</code>, <code>box3d/wasm</code>, <code>rapier/simd</code>, <code>physx/pgs</code>, <code>physx/tgs</code>, <code>physx/tgs-det</code>, <code>jolt/wasm</code>, <code>rapier/deterministic</code>, <code>rapier/compat</code> and <code>ammo/wasm</code>.</p>
-  <p>Single slow steps show as a stutter in a game. Steps longer than one frame on machine A: <code>cannon/js</code> and <code>crashcat/js</code> on <code>pile</code>, <code>ammo/wasm</code>, <code>box3d/wasm</code>, <code>crashcat/js</code> and <code>havok/wasm</code> on <code>convex-pile</code> and every build on <code>pile-10k</code>. A lone slow step can also be a pause of Node's garbage collector, so a high p99 matters more than one slowest step.</p>
+  <p>On machine A, fastest median: <code>havok/wasm</code> on <code>pyramid</code> and <code>inverted-pyramid</code>, <code>box3d/wasm-mt</code> on <code>pile</code> and <code>convex-pile</code>, <code>jolt/wasm-mt</code> on <code>pile-10k</code> and <code>physx/pgs</code> on <code>dominoes</code>. On <code>pile-10k</code>, the biggest scene, the spread is 30.5 times, from 8.78 ms to 268 ms.</p>
+  <p>Machine B (Apple M1 Max) against A: a typical step is 1.06 times as fast, from 1.65 times as fast (<code>box3d/wasm</code> on <code>pile-10k</code>) to 2.44 times as slow (<code>jolt/wasm-mt</code> on <code>convex-pile</code>). The order of the builds on <code>pile-10k</code> changes: <code>jolt/wasm-mt</code>, <code>havok/wasm</code>, <code>box3d/wasm</code>, <code>rapier/simd</code>, <code>physx/pgs</code>, <code>physx/tgs</code>, <code>physx/tgs-det</code>, <code>jolt/wasm</code>, <code>rapier/deterministic</code>, <code>rapier/compat</code> and <code>ammo/wasm</code>.</p>
+  <p>Single slow steps show as a stutter in a game. Steps longer than one frame on machine A: <code>cannon/js</code> on <code>pyramid</code>, <code>cannon/js</code>, <code>crashcat/js</code> and <code>rapier/deterministic</code> on <code>pile</code>, <code>ammo/wasm</code>, <code>box3d/wasm</code>, <code>crashcat/js</code> and <code>physx/tgs</code> on <code>convex-pile</code> and <code>ammo/wasm</code>, <code>box3d/wasm</code>, <code>box3d/wasm-mt</code>, <code>crashcat/js</code>, <code>havok/wasm</code>, <code>jolt/wasm</code>, <code>physx/pgs</code>, <code>physx/tgs</code>, <code>physx/tgs-det</code>, <code>rapier/compat</code>, <code>rapier/deterministic</code> and <code>rapier/simd</code> on <code>pile-10k</code>. A lone slow step can also be a pause of Node's garbage collector, so a high p99 matters more than one slowest step.</p>
   <p>Could not run: <code>cannon/js</code> on <code>pile-10k</code> ran out of JavaScript memory (machine A).</p>
   <p>A run stops when it takes longer than 180 s. Too slow to finish, so not timed: <code>cannon/js</code> on <code>convex-pile</code> (machine A).</p>
 
   <h2 id="startup">Load and build time</h2>
   <p>Load time is paid once, when the page or server starts.</p>
   <figure>
-    <div class="wide"><svg viewBox="0 0 960 644" role="img" aria-label="Range of load times per engine over 6 processes: jolt/wasm-mt on A 2697 to 3240 ms, jolt/wasm-mt on B 2847 to 4609 ms, jolt/wasm on A 495 to 621 ms, jolt/wasm on B 402 to 585 ms, box3d/wasm-mt on A 529 to 611 ms, cannon/js on A 125 to 215 ms, physx/pgs on A 145 to 172 ms, physx/pgs on B 129 to 164 ms, physx/tgs on A 142 to 161 ms, physx/tgs on B 128 to 139 ms, physx/tgs-det on A 142 to 157 ms, physx/tgs-det on B 123 to 177 ms, ammo/wasm on A 41 to 105 ms, ammo/wasm on B 34 to 42 ms, rapier/compat on A 57 to 69 ms, rapier/compat on B 54 to 66 ms, crashcat/js on A 57 to 66 ms, rapier/simd on A 61 to 65 ms, rapier/simd on B 55 to 61 ms, rapier/deterministic on A 56 to 65 ms, rapier/deterministic on B 53 to 58 ms, box3d/wasm on A 36 to 43 ms, box3d/wasm on B 28 to 42 ms, havok/wasm on A 25 to 30 ms, havok/wasm on B 18 to 24 ms">
+    <div class="wide"><svg viewBox="0 0 960 644" role="img" aria-label="Range of load times per engine over 6 processes: jolt/wasm-mt on A 253 to 276 ms, jolt/wasm-mt on B 2847 to 4609 ms, box3d/wasm-mt on A 139 to 170 ms, physx/tgs on A 106 to 131 ms, physx/tgs on B 128 to 139 ms, physx/pgs on A 106 to 119 ms, physx/pgs on B 129 to 164 ms, physx/tgs-det on A 107 to 113 ms, physx/tgs-det on B 123 to 177 ms, jolt/wasm on A 72 to 109 ms, jolt/wasm on B 402 to 585 ms, rapier/compat on A 59 to 73 ms, rapier/compat on B 54 to 66 ms, rapier/simd on A 61 to 69 ms, rapier/simd on B 55 to 61 ms, rapier/deterministic on A 59 to 62 ms, rapier/deterministic on B 53 to 58 ms, cannon/js on A 36 to 53 ms, box3d/wasm on A 27 to 34 ms, box3d/wasm on B 28 to 42 ms, ammo/wasm on A 26 to 31 ms, ammo/wasm on B 34 to 42 ms, havok/wasm on A 20 to 28 ms, havok/wasm on B 18 to 24 ms, crashcat/js on A 23 to 27 ms">
       <line class="grid" x1="200.0" y1="14" x2="200.0" y2="612"/>
       <text class="s" x="200.0" y="632" text-anchor="middle">0 ms</text>
       <line class="grid" x1="365.0" y1="14" x2="365.0" y2="612"/>
@@ -2148,191 +2148,191 @@
       <text class="s m lbl ec8" x="174" y="36" text-anchor="end">jolt/wasm-mt</text>
       <text class="s" x="190" y="36" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec8" x1="556.0" y1="32" x2="627.6" y2="32"/>
-      <circle class="rng-end ec8" cx="556.0" cy="32" r="4"/><circle class="rng-end ec8" cx="627.6" cy="32" r="4"/>
+      <line class="rng ec8" x1="233.4" y1="32" x2="236.5" y2="32"/>
+      <circle class="rng-end ec8" cx="233.4" cy="32" r="4"/><circle class="rng-end ec8" cx="236.5" cy="32" r="4"/>
       </g>
-      <text class="s" x="637.6" y="36">2697–3240</text>
+      <text class="s" x="246.5" y="36">253–276</text>
       <text class="s" x="190" y="52" text-anchor="end">B</text>
       <g class="mrow alt">
       <line class="rng ec8" x1="575.8" y1="48" x2="808.4" y2="48"/>
       <circle class="rng-end ec8" cx="575.8" cy="48" r="4"/><circle class="rng-end ec8" cx="808.4" cy="48" r="4"/>
       </g>
       <text class="s" x="818.4" y="52">2847–4609</text>
-      <text class="s m lbl ec7" x="174" y="78" text-anchor="end">jolt/wasm</text>
+      <text class="s m lbl ec3" x="174" y="78" text-anchor="end">box3d/wasm-mt</text>
       <text class="s" x="190" y="78" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec7" x1="265.4" y1="74" x2="281.9" y2="74"/>
-      <circle class="rng-end ec7" cx="265.4" cy="74" r="4"/><circle class="rng-end ec7" cx="281.9" cy="74" r="4"/>
+      <line class="rng ec3" x1="218.3" y1="74" x2="222.4" y2="74"/>
+      <circle class="rng-end ec3" cx="218.3" cy="74" r="4"/><circle class="rng-end ec3" cx="222.4" cy="74" r="4"/>
       </g>
-      <text class="s" x="291.9" y="78">495–621</text>
+      <text class="s" x="232.4" y="78">139–170</text>
       <text class="s" x="190" y="94" text-anchor="end">B</text>
-      <g class="mrow alt">
-      <line class="rng ec7" x1="253.1" y1="90" x2="277.3" y2="90"/>
-      <circle class="rng-end ec7" cx="253.1" cy="90" r="4"/><circle class="rng-end ec7" cx="277.3" cy="90" r="4"/>
-      </g>
-      <text class="s" x="287.3" y="94">402–585</text>
-      <text class="s m lbl ec3" x="174" y="120" text-anchor="end">box3d/wasm-mt</text>
+      <text class="s m lbl ec10" x="174" y="120" text-anchor="end">physx/tgs</text>
       <text class="s" x="190" y="120" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec3" x1="269.9" y1="116" x2="280.6" y2="116"/>
-      <circle class="rng-end ec3" cx="269.9" cy="116" r="4"/><circle class="rng-end ec3" cx="280.6" cy="116" r="4"/>
+      <line class="rng ec10" x1="214.0" y1="116" x2="217.3" y2="116"/>
+      <circle class="rng-end ec10" cx="214.0" cy="116" r="4"/><circle class="rng-end ec10" cx="217.3" cy="116" r="4"/>
       </g>
-      <text class="s" x="290.6" y="120">529–611</text>
+      <text class="s" x="227.3" y="120">106–131</text>
       <text class="s" x="190" y="136" text-anchor="end">B</text>
-      <text class="s m lbl ec4" x="174" y="162" text-anchor="end">cannon/js</text>
+      <g class="mrow alt">
+      <line class="rng ec10" x1="216.9" y1="132" x2="218.4" y2="132"/>
+      <circle class="rng-end ec10" cx="216.9" cy="132" r="4"/><circle class="rng-end ec10" cx="218.4" cy="132" r="4"/>
+      </g>
+      <text class="s" x="228.4" y="136">128–139</text>
+      <text class="s m lbl ec9" x="174" y="162" text-anchor="end">physx/pgs</text>
       <text class="s" x="190" y="162" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec4" x1="216.5" y1="158" x2="228.3" y2="158"/>
-      <circle class="rng-end ec4" cx="216.5" cy="158" r="4"/><circle class="rng-end ec4" cx="228.3" cy="158" r="4"/>
+      <line class="rng ec9" x1="214.0" y1="158" x2="215.7" y2="158"/>
+      <circle class="rng-end ec9" cx="214.0" cy="158" r="4"/><circle class="rng-end ec9" cx="215.7" cy="158" r="4"/>
       </g>
-      <text class="s" x="238.3" y="162">125–215</text>
+      <text class="s" x="225.7" y="162">106–119</text>
       <text class="s" x="190" y="178" text-anchor="end">B</text>
-      <text class="s m lbl ec9" x="174" y="204" text-anchor="end">physx/pgs</text>
+      <g class="mrow alt">
+      <line class="rng ec9" x1="217.0" y1="174" x2="221.7" y2="174"/>
+      <circle class="rng-end ec9" cx="217.0" cy="174" r="4"/><circle class="rng-end ec9" cx="221.7" cy="174" r="4"/>
+      </g>
+      <text class="s" x="231.7" y="178">129–164</text>
+      <text class="s m lbl ec11" x="174" y="204" text-anchor="end">physx/tgs-det</text>
       <text class="s" x="190" y="204" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec9" x1="219.2" y1="200" x2="222.7" y2="200"/>
-      <circle class="rng-end ec9" cx="219.2" cy="200" r="4"/><circle class="rng-end ec9" cx="222.7" cy="200" r="4"/>
+      <line class="rng ec11" x1="214.1" y1="200" x2="215.0" y2="200"/>
+      <circle class="rng-end ec11" cx="214.1" cy="200" r="4"/><circle class="rng-end ec11" cx="215.0" cy="200" r="4"/>
       </g>
-      <text class="s" x="232.7" y="204">145–172</text>
+      <text class="s" x="225.0" y="204">107–113</text>
       <text class="s" x="190" y="220" text-anchor="end">B</text>
       <g class="mrow alt">
-      <line class="rng ec9" x1="217.0" y1="216" x2="221.7" y2="216"/>
-      <circle class="rng-end ec9" cx="217.0" cy="216" r="4"/><circle class="rng-end ec9" cx="221.7" cy="216" r="4"/>
+      <line class="rng ec11" x1="216.3" y1="216" x2="223.4" y2="216"/>
+      <circle class="rng-end ec11" cx="216.3" cy="216" r="4"/><circle class="rng-end ec11" cx="223.4" cy="216" r="4"/>
       </g>
-      <text class="s" x="231.7" y="220">129–164</text>
-      <text class="s m lbl ec10" x="174" y="246" text-anchor="end">physx/tgs</text>
+      <text class="s" x="233.4" y="220">123–177</text>
+      <text class="s m lbl ec7" x="174" y="246" text-anchor="end">jolt/wasm</text>
       <text class="s" x="190" y="246" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec10" x1="218.7" y1="242" x2="221.3" y2="242"/>
-      <circle class="rng-end ec10" cx="218.7" cy="242" r="4"/><circle class="rng-end ec10" cx="221.3" cy="242" r="4"/>
+      <line class="rng ec7" x1="209.5" y1="242" x2="214.4" y2="242"/>
+      <circle class="rng-end ec7" cx="209.5" cy="242" r="4"/><circle class="rng-end ec7" cx="214.4" cy="242" r="4"/>
       </g>
-      <text class="s" x="231.3" y="246">142–161</text>
+      <text class="s" x="224.4" y="246">72–109</text>
       <text class="s" x="190" y="262" text-anchor="end">B</text>
       <g class="mrow alt">
-      <line class="rng ec10" x1="216.9" y1="258" x2="218.4" y2="258"/>
-      <circle class="rng-end ec10" cx="216.9" cy="258" r="4"/><circle class="rng-end ec10" cx="218.4" cy="258" r="4"/>
+      <line class="rng ec7" x1="253.1" y1="258" x2="277.3" y2="258"/>
+      <circle class="rng-end ec7" cx="253.1" cy="258" r="4"/><circle class="rng-end ec7" cx="277.3" cy="258" r="4"/>
       </g>
-      <text class="s" x="228.4" y="262">128–139</text>
-      <text class="s m lbl ec11" x="174" y="288" text-anchor="end">physx/tgs-det</text>
+      <text class="s" x="287.3" y="262">402–585</text>
+      <text class="s m lbl ec12" x="174" y="288" text-anchor="end">rapier/compat</text>
       <text class="s" x="190" y="288" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec11" x1="218.8" y1="284" x2="220.7" y2="284"/>
-      <circle class="rng-end ec11" cx="218.8" cy="284" r="4"/><circle class="rng-end ec11" cx="220.7" cy="284" r="4"/>
+      <line class="rng ec12" x1="207.8" y1="284" x2="209.6" y2="284"/>
+      <circle class="rng-end ec12" cx="207.8" cy="284" r="4"/><circle class="rng-end ec12" cx="209.6" cy="284" r="4"/>
       </g>
-      <text class="s" x="230.7" y="288">142–157</text>
+      <text class="s" x="219.6" y="288">59–73</text>
       <text class="s" x="190" y="304" text-anchor="end">B</text>
       <g class="mrow alt">
-      <line class="rng ec11" x1="216.3" y1="300" x2="223.4" y2="300"/>
-      <circle class="rng-end ec11" cx="216.3" cy="300" r="4"/><circle class="rng-end ec11" cx="223.4" cy="300" r="4"/>
+      <line class="rng ec12" x1="207.1" y1="300" x2="208.7" y2="300"/>
+      <circle class="rng-end ec12" cx="207.1" cy="300" r="4"/><circle class="rng-end ec12" cx="208.7" cy="300" r="4"/>
       </g>
-      <text class="s" x="233.4" y="304">123–177</text>
-      <text class="s m lbl ec1" x="174" y="330" text-anchor="end">ammo/wasm</text>
+      <text class="s" x="218.7" y="304">54–66</text>
+      <text class="s m lbl ec14" x="174" y="330" text-anchor="end">rapier/simd</text>
       <text class="s" x="190" y="330" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec1" x1="205.4" y1="326" x2="213.9" y2="326"/>
-      <circle class="rng-end ec1" cx="205.4" cy="326" r="4"/><circle class="rng-end ec1" cx="213.9" cy="326" r="4"/>
+      <line class="rng ec14" x1="208.0" y1="326" x2="209.1" y2="326"/>
+      <circle class="rng-end ec14" cx="208.0" cy="326" r="4"/><circle class="rng-end ec14" cx="209.1" cy="326" r="4"/>
       </g>
-      <text class="s" x="223.9" y="330">41–105</text>
+      <text class="s" x="219.1" y="330">61–69</text>
       <text class="s" x="190" y="346" text-anchor="end">B</text>
       <g class="mrow alt">
-      <line class="rng ec1" x1="204.4" y1="342" x2="205.6" y2="342"/>
-      <circle class="rng-end ec1" cx="204.4" cy="342" r="4"/><circle class="rng-end ec1" cx="205.6" cy="342" r="4"/>
+      <line class="rng ec14" x1="207.2" y1="342" x2="208.1" y2="342"/>
+      <circle class="rng-end ec14" cx="207.2" cy="342" r="4"/><circle class="rng-end ec14" cx="208.1" cy="342" r="4"/>
       </g>
-      <text class="s" x="215.6" y="346">34–42</text>
-      <text class="s m lbl ec12" x="174" y="372" text-anchor="end">rapier/compat</text>
+      <text class="s" x="218.1" y="346">55–61</text>
+      <text class="s m lbl ec13" x="174" y="372" text-anchor="end">rapier/deterministic</text>
       <text class="s" x="190" y="372" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec12" x1="207.5" y1="368" x2="209.1" y2="368"/>
-      <circle class="rng-end ec12" cx="207.5" cy="368" r="4"/><circle class="rng-end ec12" cx="209.1" cy="368" r="4"/>
+      <line class="rng ec13" x1="207.8" y1="368" x2="208.2" y2="368"/>
+      <circle class="rng-end ec13" cx="207.8" cy="368" r="4"/><circle class="rng-end ec13" cx="208.2" cy="368" r="4"/>
       </g>
-      <text class="s" x="219.1" y="372">57–69</text>
+      <text class="s" x="218.2" y="372">59–62</text>
       <text class="s" x="190" y="388" text-anchor="end">B</text>
       <g class="mrow alt">
-      <line class="rng ec12" x1="207.1" y1="384" x2="208.7" y2="384"/>
-      <circle class="rng-end ec12" cx="207.1" cy="384" r="4"/><circle class="rng-end ec12" cx="208.7" cy="384" r="4"/>
+      <line class="rng ec13" x1="207.0" y1="384" x2="207.7" y2="384"/>
+      <circle class="rng-end ec13" cx="207.0" cy="384" r="4"/><circle class="rng-end ec13" cx="207.7" cy="384" r="4"/>
       </g>
-      <text class="s" x="218.7" y="388">54–66</text>
-      <text class="s m lbl ec5" x="174" y="414" text-anchor="end">crashcat/js</text>
+      <text class="s" x="217.7" y="388">53–58</text>
+      <text class="s m lbl ec4" x="174" y="414" text-anchor="end">cannon/js</text>
       <text class="s" x="190" y="414" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec5" x1="207.5" y1="410" x2="208.8" y2="410"/>
-      <circle class="rng-end ec5" cx="207.5" cy="410" r="4"/><circle class="rng-end ec5" cx="208.8" cy="410" r="4"/>
+      <line class="rng ec4" x1="204.8" y1="410" x2="206.9" y2="410"/>
+      <circle class="rng-end ec4" cx="204.8" cy="410" r="4"/><circle class="rng-end ec4" cx="206.9" cy="410" r="4"/>
       </g>
-      <text class="s" x="218.8" y="414">57–66</text>
+      <text class="s" x="216.9" y="414">36–53</text>
       <text class="s" x="190" y="430" text-anchor="end">B</text>
-      <text class="s m lbl ec14" x="174" y="456" text-anchor="end">rapier/simd</text>
+      <text class="s m lbl ec2" x="174" y="456" text-anchor="end">box3d/wasm</text>
       <text class="s" x="190" y="456" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec14" x1="208.1" y1="452" x2="208.6" y2="452"/>
-      <circle class="rng-end ec14" cx="208.1" cy="452" r="4"/><circle class="rng-end ec14" cx="208.6" cy="452" r="4"/>
+      <line class="rng ec2" x1="203.5" y1="452" x2="204.5" y2="452"/>
+      <circle class="rng-end ec2" cx="203.5" cy="452" r="4"/><circle class="rng-end ec2" cx="204.5" cy="452" r="4"/>
       </g>
-      <text class="s" x="218.6" y="456">61–65</text>
+      <text class="s" x="214.5" y="456">27–34</text>
       <text class="s" x="190" y="472" text-anchor="end">B</text>
       <g class="mrow alt">
-      <line class="rng ec14" x1="207.2" y1="468" x2="208.1" y2="468"/>
-      <circle class="rng-end ec14" cx="207.2" cy="468" r="4"/><circle class="rng-end ec14" cx="208.1" cy="468" r="4"/>
+      <line class="rng ec2" x1="203.7" y1="468" x2="205.5" y2="468"/>
+      <circle class="rng-end ec2" cx="203.7" cy="468" r="4"/><circle class="rng-end ec2" cx="205.5" cy="468" r="4"/>
       </g>
-      <text class="s" x="218.1" y="472">55–61</text>
-      <text class="s m lbl ec13" x="174" y="498" text-anchor="end">rapier/deterministic</text>
+      <text class="s" x="215.5" y="472">28–42</text>
+      <text class="s m lbl ec1" x="174" y="498" text-anchor="end">ammo/wasm</text>
       <text class="s" x="190" y="498" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec13" x1="207.4" y1="494" x2="208.6" y2="494"/>
-      <circle class="rng-end ec13" cx="207.4" cy="494" r="4"/><circle class="rng-end ec13" cx="208.6" cy="494" r="4"/>
+      <line class="rng ec1" x1="203.5" y1="494" x2="204.1" y2="494"/>
+      <circle class="rng-end ec1" cx="203.5" cy="494" r="4"/><circle class="rng-end ec1" cx="204.1" cy="494" r="4"/>
       </g>
-      <text class="s" x="218.6" y="498">56–65</text>
+      <text class="s" x="214.1" y="498">26–31</text>
       <text class="s" x="190" y="514" text-anchor="end">B</text>
       <g class="mrow alt">
-      <line class="rng ec13" x1="207.0" y1="510" x2="207.7" y2="510"/>
-      <circle class="rng-end ec13" cx="207.0" cy="510" r="4"/><circle class="rng-end ec13" cx="207.7" cy="510" r="4"/>
+      <line class="rng ec1" x1="204.4" y1="510" x2="205.6" y2="510"/>
+      <circle class="rng-end ec1" cx="204.4" cy="510" r="4"/><circle class="rng-end ec1" cx="205.6" cy="510" r="4"/>
       </g>
-      <text class="s" x="217.7" y="514">53–58</text>
-      <text class="s m lbl ec2" x="174" y="540" text-anchor="end">box3d/wasm</text>
+      <text class="s" x="215.6" y="514">34–42</text>
+      <text class="s m lbl ec6" x="174" y="540" text-anchor="end">havok/wasm</text>
       <text class="s" x="190" y="540" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec2" x1="204.8" y1="536" x2="205.7" y2="536"/>
-      <circle class="rng-end ec2" cx="204.8" cy="536" r="4"/><circle class="rng-end ec2" cx="205.7" cy="536" r="4"/>
+      <line class="rng ec6" x1="202.7" y1="536" x2="203.7" y2="536"/>
+      <circle class="rng-end ec6" cx="202.7" cy="536" r="4"/><circle class="rng-end ec6" cx="203.7" cy="536" r="4"/>
       </g>
-      <text class="s" x="215.7" y="540">36–43</text>
+      <text class="s" x="213.7" y="540">20–28</text>
       <text class="s" x="190" y="556" text-anchor="end">B</text>
       <g class="mrow alt">
-      <line class="rng ec2" x1="203.7" y1="552" x2="205.5" y2="552"/>
-      <circle class="rng-end ec2" cx="203.7" cy="552" r="4"/><circle class="rng-end ec2" cx="205.5" cy="552" r="4"/>
+      <line class="rng ec6" x1="202.3" y1="552" x2="203.2" y2="552"/>
+      <circle class="rng-end ec6" cx="202.3" cy="552" r="4"/><circle class="rng-end ec6" cx="203.2" cy="552" r="4"/>
       </g>
-      <text class="s" x="215.5" y="556">28–42</text>
-      <text class="s m lbl ec6" x="174" y="582" text-anchor="end">havok/wasm</text>
+      <text class="s" x="213.2" y="556">18–24</text>
+      <text class="s m lbl ec5" x="174" y="582" text-anchor="end">crashcat/js</text>
       <text class="s" x="190" y="582" text-anchor="end">A</text>
       <g class="mrow">
-      <line class="rng ec6" x1="203.2" y1="578" x2="204.0" y2="578"/>
-      <circle class="rng-end ec6" cx="203.2" cy="578" r="4"/><circle class="rng-end ec6" cx="204.0" cy="578" r="4"/>
+      <line class="rng ec5" x1="203.1" y1="578" x2="203.6" y2="578"/>
+      <circle class="rng-end ec5" cx="203.1" cy="578" r="4"/><circle class="rng-end ec5" cx="203.6" cy="578" r="4"/>
       </g>
-      <text class="s" x="214.0" y="582">25–30</text>
+      <text class="s" x="213.6" y="582">23–27</text>
       <text class="s" x="190" y="598" text-anchor="end">B</text>
-      <g class="mrow alt">
-      <line class="rng ec6" x1="202.3" y1="594" x2="203.2" y2="594"/>
-      <circle class="rng-end ec6" cx="202.3" cy="594" r="4"/><circle class="rng-end ec6" cx="203.2" cy="594" r="4"/>
-      </g>
-      <text class="s" x="213.2" y="598">18–24</text>
     </svg></div>
-    <figcaption>Time to load and start each engine in a new Node process, shortest to longest over 6 processes (one per scene), longest first, one line per machine (A solid). Load time changes a lot between processes, so it is shown as a range. Some load times on machines A and B are too high: they were measured under the tsx loader, which rewrote each engine's JavaScript as it loaded. Jolt was slowed most, because its file is 3 MB and the threaded build loads it again in each of its 16 worker threads. Running the benchmark again on those machines fixes this.</figcaption>
+    <figcaption>Time to load and start each engine in a new Node process, shortest to longest over 6 processes (one per scene), longest first, one line per machine (A solid). Load time changes a lot between processes, so it is shown as a range. Some load times on machine B are too high: they were measured under the tsx loader, which rewrote each engine's JavaScript as it loaded. Jolt was slowed most, because its file is 3 MB and the threaded build loads it again in each of its 16 worker threads. Running the benchmark again on that machine fixes this.</figcaption>
   </figure>
   <figure>
     <div class="scroll">
       <table class="matrix">
         <thead><tr><th>Engine</th><th class="num">build ms A</th><th class="num">build ms B</th><th class="barcell"></th><th class="num">read back ms A</th><th class="num">read back ms B</th></tr></thead>
         <tbody>
-          <tr><td><code class="eng ec6">havok/wasm</code></td><td class="num">353.8</td><td class="num">300.3</td><td class="barcell"><span class="bar ec6" style="--v:100.0%"></span></td><td class="num">3.54</td><td class="num">5.48</td></tr>
-          <tr><td><code class="eng ec11">physx/tgs-det</code></td><td class="num">312.2</td><td class="num">264.1</td><td class="barcell"><span class="bar ec11" style="--v:88.2%"></span></td><td class="num">2.54</td><td class="num">2.70</td></tr>
-          <tr><td><code class="eng ec10">physx/tgs</code></td><td class="num">295.0</td><td class="num">268.3</td><td class="barcell"><span class="bar ec10" style="--v:83.4%"></span></td><td class="num">2.55</td><td class="num">2.73</td></tr>
-          <tr><td><code class="eng ec9">physx/pgs</code></td><td class="num">284.2</td><td class="num">273.1</td><td class="barcell"><span class="bar ec9" style="--v:80.3%"></span></td><td class="num">2.50</td><td class="num">2.56</td></tr>
-          <tr><td><code class="eng ec5">crashcat/js</code></td><td class="num">161.6</td><td class="num">–</td><td class="barcell"><span class="bar ec5" style="--v:45.7%"></span></td><td class="num">0.54</td><td class="num">–</td></tr>
-          <tr><td><code class="eng ec3">box3d/wasm-mt</code></td><td class="num">152.4</td><td class="num">–</td><td class="barcell"><span class="bar ec3" style="--v:43.1%"></span></td><td class="num">1.61</td><td class="num">–</td></tr>
-          <tr><td><code class="eng ec1">ammo/wasm</code></td><td class="num">141.4</td><td class="num">128.3</td><td class="barcell"><span class="bar ec1" style="--v:40.0%"></span></td><td class="num">3.48</td><td class="num">3.18</td></tr>
-          <tr><td><code class="eng ec2">box3d/wasm</code></td><td class="num">130.8</td><td class="num">134.4</td><td class="barcell"><span class="bar ec2" style="--v:37.0%"></span></td><td class="num">1.19</td><td class="num">1.72</td></tr>
-          <tr><td><code class="eng ec12">rapier/compat</code></td><td class="num">90.2</td><td class="num">68.3</td><td class="barcell"><span class="bar ec12" style="--v:25.5%"></span></td><td class="num">0.92</td><td class="num">1.56</td></tr>
-          <tr><td><code class="eng ec8">jolt/wasm-mt</code></td><td class="num">86.7</td><td class="num">78.4</td><td class="barcell"><span class="bar ec8" style="--v:24.5%"></span></td><td class="num">3.72</td><td class="num">4.06</td></tr>
-          <tr><td><code class="eng ec7">jolt/wasm</code></td><td class="num">85.7</td><td class="num">78.4</td><td class="barcell"><span class="bar ec7" style="--v:24.2%"></span></td><td class="num">3.09</td><td class="num">4.03</td></tr>
-          <tr><td><code class="eng ec13">rapier/deterministic</code></td><td class="num">69.7</td><td class="num">66.3</td><td class="barcell"><span class="bar ec13" style="--v:19.7%"></span></td><td class="num">0.95</td><td class="num">1.64</td></tr>
-          <tr><td><code class="eng ec14">rapier/simd</code></td><td class="num">69.2</td><td class="num">63.6</td><td class="barcell"><span class="bar ec14" style="--v:19.6%"></span></td><td class="num">1.04</td><td class="num">1.61</td></tr>
+          <tr><td><code class="eng ec6">havok/wasm</code></td><td class="num">349.6</td><td class="num">300.3</td><td class="barcell"><span class="bar ec6" style="--v:100.0%"></span></td><td class="num">3.66</td><td class="num">5.48</td></tr>
+          <tr><td><code class="eng ec9">physx/pgs</code></td><td class="num">333.4</td><td class="num">273.1</td><td class="barcell"><span class="bar ec9" style="--v:95.4%"></span></td><td class="num">2.69</td><td class="num">2.56</td></tr>
+          <tr><td><code class="eng ec10">physx/tgs</code></td><td class="num">324.8</td><td class="num">268.3</td><td class="barcell"><span class="bar ec10" style="--v:92.9%"></span></td><td class="num">2.56</td><td class="num">2.73</td></tr>
+          <tr><td><code class="eng ec11">physx/tgs-det</code></td><td class="num">292.5</td><td class="num">264.1</td><td class="barcell"><span class="bar ec11" style="--v:83.7%"></span></td><td class="num">2.60</td><td class="num">2.70</td></tr>
+          <tr><td><code class="eng ec3">box3d/wasm-mt</code></td><td class="num">191.5</td><td class="num">–</td><td class="barcell"><span class="bar ec3" style="--v:54.8%"></span></td><td class="num">1.85</td><td class="num">–</td></tr>
+          <tr><td><code class="eng ec5">crashcat/js</code></td><td class="num">138.4</td><td class="num">–</td><td class="barcell"><span class="bar ec5" style="--v:39.6%"></span></td><td class="num">0.53</td><td class="num">–</td></tr>
+          <tr><td><code class="eng ec7">jolt/wasm</code></td><td class="num">136.2</td><td class="num">78.4</td><td class="barcell"><span class="bar ec7" style="--v:38.9%"></span></td><td class="num">2.89</td><td class="num">4.03</td></tr>
+          <tr><td><code class="eng ec2">box3d/wasm</code></td><td class="num">132.8</td><td class="num">134.4</td><td class="barcell"><span class="bar ec2" style="--v:38.0%"></span></td><td class="num">1.26</td><td class="num">1.72</td></tr>
+          <tr><td><code class="eng ec1">ammo/wasm</code></td><td class="num">128.3</td><td class="num">128.3</td><td class="barcell"><span class="bar ec1" style="--v:36.7%"></span></td><td class="num">3.14</td><td class="num">3.18</td></tr>
+          <tr><td><code class="eng ec8">jolt/wasm-mt</code></td><td class="num">95.1</td><td class="num">78.4</td><td class="barcell"><span class="bar ec8" style="--v:27.2%"></span></td><td class="num">3.18</td><td class="num">4.06</td></tr>
+          <tr><td><code class="eng ec14">rapier/simd</code></td><td class="num">93.2</td><td class="num">63.6</td><td class="barcell"><span class="bar ec14" style="--v:26.6%"></span></td><td class="num">1.01</td><td class="num">1.61</td></tr>
+          <tr><td><code class="eng ec12">rapier/compat</code></td><td class="num">92.5</td><td class="num">68.3</td><td class="barcell"><span class="bar ec12" style="--v:26.5%"></span></td><td class="num">1.03</td><td class="num">1.56</td></tr>
+          <tr><td><code class="eng ec13">rapier/deterministic</code></td><td class="num">81.0</td><td class="num">66.3</td><td class="barcell"><span class="bar ec13" style="--v:23.2%"></span></td><td class="num">1.03</td><td class="num">1.64</td></tr>
         </tbody>
         <tfoot><tr><td colspan="6">"Build": create the world and add 10005 bodies (includes making the rock shapes). "Read back": copy every position and rotation out of the engine after a step (median). The bar shows machine A.</td></tr></tfoot>
       </table>
@@ -2531,89 +2531,89 @@ pnpm report --update                    # copy the results to docs/data/machines
   <details>
     <summary>Full benchmark table</summary>
     <pre>M  Fixture          Engine                 Load ms  Build ms  Median    p95     p99     max   Readback
-A  pyramid          ammo/wasm               105.3      2.23   0.610   0.859   1.003   1.420    0.028
-A  pyramid          box3d/wasm               42.9      2.55   0.567   0.878   1.166   2.499    0.023
-A  pyramid          box3d/wasm-mt           589.2      2.66   0.439   0.622   0.764   0.981    0.037
-A  pyramid          cannon/js               124.9      2.07   5.249   8.069  10.197  13.417    0.005
-A  pyramid          crashcat/js              59.3      2.70   1.527   2.387   2.898  11.058    0.003  runs disagree
-A  pyramid          havok/wasm               30.1      1.86   0.334   0.557   0.669   0.853    0.055
-A  pyramid          jolt/wasm               620.8      2.13   1.037   1.426   2.400   3.383    0.043
-A  pyramid          jolt/wasm-mt           3239.7      3.73   0.377   0.596   0.686   0.851    0.057
-A  pyramid          physx/pgs               170.4      1.93   0.394   0.562   0.694   0.971    0.048
-A  pyramid          physx/tgs               161.1      1.90   0.455   0.825   1.006   1.405    0.047
-A  pyramid          physx/tgs-det           157.1      1.81   0.779   1.072   1.337   1.646    0.047
-A  pyramid          rapier/compat            68.7      2.84   1.271   3.085   3.489   4.910    0.021
-A  pyramid          rapier/deterministic     65.1      2.77   1.130   1.945   2.385   3.944    0.019
-A  pyramid          rapier/simd              61.1      2.35   0.550   0.743   0.860   1.030    0.019
-A  inverted-pyramid ammo/wasm                46.4      2.20   0.564   0.807   0.990   1.181    0.032
-A  inverted-pyramid box3d/wasm               38.8      2.30   0.552   0.818   1.049   1.381    0.023
-A  inverted-pyramid box3d/wasm-mt           572.4      2.52   0.413   0.584   0.683   0.988    0.035
-A  inverted-pyramid cannon/js               131.8      2.41   4.657   5.812   7.101   8.634    0.004
-A  inverted-pyramid crashcat/js              60.7      3.00   1.443   2.017   3.021   3.932    0.004
-A  inverted-pyramid havok/wasm               28.9      1.98   0.337   0.519   0.674   1.019    0.058
-A  inverted-pyramid jolt/wasm               501.7      1.99   0.961   1.257   1.429   1.846    0.041
-A  inverted-pyramid jolt/wasm-mt           2786.7      3.20   0.342   0.446   0.510   0.584    0.062
-A  inverted-pyramid physx/pgs               154.4      2.13   0.362   0.452   0.533   0.639    0.047
-A  inverted-pyramid physx/tgs               153.8      2.27   0.438   0.546   0.688   0.787    0.047
-A  inverted-pyramid physx/tgs-det           148.6      2.55   0.655   0.851   1.039   1.218    0.049
-A  inverted-pyramid rapier/compat            62.2      2.31   1.031   1.241   1.401   1.889    0.019
-A  inverted-pyramid rapier/deterministic     57.4      2.51   1.093   1.341   1.574   2.466    0.019
-A  inverted-pyramid rapier/simd              62.6      2.24   0.488   0.628   0.792   1.060    0.019
-A  pile             ammo/wasm                45.3     14.99   7.220   8.033   8.738   9.679    0.227
-A  pile             box3d/wasm               39.4     16.05   2.553   5.021   5.662   6.688    0.127
-A  pile             box3d/wasm-mt           529.2     17.40   0.956   1.477   1.738   1.878    0.163
-A  pile             cannon/js               129.9     25.37 138.535 188.019 277.717 308.201    0.042
-A  pile             crashcat/js              58.7     24.73  12.310  15.122  17.583  20.009    0.033
-A  pile             havok/wasm               27.6     33.44   2.705   3.219   3.830   5.134    0.350
-A  pile             jolt/wasm               535.2     13.83   4.769   7.771   9.309  12.206    0.285
-A  pile             jolt/wasm-mt           2697.3     11.21   1.454   1.732   1.866   2.620    0.351
-A  pile             physx/pgs               145.1     30.98   3.005   3.875   4.198   4.894    0.235
-A  pile             physx/tgs               148.9     33.30   3.321   4.163   4.477   5.166    0.242
-A  pile             physx/tgs-det           145.1     33.08   4.265   4.961   5.510   7.044    0.235
-A  pile             rapier/compat            57.9     11.57   5.258   7.391   8.837  10.407    0.089
-A  pile             rapier/deterministic     58.8      8.96   5.435   7.170   7.913  11.429    0.091
-A  pile             rapier/simd              63.9      9.12   2.646   5.116   5.573   7.825    0.091
-A  convex-pile      ammo/wasm                49.4    424.87  11.631  13.049  14.927  20.438    0.241
-A  convex-pile      box3d/wasm               41.9     39.26   2.715  14.876  17.385  22.128    0.109
-A  convex-pile      box3d/wasm-mt           610.5     30.45   0.893   3.604   5.175   6.696    0.158
-A  convex-pile      cannon/js               137.0  too slow: stopped at step 104 of 600 after 180 s, 1731 ms per step
-A  convex-pile      crashcat/js              66.4    100.93  12.212  19.013  20.678  26.105    0.059
-A  convex-pile      havok/wasm               25.2    526.77   3.716   8.121  12.444  17.383    0.390
-A  convex-pile      jolt/wasm               575.4     76.83   4.003   9.035  10.248  13.503    0.325
-A  convex-pile      jolt/wasm-mt           2901.6    134.35   1.406   2.204   2.384   5.335    0.412
-A  convex-pile      physx/pgs               172.3    126.77   3.270   6.544   7.934  14.273    0.254
-A  convex-pile      physx/tgs               141.6     94.33   2.953   4.947   5.760   6.582    0.234
-A  convex-pile      physx/tgs-det           143.2     94.66   3.960   5.712   6.631   7.756    0.231
-A  convex-pile      rapier/compat            59.8     34.41   5.412   8.918   9.701  12.550    0.096
-A  convex-pile      rapier/deterministic     59.3     35.16   5.456   9.044   9.742  10.445    0.097
-A  convex-pile      rapier/simd              61.2     33.83   2.516   6.990   7.860   8.484    0.093
-A  pile-10k         ammo/wasm                40.8    141.43 103.865 111.126 113.739 114.963    3.478
-A  pile-10k         box3d/wasm               37.3    130.76  55.636  79.881  82.989  84.054    1.187
-A  pile-10k         box3d/wasm-mt           534.8    152.40  13.251  19.309  20.923  21.860    1.610
-A  pile-10k         crashcat/js              59.3    161.64 255.873 328.429 455.832 521.884    0.539
-A  pile-10k         havok/wasm               25.7    353.84  32.073  34.704  38.146  40.198    3.540
-A  pile-10k         jolt/wasm               495.4     85.70  52.277  74.689  78.245  80.156    3.094
-A  pile-10k         jolt/wasm-mt           2735.0     86.74   8.977  12.056  12.892  17.572    3.716  runs disagree
-A  pile-10k         physx/pgs               146.1    284.18  45.229  52.641  54.014  56.683    2.499
-A  pile-10k         physx/tgs               144.7    294.97  49.933  67.262  78.627  79.514    2.547
-A  pile-10k         physx/tgs-det           142.5    312.21  59.462  76.467  98.678 114.946    2.539
-A  pile-10k         rapier/compat            57.1     90.23  68.074  84.739  92.876 100.170    0.916
-A  pile-10k         rapier/deterministic     56.2     69.68  73.827  87.807  93.838 109.230    0.952
-A  pile-10k         rapier/simd              65.1     69.19  46.665  68.339  71.357  74.182    1.037
-A  dominoes         ammo/wasm                45.5      1.65   0.385   0.487   0.602   0.916    0.024
-A  dominoes         box3d/wasm               36.2      1.93   0.351   0.409   0.510   0.755    0.021
-A  dominoes         box3d/wasm-mt           530.9      3.05   0.274   0.424   0.636   2.767    0.052
-A  dominoes         cannon/js               214.5      2.80   3.303   4.999   6.205  11.999    0.004
-A  dominoes         crashcat/js              56.8      4.93   0.674   1.428   1.902   4.602    0.003
-A  dominoes         havok/wasm               24.6      2.13   0.275   0.357   0.431   0.652    0.051
-A  dominoes         jolt/wasm               500.1      2.39   0.455   0.623   0.733   0.955    0.038
-A  dominoes         jolt/wasm-mt           2700.6      3.09   0.221   0.314   0.383   0.532    0.058
-A  dominoes         physx/pgs               147.7      2.19   0.207   0.273   0.344   0.510    0.045
-A  dominoes         physx/tgs               146.4      2.07   0.261   0.346   0.441   0.893    0.045
-A  dominoes         physx/tgs-det           148.4      2.44   0.499   0.628   0.772   1.291    0.046
-A  dominoes         rapier/compat            59.3      2.46   0.622   0.796   0.950   1.225    0.017
-A  dominoes         rapier/deterministic     59.1      2.75   0.673   0.855   0.984   1.495    0.017
-A  dominoes         rapier/simd              63.5      2.42   0.292   0.402   0.492   0.867    0.017
+A  pyramid          ammo/wasm                30.2      1.63   0.619   0.913   1.040   1.271    0.028
+A  pyramid          box3d/wasm               27.7      2.65   0.576   0.899   1.062   1.666    0.022
+A  pyramid          box3d/wasm-mt           147.8      2.42   0.379   0.559   0.709   1.022    0.034
+A  pyramid          cannon/js                52.6      2.34   4.645   8.396  13.379  27.470    0.004
+A  pyramid          crashcat/js              25.4      3.64   1.773   2.912   7.198  11.884    0.004  runs disagree
+A  pyramid          havok/wasm               21.8      2.16   0.329   0.709   0.867   1.524    0.056
+A  pyramid          jolt/wasm                72.7      2.28   1.013   1.387   2.193   2.806    0.042
+A  pyramid          jolt/wasm-mt            265.3      2.96   0.392   0.604   0.718   1.074    0.057
+A  pyramid          physx/pgs               111.6      1.76   0.396   0.591   0.831   1.941    0.048
+A  pyramid          physx/tgs               113.1      2.70   0.450   0.700   0.855   1.238    0.048
+A  pyramid          physx/tgs-det           107.0      1.83   0.813   1.101   1.278   1.594    0.049
+A  pyramid          rapier/compat            58.9      3.01   1.096   2.045   2.508   2.956    0.020
+A  pyramid          rapier/deterministic     62.3      2.55   1.161   1.948   2.388   3.271    0.020
+A  pyramid          rapier/simd              63.2      2.39   0.549   0.779   0.915   1.388    0.019
+A  inverted-pyramid ammo/wasm                30.2      2.26   0.564   0.766   0.878   1.070    0.029
+A  inverted-pyramid box3d/wasm               26.7      2.18   0.541   0.704   0.883   1.090    0.023
+A  inverted-pyramid box3d/wasm-mt           142.1      2.25   0.376   0.523   0.643   0.942    0.032
+A  inverted-pyramid cannon/js                40.9      2.12   4.289   5.433   6.132   8.466    0.004
+A  inverted-pyramid crashcat/js              26.2      2.86   1.339   2.119   2.902   4.797    0.003
+A  inverted-pyramid havok/wasm               21.1      2.29   0.320   0.404   0.533   0.836    0.058
+A  inverted-pyramid jolt/wasm                71.7      2.47   0.958   1.267   1.532   2.252    0.040
+A  inverted-pyramid jolt/wasm-mt            252.7      3.16   0.326   0.439   0.516   0.667    0.054
+A  inverted-pyramid physx/pgs               106.9      1.68   0.362   0.491   0.622   0.765    0.047
+A  inverted-pyramid physx/tgs               108.2      1.96   0.426   0.553   0.689   0.793    0.047
+A  inverted-pyramid physx/tgs-det           108.8      1.93   0.636   0.802   1.112   1.429    0.048
+A  inverted-pyramid rapier/compat            59.8      2.25   1.040   1.391   1.882   2.957    0.018
+A  inverted-pyramid rapier/deterministic     59.4      2.10   1.088   1.368   1.677   2.068    0.019
+A  inverted-pyramid rapier/simd              60.7      2.23   0.464   0.666   0.786   1.445    0.019
+A  pile             ammo/wasm                26.4     13.36   6.562   7.786   8.404  11.589    0.218
+A  pile             box3d/wasm               26.9     15.87   2.257   4.322   4.930   5.318    0.109
+A  pile             box3d/wasm-mt           138.9     16.08   0.851   1.307   1.468   1.575    0.163
+A  pile             cannon/js                36.4     30.52 140.402 198.494 285.386 377.463    0.040
+A  pile             crashcat/js              25.1     15.24  11.574  15.826  18.372  22.081    0.027
+A  pile             havok/wasm               22.3     31.40   2.523   2.971   3.229   4.035    0.305
+A  pile             jolt/wasm               109.4     11.53   4.541   7.482   8.477  10.383    0.258
+A  pile             jolt/wasm-mt            265.7     10.89   1.444   1.696   1.861   2.170    0.279
+A  pile             physx/pgs               113.6     31.60   2.751   3.539   3.976   4.930    0.238
+A  pile             physx/tgs               106.1     30.23   2.913   3.892   4.528   4.996    0.237
+A  pile             physx/tgs-det           112.8     30.53   3.776   4.627   5.326   5.802    0.231
+A  pile             rapier/compat            61.3      8.46   4.886   6.724   7.781   9.531    0.090
+A  pile             rapier/deterministic     59.7     14.68   6.006  10.757  15.754  21.884    0.096
+A  pile             rapier/simd              68.6      9.11   2.425   4.368   4.820   7.352    0.090
+A  convex-pile      ammo/wasm                28.3    425.72  12.714  23.847  42.608  62.100    0.246
+A  convex-pile      box3d/wasm               31.8     31.51   2.339  12.857  14.695  16.959    0.098
+A  convex-pile      box3d/wasm-mt           142.1     30.86   0.817   3.453   5.138   6.160    0.151
+A  convex-pile      cannon/js                36.3  too slow: stopped at step 105 of 600 after 180 s, 1730 ms per step
+A  convex-pile      crashcat/js              25.5    105.54  11.516  18.056  20.918  26.410    0.050
+A  convex-pile      havok/wasm               28.0    533.05   3.717   7.575  13.111  15.013    0.385
+A  convex-pile      jolt/wasm                74.6     90.00   3.810   8.480   9.602  10.556    0.232
+A  convex-pile      jolt/wasm-mt            272.8     73.26   1.196   1.799   2.049   2.327    0.312
+A  convex-pile      physx/pgs               106.1    108.96   2.749   4.884   5.492   8.617    0.241
+A  convex-pile      physx/tgs               130.8    133.23   3.440   7.610   9.870  17.701    0.262
+A  convex-pile      physx/tgs-det           107.1     91.94   3.995   5.490   6.168   7.042    0.244
+A  convex-pile      rapier/compat            63.6     36.65   4.998   8.403   9.394   9.935    0.092
+A  convex-pile      rapier/deterministic     59.5     37.32   5.121   8.643   9.490   9.850    0.096
+A  convex-pile      rapier/simd              61.6     34.44   2.295   6.294   7.385   8.360    0.091
+A  pile-10k         ammo/wasm                28.0    128.32 102.687 126.862 142.734 167.516    3.137
+A  pile-10k         box3d/wasm               32.1    132.80  53.032  80.415  88.674 110.703    1.261
+A  pile-10k         box3d/wasm-mt           153.5    191.54  15.812  26.781  46.956  50.353    1.847
+A  pile-10k         crashcat/js              27.2    138.44 268.090 472.582 553.915 609.692    0.534
+A  pile-10k         havok/wasm               20.2    349.61  32.673  41.264  52.195  63.206    3.656
+A  pile-10k         jolt/wasm                81.2    136.16  57.809  98.936 143.904 196.341    2.892
+A  pile-10k         jolt/wasm-mt            267.8     95.08   8.776  12.304  12.973  13.651    3.179  runs disagree
+A  pile-10k         physx/pgs               111.9    333.44  47.171  71.674 120.852 133.932    2.687
+A  pile-10k         physx/tgs               107.4    324.79  50.742  66.337  73.349  75.567    2.561
+A  pile-10k         physx/tgs-det           107.5    292.53  62.267  78.792  82.599  93.921    2.604
+A  pile-10k         rapier/compat            59.3     92.47  76.198 107.677 141.224 150.185    1.032
+A  pile-10k         rapier/deterministic     60.2     80.99  78.706 102.851 106.461 114.249    1.029
+A  pile-10k         rapier/simd              65.1     93.16  47.122  96.430 127.619 147.050    1.005
+A  dominoes         ammo/wasm                31.3      4.49   0.431   0.900   1.963   6.422    0.028
+A  dominoes         box3d/wasm               34.1      3.08   0.390   0.611   0.858   2.535    0.022
+A  dominoes         box3d/wasm-mt           169.5      2.19   0.258   0.386   0.543   1.214    0.033
+A  dominoes         cannon/js                38.0      1.87   2.687   5.528   6.736  11.181    0.004
+A  dominoes         crashcat/js              23.5      2.93   0.584   0.927   1.239   1.867    0.003
+A  dominoes         havok/wasm               20.9      3.54   0.297   0.949   2.398   6.197    0.056
+A  dominoes         jolt/wasm                73.7      3.35   0.481   0.701   0.861   1.341    0.042
+A  dominoes         jolt/wasm-mt            276.4      4.49   0.224   0.342   0.432   0.890    0.052
+A  dominoes         physx/pgs               119.2      1.94   0.210   0.290   0.426   0.681    0.045
+A  dominoes         physx/tgs               113.8      1.80   0.260   0.363   0.515   0.978    0.045
+A  dominoes         physx/tgs-det           113.4      1.86   0.500   0.651   0.917   1.560    0.047
+A  dominoes         rapier/compat            72.6      2.46   0.637   0.867   1.115   2.281    0.018
+A  dominoes         rapier/deterministic     62.2      2.40   0.666   0.871   1.097   1.817    0.018
+A  dominoes         rapier/simd              63.6      2.12   0.303   0.416   0.507   0.847    0.018
 B  pyramid          ammo/wasm                33.5      1.36   0.646   0.949   1.050   1.173    0.047
 B  pyramid          box3d/wasm               29.4      2.44   0.539   0.830   1.023   1.192    0.037
 B  pyramid          havok/wasm               17.7      2.11   0.352   0.605   0.694   0.787    0.098
@@ -2686,7 +2686,7 @@ All times in ms. Medians over 3 runs; step times after 60 warm-up steps. M: mach
 
   <h2 id="sources">Sources</h2>
   <ul>
-    <li>Machine A: <a href="data/machines/12th-gen-intel-core-i9-12900h-win32/bench.json">data/machines/12th-gen-intel-core-i9-12900h-win32/bench.json</a> (<code>pnpm bench</code>, 2026-12-07T01:52:10.219Z) and <a href="data/machines/12th-gen-intel-core-i9-12900h-win32/determinism.json">determinism.json</a> (<code>pnpm determinism</code>, 2026-12-07T02:09:47.135Z)</li>
+    <li>Machine A: <a href="data/machines/12th-gen-intel-core-i9-12900h-win32/bench.json">data/machines/12th-gen-intel-core-i9-12900h-win32/bench.json</a> (<code>pnpm bench</code>, 2026-12-07T05:41:54.874Z) and <a href="data/machines/12th-gen-intel-core-i9-12900h-win32/determinism.json">determinism.json</a> (<code>pnpm determinism</code>, 2026-12-07T02:09:47.135Z)</li>
     <li>Machine B: <a href="data/machines/apple-m1-max-darwin/bench.json">data/machines/apple-m1-max-darwin/bench.json</a> (<code>pnpm bench</code>, 2026-12-07T01:18:51.222Z) and <a href="data/machines/apple-m1-max-darwin/determinism.json">determinism.json</a> (<code>pnpm determinism</code>, 2026-12-07T01:36:40.266Z)</li>
     <li><code>results/golden/**</code>: reference fingerprints; compared between builds for the identical-build finding</li>
     <li><code>src/bench/benchmark.ts</code>, <code>src/determinism/determinism.ts</code>: what is timed and compared</li>

@@ -7,7 +7,7 @@
     "cores": 10,
     "runtime": "node v24.23.0"
   },
-  "date": "2026-12-07T01:36:40.266Z",
+  "date": "2026-12-07T06:44:27.167Z",
   "checkpointEvery": 30,
   "rows": [
     {
@@ -414,6 +414,121 @@
           "name": "golden",
           "status": "match",
           "note": "vs win32/x64, node v24.22.1, box3d/wasm 0.1.0"
+        }
+      ]
+    },
+    {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "steps": 900,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "no snapshot support"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 21.242988087838768
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, box3d/wasm-mt 0.1.0"
+        }
+      ]
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "crossPlatformDeterministic": false,
+      "fixture": "pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "steps": 900,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "diverged",
+          "firstDivergentStep": 420,
+          "finalPositionError": 14.615265500300193
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "diverged",
+          "firstDivergentStep": 420,
+          "finalPositionError": 15.442161967322775,
+          "note": "snapshot at step 450, 4572923 bytes"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 11.845325225520847
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, crashcat/js 0.0.5"
+        }
+      ]
+    },
+    {
+      "engine": "cannon/js",
+      "engineVersion": "0.20.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "steps": 900,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "no snapshot support"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 27.49389095514673
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, cannon/js 0.20.0"
         }
       ]
     },
@@ -825,6 +940,117 @@
       ]
     },
     {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "inverted-pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "steps": 600,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "no snapshot support"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 33.6203578395799
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, box3d/wasm-mt 0.1.0"
+        }
+      ]
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "crossPlatformDeterministic": false,
+      "fixture": "inverted-pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "steps": 600,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "match",
+          "note": "snapshot at step 300, 4472420 bytes"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 44.099702673543824
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, crashcat/js 0.0.5"
+        }
+      ]
+    },
+    {
+      "engine": "cannon/js",
+      "engineVersion": "0.20.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "inverted-pyramid",
+      "params": {
+        "count": 20,
+        "seed": 1
+      },
+      "steps": 600,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "no snapshot support"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 21.914087571937685
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, cannon/js 0.20.0"
+        }
+      ]
+    },
+    {
       "engine": "rapier/compat",
       "engineVersion": "0.21.0",
       "crossPlatformDeterministic": false,
@@ -1228,6 +1454,115 @@
           "name": "golden",
           "status": "match",
           "note": "vs win32/x64, node v24.22.1, box3d/wasm 0.1.0"
+        }
+      ]
+    },
+    {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "steps": 600,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "no snapshot support"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 3.3448429358199836
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, box3d/wasm-mt 0.1.0"
+        }
+      ]
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "crossPlatformDeterministic": false,
+      "fixture": "pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "steps": 600,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "match",
+          "note": "snapshot at step 300, 19457631 bytes"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 2.374848787187389
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, crashcat/js 0.0.5"
+        }
+      ]
+    },
+    {
+      "engine": "cannon/js",
+      "engineVersion": "0.20.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "steps": 600,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "no snapshot support"
+        },
+        {
+          "name": "insertion-order",
+          "status": "match"
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, cannon/js 0.20.0"
         }
       ]
     },
@@ -1639,6 +1974,120 @@
       ]
     },
     {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "convex-pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "steps": 600,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "no snapshot support"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 60,
+          "finalPositionError": 2.462903160919397
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, box3d/wasm-mt 0.1.0"
+        }
+      ]
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "crossPlatformDeterministic": false,
+      "fixture": "convex-pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "steps": 600,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "match",
+          "note": "snapshot at step 300, 31079083 bytes"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 60,
+          "finalPositionError": 1.78602596232996
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "diverged",
+          "firstDivergentStep": 60,
+          "finalPositionError": 0.00738018853583191,
+          "note": "vs win32/x64, node v24.22.1, crashcat/js 0.0.5"
+        }
+      ]
+    },
+    {
+      "engine": "cannon/js",
+      "engineVersion": "0.20.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "convex-pile",
+      "params": {
+        "count": 1000,
+        "seed": 1
+      },
+      "steps": 600,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "skipped",
+          "note": "too slow: step 105 after 180 s"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "too slow: step 105 after 180 s"
+        },
+        {
+          "name": "insertion-order",
+          "status": "skipped",
+          "note": "too slow: step 105 after 180 s"
+        },
+        {
+          "name": "fresh-process",
+          "status": "skipped",
+          "note": "too slow: step 105 after 180 s"
+        },
+        {
+          "name": "golden",
+          "status": "skipped",
+          "note": "too slow: step 105 after 180 s"
+        }
+      ]
+    },
+    {
       "engine": "rapier/compat",
       "engineVersion": "0.21.0",
       "crossPlatformDeterministic": false,
@@ -1803,32 +2252,32 @@
           "name": "same-process",
           "status": "diverged",
           "firstDivergentStep": 60,
-          "finalPositionError": 83.47135933763893
+          "finalPositionError": 84.435168991249
         },
         {
           "name": "snapshot-restore",
           "status": "diverged",
           "firstDivergentStep": 60,
-          "finalPositionError": 86.20213611890524,
-          "note": "snapshot at step 150, 3193396 bytes"
+          "finalPositionError": 85.50020144037465,
+          "note": "snapshot at step 150, 3212670 bytes"
         },
         {
           "name": "insertion-order",
           "status": "diverged",
           "firstDivergentStep": 30,
-          "finalPositionError": 117.7993064136123
+          "finalPositionError": 117.51374053429936
         },
         {
           "name": "fresh-process",
           "status": "diverged",
           "firstDivergentStep": 60,
-          "finalPositionError": 83.69875322270991
+          "finalPositionError": 85.60278598926436
         },
         {
           "name": "golden",
           "status": "diverged",
           "firstDivergentStep": 60,
-          "finalPositionError": 83.70336010889301,
+          "finalPositionError": 84.75031438782653,
           "note": "vs win32/x64, node v24.22.1, jolt/wasm-mt 1.1.2"
         }
       ]
@@ -2052,6 +2501,82 @@
           "name": "golden",
           "status": "match",
           "note": "vs win32/x64, node v24.22.1, box3d/wasm 0.1.0"
+        }
+      ]
+    },
+    {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "pile-10k",
+      "params": {
+        "count": 10000,
+        "seed": 1
+      },
+      "steps": 300,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "no snapshot support"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 3.662113111173264
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, box3d/wasm-mt 0.1.0"
+        }
+      ]
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "crossPlatformDeterministic": false,
+      "fixture": "pile-10k",
+      "params": {
+        "count": 10000,
+        "seed": 1
+      },
+      "steps": 300,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "match",
+          "note": "snapshot at step 150, 196888830 bytes"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 3.5916283351551037
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "diverged",
+          "firstDivergentStep": 60,
+          "finalPositionError": 1.3428675201030278,
+          "note": "vs win32/x64, node v24.22.1, crashcat/js 0.0.5"
         }
       ]
     },
@@ -2459,6 +2984,122 @@
           "note": "vs win32/x64, node v24.22.1, box3d/wasm 0.1.0"
         }
       ]
+    },
+    {
+      "engine": "box3d/wasm-mt",
+      "engineVersion": "0.1.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "dominoes",
+      "params": {
+        "count": 200,
+        "seed": 1
+      },
+      "steps": 2300,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "no snapshot support"
+        },
+        {
+          "name": "insertion-order",
+          "status": "match"
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, box3d/wasm-mt 0.1.0"
+        }
+      ]
+    },
+    {
+      "engine": "crashcat/js",
+      "engineVersion": "0.0.5",
+      "crossPlatformDeterministic": false,
+      "fixture": "dominoes",
+      "params": {
+        "count": 200,
+        "seed": 1
+      },
+      "steps": 2300,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "match",
+          "note": "snapshot at step 1140, 2427855 bytes"
+        },
+        {
+          "name": "insertion-order",
+          "status": "diverged",
+          "firstDivergentStep": 30,
+          "finalPositionError": 0.08206570863282864
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "diverged",
+          "firstDivergentStep": 1560,
+          "finalPositionError": 0.013670774812505638,
+          "note": "vs win32/x64, node v24.22.1, crashcat/js 0.0.5"
+        }
+      ]
+    },
+    {
+      "engine": "cannon/js",
+      "engineVersion": "0.20.0",
+      "crossPlatformDeterministic": false,
+      "fixture": "dominoes",
+      "params": {
+        "count": 200,
+        "seed": 1
+      },
+      "steps": 2300,
+      "comparisons": [
+        {
+          "name": "same-process",
+          "status": "match"
+        },
+        {
+          "name": "snapshot-restore",
+          "status": "skipped",
+          "note": "no snapshot support"
+        },
+        {
+          "name": "insertion-order",
+          "status": "match"
+        },
+        {
+          "name": "fresh-process",
+          "status": "match"
+        },
+        {
+          "name": "golden",
+          "status": "match",
+          "note": "vs win32/x64, node v24.22.1, cannon/js 0.20.0"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "engine": "cannon/js",
+      "fixture": "pile-10k",
+      "reason": "ran out of JavaScript memory"
     }
   ]
 }

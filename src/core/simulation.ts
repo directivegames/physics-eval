@@ -32,11 +32,16 @@ export class Simulation {
   private transformScratch: Float32Array = new Float32Array(0);
   private velocityScratch: Float32Array = new Float32Array(0);
 
+  readonly engine: PhysicsEngine;
+  readonly scene: FixtureScene;
+
   constructor(
-    readonly engine: PhysicsEngine,
-    readonly scene: FixtureScene,
+    engine: PhysicsEngine,
+    scene: FixtureScene,
     options: SimulationOptions = {},
   ) {
+    this.engine = engine;
+    this.scene = scene;
     this.worldDesc = { ...DEFAULT_WORLD, ...scene.world };
     this.world = engine.createWorld(this.worldDesc);
     const order = options.insertionOrder ?? scene.bodies.map((_, i) => i);

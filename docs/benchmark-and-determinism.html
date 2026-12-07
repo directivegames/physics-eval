@@ -223,7 +223,7 @@
         <tr><td><code class="eng ec13">rapier/deterministic</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Promises the same result on every machine</td><td>Rust</td><td>Apache-2.0</td><td class="num">1</td><td class="num">59.1</td></tr>
         <tr><td><code class="eng ec14">rapier/simd</code></td><td>Rapier</td><td>0.21.0</td><td style="text-align:left">Uses the CPU's vector instructions (SIMD)</td><td>Rust</td><td>Apache-2.0</td><td class="num">1</td><td class="num">63.5</td></tr>
       </tbody>
-      <tfoot><tr><td colspan="8">"Load ms" is the median time to load and start the engine in a new process. Havok is free to use but ships as a binary only.</td></tr></tfoot>
+      <tfoot><tr><td colspan="8">"Load ms" is the median time to load and start the engine in a new process. Some load times on machines A and B are too high: they were measured under the tsx loader, which rewrote each engine's JavaScript as it loaded. Jolt was slowed most, because its file is 3 MB and the threaded build loads it again in each of its 16 worker threads. Running the benchmark again on those machines fixes this. Havok is free to use but ships as a binary only.</td></tr></tfoot>
     </table>
   </div>
 
@@ -2313,7 +2313,7 @@
       </g>
       <text class="s" x="213.2" y="598">18–24</text>
     </svg></div>
-    <figcaption>Time to load and start each engine in a new Node process, shortest to longest over 6 processes (one per scene), longest first, one line per machine (A solid). Load time changes a lot between processes, so it is shown as a range.</figcaption>
+    <figcaption>Time to load and start each engine in a new Node process, shortest to longest over 6 processes (one per scene), longest first, one line per machine (A solid). Load time changes a lot between processes, so it is shown as a range. Some load times on machines A and B are too high: they were measured under the tsx loader, which rewrote each engine's JavaScript as it loaded. Jolt was slowed most, because its file is 3 MB and the threaded build loads it again in each of its 16 worker threads. Running the benchmark again on those machines fixes this.</figcaption>
   </figure>
   <figure>
     <div class="scroll">

@@ -30,6 +30,10 @@ Each engine is loaded with a dynamic import, so a run downloads and compiles onl
 
 Requires Node 24 (tested on 24.22) and pnpm.
 
+The scripts run the TypeScript with Node's own type stripping, with no loader such as tsx, so engine packages load as published.
+The code must therefore use only syntax that Node can strip (`erasableSyntaxOnly` in `tsconfig.json`): no constructor parameter properties, enums or namespaces.
+A JSON import needs `with { type: 'json' }`.
+
 ```powershell
 pnpm install
 ```
@@ -205,7 +209,8 @@ These rules keep the comparison fair:
 - **Jolt.**
   Friction always combines as the geometric mean; the combine setting is ignored.
   The temp allocator is a fixed 10 MB, so the contact constraint limit is 10240. A larger value runs out of memory.
-  Load time is 0.5–1.9 s, much longer than the other engines.
+  The WASM is embedded in a 3 MB JavaScript file. `jolt/wasm-mt` always starts a pool of 16 worker threads when it loads, and each one loads that file again.
+  Results from before 2026-12-07 ran under tsx, which rewrote that file in every thread, so their load times are several times too high.
   `jolt/wasm-mt` uses 4 worker threads (`JoltSettings.mMaxWorkerThreads`, see `JOLT_MT_WORKERS`).
   It needs `SharedArrayBuffer`: always there in Node, and in a browser only on a cross-origin isolated page, so the Vite server sends the COOP and COEP headers.
 - **PhysX.**

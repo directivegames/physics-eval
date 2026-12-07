@@ -133,6 +133,15 @@ const det = primary.det;
 
 const FIXTURE_ORDER = ['pyramid', 'inverted-pyramid', 'pile', 'convex-pile', 'pile-10k', 'dominoes'];
 const allResults = machines.flatMap((m) => m.bench.results);
+/** Machines with load times from before 2026-12-07, measured under the tsx loader (no `loader` field). */
+const tsxLoadMachines = machines.filter((m) => m.bench.results.some((r) => r.loader !== 'node'));
+
+/** A sentence that marks load times measured under tsx, or nothing. */
+function tsxLoadNote(): string {
+  if (tsxLoadMachines.length === 0) return '';
+  const where = multi ? ` on machine${tsxLoadMachines.length > 1 ? 's' : ''} ${list(tsxLoadMachines.map((m) => m.key))}` : '';
+  return ` Some load times${where} are too high: they were measured under the tsx loader, which rewrote each engine's JavaScript as it loaded. Jolt was slowed most, because its file is 3 MB and the threaded build loads it again in each of its 16 worker threads. Running the benchmark again on ${tsxLoadMachines.length > 1 ? 'those machines' : 'that machine'} fixes this.`;
+}
 const fixtures = [...new Set(allResults.map((r) => r.fixture))].sort((a, b) => FIXTURE_ORDER.indexOf(a) - FIXTURE_ORDER.indexOf(b));
 const engines = [...new Set(allResults.map((r) => r.engine))].sort();
 /** Any result, also one that stopped as too slow (it has a load time but no step times). */
@@ -495,7 +504,7 @@ function buildsTable(): string {
       <tbody>
         ${rows}
       </tbody>
-      <tfoot><tr><td colspan="8">"Load ms" is the median time to load and start the engine in a new process. Havok is free to use but ships as a binary only.</td></tr></tfoot>
+      <tfoot><tr><td colspan="8">"Load ms" is the median time to load and start the engine in a new process.${tsxLoadNote()} Havok is free to use but ships as a binary only.</td></tr></tfoot>
     </table>
   </div>`;
 }
@@ -1139,7 +1148,7 @@ function loadChart(): string {
     </svg></div>
     <figcaption>Time to load and start each engine in a new Node process, shortest to longest over ${fixtures.length} processes (one per scene), longest first${
       multi ? `, one line per machine (${primary.key} solid)` : ''
-    }. Load time changes a lot between processes, so it is shown as a range.</figcaption>
+    }. Load time changes a lot between processes, so it is shown as a range.${tsxLoadNote()}</figcaption>
   </figure>`;
 }
 

@@ -84,10 +84,15 @@ class HavokPhysicsWorld implements PhysicsWorld {
   private readonly restitutionRule: MaterialCombine;
   private readonly noBody: HP_BodyId = [BigInt(0)];
 
+  private readonly HK: HavokModule;
+  private readonly desc: WorldDesc;
+
   constructor(
-    private readonly HK: HavokModule,
-    private readonly desc: WorldDesc,
+    HK: HavokModule,
+    desc: WorldDesc,
   ) {
+    this.HK = HK;
+    this.desc = desc;
     this.world = check(HK, HK.HP_World_Create());
     HK.HP_World_SetGravity(this.world, [...desc.gravity]);
     HK.HP_World_SetIdealStepTime(this.world, desc.dt / Math.max(1, desc.substeps));

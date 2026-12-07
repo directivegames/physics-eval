@@ -47,6 +47,12 @@ export interface BenchResult {
   readonly warmup: number;
   /** Import, WASM compile and init. Only meaningful in a fresh process. */
   readonly loadMs: number;
+  /**
+   * How the process ran TypeScript: 'node' is Node's own type stripping. Results from before
+   * 2026-12-07 have no value: they ran under the tsx loader, which rewrote each engine's JavaScript
+   * as it loaded, so their load times are too high.
+   */
+  readonly loader?: 'node';
   readonly runs: readonly BenchRun[];
   /** Every run ended in the same state. */
   readonly runsAgree: boolean;
@@ -115,6 +121,7 @@ export async function runBenchmark(options: BenchOptions): Promise<BenchResult> 
     steps,
     warmup,
     loadMs,
+    loader: 'node',
     runs: tooSlow ? [] : runs,
     runsAgree: !tooSlow && runs.every((run) => run.finalHash === runs[0]?.finalHash),
     ...(tooSlow ? { tooSlow } : {}),

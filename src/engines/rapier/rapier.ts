@@ -78,10 +78,15 @@ class RapierPhysicsWorld implements PhysicsWorld {
   private readonly frictionRule: RAPIER_NS.CoefficientCombineRule;
   private readonly restitutionRule: RAPIER_NS.CoefficientCombineRule;
 
+  private readonly R: RapierModule;
+  private readonly desc: WorldDesc;
+
   constructor(
-    private readonly R: RapierModule,
-    private readonly desc: WorldDesc,
+    R: RapierModule,
+    desc: WorldDesc,
   ) {
+    this.R = R;
+    this.desc = desc;
     this.world = new R.World({ x: desc.gravity[0], y: desc.gravity[1], z: desc.gravity[2] });
     this.configure();
     this.frictionRule = combineRule(R, desc.frictionCombine);

@@ -15,11 +15,14 @@ export const REPO_ROOT = path.resolve(here, '..', '..');
 
 /** A child process that ended without a result. `reason` is a short cause for the report. */
 export class ChildFailure extends Error {
+  readonly reason: string;
+
   constructor(
     message: string,
-    readonly reason: string,
+    reason: string,
   ) {
     super(message);
+    this.reason = reason;
   }
 }
 
@@ -41,7 +44,7 @@ function failureReason(code: number | null, output: string): string {
 /** Run a task in a fresh Node process and return its result. */
 export function runInChild<T>(task: Task): Promise<T> {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ['--import', 'tsx', path.join(here, 'child.ts'), JSON.stringify(task)], {
+    const child = spawn(process.execPath, [path.join(here, 'child.ts'), JSON.stringify(task)], {
       cwd: REPO_ROOT,
       stdio: ['ignore', 'pipe', 'pipe'],
     });

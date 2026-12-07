@@ -78,7 +78,10 @@ class CrashcatPhysicsWorld implements PhysicsWorld {
   private readonly raySettings = C.createDefaultCastRaySettings();
   private readonly rayCollector = C.createClosestCastRayCollector();
 
-  constructor(private readonly desc: WorldDesc) {
+  private readonly desc: WorldDesc;
+
+  constructor(desc: WorldDesc) {
+    this.desc = desc;
     const settings = C.createWorldSettings();
     const movingBp = C.addBroadphaseLayer(settings);
     const stillBp = C.addBroadphaseLayer(settings);

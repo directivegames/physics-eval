@@ -41,7 +41,7 @@ export const ENGINES: readonly EngineEntry[] = [
       const [{ default: initJolt }, { createJoltEngine }, pkg] = await Promise.all([
         import('jolt-physics/wasm-compat'),
         import('./jolt/jolt.ts'),
-        packageVersion(import('jolt-physics/package.json')),
+        packageVersion(import('jolt-physics/package.json', { with: { type: 'json' } })),
       ]);
       return createJoltEngine(await initJolt(), pkg);
     },
@@ -53,7 +53,7 @@ export const ENGINES: readonly EngineEntry[] = [
       const [{ default: initJolt }, { createJoltEngine }, pkg] = await Promise.all([
         import('jolt-physics/wasm-compat-multithread'),
         import('./jolt/jolt.ts'),
-        packageVersion(import('jolt-physics/package.json')),
+        packageVersion(import('jolt-physics/package.json', { with: { type: 'json' } })),
       ]);
       return createJoltEngine(await initJolt(), pkg, 'wasm-mt');
     },
@@ -66,7 +66,7 @@ export const ENGINES: readonly EngineEntry[] = [
         const [{ loadPhysX }, { createPhysXEngine }, pkg] = await Promise.all([
           import('./physx/load.ts'),
           import('./physx/physx.ts'),
-          packageVersion(import('physx-js-webidl/package.json')),
+          packageVersion(import('physx-js-webidl/package.json', { with: { type: 'json' } })),
         ]);
         return createPhysXEngine(await physx(loadPhysX), variant, pkg);
       },
@@ -79,7 +79,7 @@ export const ENGINES: readonly EngineEntry[] = [
       const [{ loadAmmo }, { createAmmoEngine }, pkg] = await Promise.all([
         import('./ammo/load.ts'),
         import('./ammo/ammo.ts'),
-        packageVersion(import('ammojs-typed/package.json')),
+        packageVersion(import('ammojs-typed/package.json', { with: { type: 'json' } })),
       ]);
       return createAmmoEngine(await loadAmmo(), pkg);
     },
@@ -115,7 +115,7 @@ export const ENGINES: readonly EngineEntry[] = [
     key: 'crashcat/js',
     label: 'crashcat',
     load: async () => {
-      const [{ createCrashcatEngine }, pkg] = await Promise.all([import('./crashcat/crashcat.ts'), packageVersion(import('../../node_modules/crashcat/package.json'))]);
+      const [{ createCrashcatEngine }, pkg] = await Promise.all([import('./crashcat/crashcat.ts'), packageVersion(import('../../node_modules/crashcat/package.json', { with: { type: 'json' } }))]);
       return createCrashcatEngine(pkg);
     },
   },
@@ -123,7 +123,7 @@ export const ENGINES: readonly EngineEntry[] = [
     key: 'cannon/js',
     label: 'cannon-es',
     load: async () => {
-      const [{ createCannonEngine }, pkg] = await Promise.all([import('./cannon/cannon.ts'), packageVersion(import('../../node_modules/cannon-es/package.json'))]);
+      const [{ createCannonEngine }, pkg] = await Promise.all([import('./cannon/cannon.ts'), packageVersion(import('../../node_modules/cannon-es/package.json', { with: { type: 'json' } }))]);
       return createCannonEngine(pkg);
     },
   },

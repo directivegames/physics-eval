@@ -110,11 +110,16 @@ class PhysXPhysicsWorld implements PhysicsWorld {
   private readonly pose: PhysXNS.PxTransform;
   private readonly rayHit: PhysXNS.PxRaycastBuffer10;
 
+  private readonly sdk: PhysXSdk;
+  private readonly desc: WorldDesc;
+
   constructor(
-    private readonly sdk: PhysXSdk,
+    sdk: PhysXSdk,
     variant: PhysXVariant,
-    private readonly desc: WorldDesc,
+    desc: WorldDesc,
   ) {
+    this.sdk = sdk;
+    this.desc = desc;
     const P = (this.P = sdk.P);
     const tolerances = new P.PxTolerancesScale();
     const sceneDesc = new P.PxSceneDesc(tolerances);

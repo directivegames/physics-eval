@@ -74,11 +74,16 @@ class Box3DPhysicsWorld implements PhysicsWorld {
   private readonly lv: b3Vec3 = [0, 0, 0];
   private readonly av: b3Vec3 = [0, 0, 0];
 
+  private readonly b3: Box3DModule;
+  private readonly desc: WorldDesc;
+
   constructor(
-    private readonly b3: Box3DModule,
-    private readonly desc: WorldDesc,
+    b3: Box3DModule,
+    desc: WorldDesc,
     workers: number,
   ) {
+    this.b3 = b3;
+    this.desc = desc;
     const def = b3.b3DefaultWorldDef();
     def.gravity = [...desc.gravity];
     def.enableSleep = desc.allowSleep;

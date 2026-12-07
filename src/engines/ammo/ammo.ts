@@ -77,10 +77,15 @@ class AmmoPhysicsWorld implements PhysicsWorld {
   private readonly q: AmmoNS.btQuaternion;
   private readonly transform: AmmoNS.btTransform;
 
+  private readonly A: AmmoModule;
+  private readonly desc: WorldDesc;
+
   constructor(
-    private readonly A: AmmoModule,
-    private readonly desc: WorldDesc,
+    A: AmmoModule,
+    desc: WorldDesc,
   ) {
+    this.A = A;
+    this.desc = desc;
     const configuration = new A.btDefaultCollisionConfiguration();
     const dispatcher = new A.btCollisionDispatcher(configuration);
     const broadphase = new A.btDbvtBroadphase();

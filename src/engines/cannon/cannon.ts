@@ -72,7 +72,10 @@ class CannonPhysicsWorld implements PhysicsWorld {
   private readonly from = new CANNON.Vec3();
   private readonly to = new CANNON.Vec3();
 
-  constructor(private readonly desc: WorldDesc) {
+  private readonly desc: WorldDesc;
+
+  constructor(desc: WorldDesc) {
+    this.desc = desc;
     this.world = new CANNON.World({ gravity: new CANNON.Vec3(...desc.gravity), allowSleep: desc.allowSleep });
     this.world.broadphase = new CANNON.SAPBroadphase(this.world);
     (this.world.solver as CANNON.GSSolver).iterations = desc.solverIterations;

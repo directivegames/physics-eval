@@ -80,11 +80,16 @@ class JoltPhysicsWorld implements PhysicsWorld {
   private readonly bodyFilter: Jolt.BodyFilter;
   private readonly shapeFilter: Jolt.ShapeFilter;
 
+  private readonly J: JoltModule;
+  private readonly desc: WorldDesc;
+
   constructor(
-    private readonly J: JoltModule,
-    private readonly desc: WorldDesc,
+    J: JoltModule,
+    desc: WorldDesc,
     workers = 0,
   ) {
+    this.J = J;
+    this.desc = desc;
     const objectFilter = new J.ObjectLayerPairFilterTable(2);
     objectFilter.EnableCollision(LAYER_STATIC, LAYER_MOVING);
     objectFilter.EnableCollision(LAYER_MOVING, LAYER_MOVING);
